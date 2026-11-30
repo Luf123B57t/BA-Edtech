@@ -191,7 +191,18 @@ def daily_chart(history,daily,cutoff):
     valid=daily.loc[daily.lower.notna() & daily.upper.notna()].copy()
     area=alt.Chart(valid).mark_area(opacity=.20,color="#f97316").encode(x="date:T",y="lower:Q",y2="upper:Q",detail="band_segment:N",tooltip=["date:T","lower:Q","upper:Q","interval_status:N"])
     rule=alt.Chart(pd.DataFrame({"cutoff":[pd.Timestamp(cutoff)]})).mark_rule(strokeDash=[5,4],color="#475569").encode(x="cutoff:T")
-    return alt.layer(area,lines,rule).properties(height=340)
+    layers = [area, lines, rule]
+    if len(daily) == 1:
+        # A single value needs a visible mark; use only API-supplied bounds.
+        single_bounds = alt.Chart(valid).mark_rule(
+            color="#f97316", strokeWidth=4, opacity=.5
+        ).encode(x="date:T", y="lower:Q", y2="upper:Q")
+        single_point = alt.Chart(future).mark_point(
+            color="#c2410c", filled=True, size=65
+        ).encode(x="date:T", y="enrollments:Q",
+                 tooltip=["date:T", alt.Tooltip("enrollments:Q", format=".3f")])
+        layers.extend([single_bounds, single_point])
+    return alt.layer(*layers).properties(height=340)
 
 
 def weekly_chart(weekly):
