@@ -1,0 +1,29 @@
+{
+  "modified": [
+    "AGENTS.md",
+    "specs/tasks.md",
+    "specs/traceability.md",
+    "specs/review-report.md",
+    "docs/deployment.md"
+  ],
+  "created": [
+    "reports/task303-deployment/closure-2026-11-27/changed-files.json",
+    "reports/task303-deployment/closure-2026-11-27/checksums.json",
+    "reports/task303-deployment/closure-2026-11-27/dashboard-frontdoor.json",
+    "reports/task303-deployment/closure-2026-11-27/documentation-verification.json",
+    "reports/task303-deployment/closure-2026-11-27/http-receipts.jsonl",
+    "reports/task303-deployment/closure-2026-11-27/manual-checklist.md",
+    "reports/task303-deployment/closure-2026-11-27/owner-browser-choice.json",
+    "reports/task303-deployment/closure-2026-11-27/owner-ui-replacement.json",
+    "reports/task303-deployment/closure-2026-11-27/protected-integrity.json",
+    "reports/task303-deployment/closure-2026-11-27/public-recheck-exit-code.txt",
+    "reports/task303-deployment/closure-2026-11-27/public-recheck-junit.xml",
+    "reports/task303-deployment/closure-2026-11-27/public-recheck.json",
+    "reports/task303-deployment/closure-2026-11-27/public-recheck.log",
+    "reports/task303-deployment/closure-2026-11-27/recheck-public.py",
+    "reports/task303-deployment/closure-2026-11-27/review.md"
+  ],
+  "release_files_modified": [],
+  "scientific_files_modified": [],
+  "remote_mutations": []
+}

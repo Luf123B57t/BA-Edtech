@@ -1,0 +1,26 @@
+{
+  "client_date": "2026-12-01",
+  "classification": "OWNER_EXECUTED / AGENT_REVIEWED",
+  "source": "Actual inline owner screenshot; no original local image or image hash supplied",
+  "observed": {
+    "title": "Publish TASK-303 release v2",
+    "status": "Deploy succeeded | Live",
+    "duration_seconds": 49.1,
+    "deployed_display": "Nov 20, 2026 at 5:10:29 PM GMT+7",
+    "trigger": "First Deploy",
+    "source_commit_prefix": "f0bd221",
+    "log_time_range_display": "Nov 20, 5:09 PM - 5:12 PM; GMT+7",
+    "log_panel": "No log messages visible in supplied crop"
+  },
+  "verified": "Deployment success summary and displayed source prefix; prefix matches historical approved commit f0bd221ffc9426e9d13058f5e7ecb7f4d0ec4794",
+  "limits": [
+    "49.1 seconds is deployment duration, not cold-start or forecast latency",
+    "No build/startup log lines visible; do not infer reason for blank panel",
+    "No service name, URL, full commit, Free plan, quota or billing fields visible in supplied crop",
+    "Historical deployment summary does not by itself establish current service availability"
+  ],
+  "build_startup_logs": "NOT_VERIFIED",
+  "free_quota_billing": "NOT_VERIFIED; prior OWNER_CONFIRMED statements preserved",
+  "task303": "IN_PROGRESS",
+  "task304": "NOT_OPENED"
+}

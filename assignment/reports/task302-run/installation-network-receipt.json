@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "observed_utc": "2026-11-20T07:00:46.946320+00:00",
+  "command": ".venv-task302/bin/python -m pip install --index-url https://pypi.org/simple --report reports/task302-run/pip-install-report.json -r requirements-task302.in",
+  "network_permission": "Authorized PyPI installation outside sandbox DNS restriction",
+  "raw_log": "installation-network.log",
+  "initial_sandbox_attempt": "Failed DNS; preserved installation.log and installation-receipt.json; not compatibility failure",
+  "installed_distributions": 52,
+  "verification": "Streamlit/FastAPI/pytest imports + pipcheck PASS in isolated venv; base package versions unchanged"
+}

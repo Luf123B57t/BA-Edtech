@@ -1,0 +1,15 @@
+{
+  "status": "UNAPPLIED_PROPOSAL_ONLY",
+  "source_baseline_sha256": "ad2503caf5dd7ef2e0c57e93834b72110c6264caa230496ad5b2f962b9f642d2",
+  "scope": "N1-only mark_point and API-bounds mark_rule;N>1 chart path unchanged",
+  "syntax_check": "PASS; AST-extracted function executed only in memory for chart-schema checks",
+  "source_modified": false,
+  "release_v2_modified": false,
+  "new_release_created": false,
+  "scientific_changes": false,
+  "next_decision": "Do not apply patch or prepare successor release; owner chose to continue evidence collection. UI-303-01 remains OPEN; no criterion waived.",
+  "chart_candidate_checks": "UI-303-01-candidate-checks.json",
+  "chart_candidate_result": "6/6 PASS; no browser rendering",
+  "owner_decision": "DEFER_UI_CHANGE_CONTINUE_EVIDENCE",
+  "owner_decision_evidence": "owner-decision.json"
+}

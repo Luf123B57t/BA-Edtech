@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+    "-B",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "tests/test_intervals.py",
+    "--basetemp",
+    "/private/tmp/task207-closure.LmMDhV/pytest-final",
+    "--junitxml",
+    "/Users/minhdt/Desktop/Project BA/reports/task207-closure/pytest.xml"
+  ],
+  "started_utc": "2026-11-19T07:53:53.912870+00:00",
+  "finished_utc": "2026-11-19T07:54:25.645514+00:00",
+  "wall_seconds": 29.074858342999505,
+  "exit_code": 0,
+  "source_hashes": {
+    "src/models/intervals.py": "e7c145cbb0a8e735c781e476b7d416b085a494cd6f51cee2bf5b3ba5f9c69973",
+    "tests/test_intervals.py": "8cb8120ca29b906ba392b52b52d5efd79039a1c3f846f3055fdd3f5cb7be2b3f"
+  },
+  "temporary_output_root": "/private/tmp/task207-closure.LmMDhV/pytest-final"
+}

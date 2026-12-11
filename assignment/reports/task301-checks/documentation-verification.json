@@ -1,0 +1,88 @@
+{
+  "DAG": "ACYCLIC",
+  "active_markdown": 38,
+  "broken_links": [],
+  "diff_stat": {
+    "AGENTS.md": "1\t1\t/{private/tmp/task301-yrtin_op/before => Users/minhdt/Desktop/Project BA}/AGENTS.md",
+    "reports/m2-review.md": "6\t0\t/{private/tmp/task301-yrtin_op/before => Users/minhdt/Desktop/Project BA}/reports/m2-review.md",
+    "specs/review-report.md": "26\t0\t/{private/tmp/task301-yrtin_op/before => Users/minhdt/Desktop/Project BA}/specs/review-report.md",
+    "specs/tasks.md": "28\t2\t/{private/tmp/task301-yrtin_op/before => Users/minhdt/Desktop/Project BA}/specs/tasks.md",
+    "specs/traceability.md": "31\t5\t/{private/tmp/task301-yrtin_op/before => Users/minhdt/Desktop/Project BA}/specs/traceability.md"
+  },
+  "document_hashes": {
+    "AGENTS.md": "8cd4cab5ea18c4f5fbb981d6118c1812bc8173ac543ab77828fd4f2df0fa301c",
+    "reports/m2-review.md": "5beb34206c3480fea39f0b0ed53081aff83879c71e197e1d81eb181eedb498ee",
+    "specs/review-report.md": "8a96fac9e467e9b7ab029b4b809ef33cca92f4e6c3221306955bcd3a2cf4d613",
+    "specs/tasks.md": "6e9478420119adc6e174eac63869c009578a6d968c1151888418611a3a492dc8",
+    "specs/traceability.md": "3640cce6ab68105312f33b3b69b4a72bb09d656b64c2de55e76a6e0087edd5b8"
+  },
+  "git_diff": "NOT_AVAILABLE_NO_GIT_WORKTREE",
+  "local_links": 683,
+  "modified_files": [
+    "AGENTS.md",
+    "specs/review-report.md",
+    "specs/traceability.md",
+    "specs/tasks.md",
+    "reports/m2-review.md"
+  ],
+  "new_files": [
+    "docs/api-contract.md",
+    "reports/task301-checks/documentation-verification.json",
+    "reports/task301-checks/g6-closure.json",
+    "reports/task301-checks/protected-after.json",
+    "reports/task301-checks/protected-before.json",
+    "reports/task301-checks/pytest-exit-code.txt",
+    "reports/task301-checks/pytest.log",
+    "reports/task301-checks/pytest.xml",
+    "reports/task301-checks/serving-manifest.json",
+    "reports/task301-checks/test-run.json",
+    "reports/task301-checks/verification.json",
+    "reports/task301-checks/warm-smoke.json",
+    "specs/adr-024-task301-local-serving.md",
+    "src/api/app.py",
+    "tests/test_api.py"
+  ],
+  "new_source_and_contract_hashes": {
+    "docs/api-contract.md": "e11146f0c661576248eed28db6771086a58f2d2c146a0f9767f38091501ee43f",
+    "reports/task301-checks/serving-manifest.json": "e95be79b2c278177aca9debdffe6b98d0289f79741278d27139a10958089af83",
+    "specs/adr-024-task301-local-serving.md": "3622e68f41119e6877b99590bc47b0dbc4e84fcd40634ab967b7033fe8fcaf5e",
+    "src/api/app.py": "3a241ac9133fc75ff9d32c35ff4e45b26128cd76b161ab8d48ab9e18b495c262",
+    "tests/test_api.py": "796f2a953e51cc2714683ac074d0337de87f4cdf02f8db9066fb4f77564accff"
+  },
+  "no_index_diff_check": {
+    "AGENTS.md": "PASS",
+    "reports/m2-review.md": "PASS",
+    "specs/review-report.md": "PASS",
+    "specs/tasks.md": "PASS",
+    "specs/traceability.md": "PASS"
+  },
+  "original68AC": "VERBATIM_UNCHANGED_PINNED_SPEC",
+  "protected_before_after_MATCH": 148,
+  "receipts_sha256": {
+    "g6-closure.json": "7e9603843818a2ee8495d18bcb7c493aa12d607b02e8b35e0ced2802be692e15",
+    "protected-after.json": "d5148c80c5c24af709e612e7caa8295ac22661d9b754b73604285216fdeff71b",
+    "protected-before.json": "d5148c80c5c24af709e612e7caa8295ac22661d9b754b73604285216fdeff71b",
+    "pytest-exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "pytest.log": "a1e3941215d514c4c9280942a28df8e94e22ce94d5d7565b2a195e1e901a288d",
+    "pytest.xml": "43ee960c17dfc3597b58e1f16d515571043661acbbc3f5adb2e89281b55d3162",
+    "serving-manifest.json": "e95be79b2c278177aca9debdffe6b98d0289f79741278d27139a10958089af83",
+    "test-run.json": "f9b213069429ac60fbcea40cc94b0e1407bc28ea4f011ea49f5cb29238ec6b1f",
+    "verification.json": "bcdda8e2b5528d631a98ed957d1bfa66e53d85fcbb45de2ce5046bbdf4a93334",
+    "warm-smoke.json": "765262f115b9d1174b60ba18df92dff237407c6016976a888b7e845a36e8ec91"
+  },
+  "removed_files": [],
+  "requirements": {
+    "BLOCKED": 6,
+    "PASS": 45,
+    "PLANNED": 17
+  },
+  "status": "PASS",
+  "stop": "STOP_AFTER_TASK301_REVIEW",
+  "task_registry": {
+    "BLOCKED": 2,
+    "DONE": 20,
+    "TODO": 7
+  },
+  "tested_pins_MATCH": 5,
+  "verified_utc": "2026-11-19T11:15:33.435425+00:00"
+}

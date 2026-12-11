@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "checked_utc": "2026-11-27T16:34:13.715397+00:00",
+  "markdown_files": 7,
+  "local_link_targets_checked": 508,
+  "broken_local_targets": [],
+  "trailing_whitespace": [],
+  "existing_fragments_not_revalidated": 106,
+  "actual_receipt_counts_consistent": true,
+  "git_diff": "NOT_AVAILABLE_NO_PROJECT_GIT_WORKTREE; established previously, not repeated",
+  "manual_evidence_files": [],
+  "TASK303": "IN_PROGRESS_WAITING_OWNER_EVIDENCE",
+  "TASK304": "TODO_NOT_OPENED",
+  "replacement_link_update": {
+    "new_url": "https://ba-edtech-demo.streamlit.app",
+    "exact_case_query_links_validated": 5,
+    "old_host_absent_from_current_checklist": true,
+    "old_receipts_preserved": true,
+    "screenshot_header_frozen_total_match": true,
+    "external_browser_verification": "NOT_RUN; owner manual evidence ongoing"
+  }
+}

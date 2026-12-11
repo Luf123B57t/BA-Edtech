@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "pytest",
+    "tests/test_final_test.py",
+    "-q",
+    "--junitxml=/private/tmp/task208-sktbh86c/pytest.xml"
+  ],
+  "started_utc": "2026-11-19T10:13:36.967310+00:00",
+  "finished_utc": "2026-11-19T10:14:05.691841+00:00",
+  "runtime_seconds": 28.722724784000093,
+  "exit_code": 0,
+  "source_hashes": {
+    "src/evaluation/final_test.py": "a3fd07b3cc3223341fa55e5c9539703415c3d703c13aa340392cd41be181b4b5",
+    "tests/test_final_test.py": "d3f3f2810a4ae8d90617753d35c72fdf558cb3550e8f69411890e89435b55b1f",
+    "scripts/run_task208_final_test.py": "58a9cab3eb063ef53746e71a27e359970be2809542fc1bd06869b2cbcf071492"
+  }
+}

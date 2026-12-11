@@ -1,0 +1,27 @@
+{
+  "modified": [
+    "AGENTS.md",
+    "specs/tasks.md",
+    "specs/traceability.md",
+    "specs/review-report.md",
+    "docs/deployment.md"
+  ],
+  "created": [
+    "reports/task303-deployment/public-smoke-2026-11-20/changed-files.json",
+    "reports/task303-deployment/public-smoke-2026-11-20/checksums.json",
+    "reports/task303-deployment/public-smoke-2026-11-20/dashboard-observation.json",
+    "reports/task303-deployment/public-smoke-2026-11-20/documentation-verification.json",
+    "reports/task303-deployment/public-smoke-2026-11-20/exit-code.txt",
+    "reports/task303-deployment/public-smoke-2026-11-20/github-verification.json",
+    "reports/task303-deployment/public-smoke-2026-11-20/http-receipts.jsonl",
+    "reports/task303-deployment/public-smoke-2026-11-20/owner-confirmations.json",
+    "reports/task303-deployment/public-smoke-2026-11-20/review.md",
+    "reports/task303-deployment/public-smoke-2026-11-20/smoke-junit.xml",
+    "reports/task303-deployment/public-smoke-2026-11-20/verification-runner.py",
+    "reports/task303-deployment/public-smoke-2026-11-20/verification.json",
+    "reports/task303-deployment/public-smoke-2026-11-20/verification.log"
+  ],
+  "release_files_modified": [],
+  "scientific_files_modified": [],
+  "remote_files_modified_by_agent": []
+}

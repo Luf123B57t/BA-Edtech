@@ -1,0 +1,65 @@
+{
+  "DEMO01": "NOT_VERIFIED",
+  "E215_dashboard": "NOT_RUN",
+  "E302": "NOT_RUN",
+  "TASK302": "BLOCKED",
+  "active_markdown": 39,
+  "broken_links": [],
+  "current_document_hashes": {
+    "AGENTS.md": "5631f83c048cbcdf1ddfe3d7420de5b3f7aeb422e1b977e7b3dc4e7c02d9f6c8",
+    "specs/review-report.md": "e86064e0ac27545808aebe1853fab6bf2f46a27d9e003af9cadb9be0e560500d",
+    "specs/tasks.md": "603aaac25c38e187caca950e4849ba1c3eb7c2658231acdba079334a74316b56",
+    "specs/traceability.md": "87be6a5e346dbd1524c27fdcfa62e10b4a9b6bc94378e6d2addda31bcdac3e6c"
+  },
+  "diff_stat": {
+    "AGENTS.md": "1\t1\t/{private/tmp/task302-preflight-d9dmbfs3/before => Users/minhdt/Desktop/Project BA}/AGENTS.md",
+    "specs/review-report.md": "4\t0\t/{private/tmp/task302-preflight-d9dmbfs3/before => Users/minhdt/Desktop/Project BA}/specs/review-report.md",
+    "specs/tasks.md": "5\t1\t/{private/tmp/task302-preflight-d9dmbfs3/before => Users/minhdt/Desktop/Project BA}/specs/tasks.md",
+    "specs/traceability.md": "5\t1\t/{private/tmp/task302-preflight-d9dmbfs3/before => Users/minhdt/Desktop/Project BA}/specs/traceability.md"
+  },
+  "documentation_checks": "PASS",
+  "git_diff": "NOT_AVAILABLE_NO_GIT_WORKTREE",
+  "historical_scientific_API_artifacts": "163/163 UNCHANGED_SHA256; no rerun",
+  "implementation": "NOT_RUN_PREFLIGHT_BLOCKED",
+  "local_links": 698,
+  "modified_files": [
+    "AGENTS.md",
+    "specs/review-report.md",
+    "specs/traceability.md",
+    "specs/tasks.md"
+  ],
+  "network": "NOT_USED",
+  "new_files": [
+    "reports/task302-checks/preflight.json",
+    "reports/task302-checks/preflight.log",
+    "reports/task302-checks/verification.json",
+    "reports/task302-review.md"
+  ],
+  "no_index_diff_check": {
+    "AGENTS.md": "PASS",
+    "specs/review-report.md": "PASS",
+    "specs/tasks.md": "PASS",
+    "specs/traceability.md": "PASS"
+  },
+  "package_install": "NOT_RUN",
+  "preflight_sha256": "295dccf79e684ecf13ca8f27b6b49500a4fb937e3f743e28ca89ebe8652d8e9c",
+  "protected_MATCH": 163,
+  "pytest_exit_code": null,
+  "raw_preflight_log_sha256": "ba9207abbb10e5bc8860723ca6f1dd05cede6bfb5e0ae227f373a450024ca6b8",
+  "removed_files": [],
+  "requirements": {
+    "BLOCKED": 7,
+    "PASS": 45,
+    "PLANNED": 16
+  },
+  "screenshots": "NOT_RUN",
+  "status": "BLOCKED_DEPENDENCY",
+  "stop": "STOP_TASK302_BLOCKED",
+  "task_registry": {
+    "BLOCKED": 3,
+    "DONE": 20,
+    "TODO": 6
+  },
+  "tests_run": 0,
+  "verified_utc": "2026-11-19T11:52:58.426476+00:00"
+}

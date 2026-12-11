@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-11",
+  "status": "PASS",
+  "scope": "Fresh packaging smoke on exact staged repository; not scientific evaluation or cloud/browser verification",
+  "checks": [
+    {
+      "path": "/health/ready",
+      "http": 200
+    },
+    {
+      "path": "/metadata",
+      "http": 200
+    },
+    {
+      "path": "/docs",
+      "http": 200
+    },
+    {
+      "domain": "STEM",
+      "N": 1,
+      "http": 200,
+      "interval_status": "EXPLORATORY"
+    },
+    {
+      "domain": "STEM",
+      "N": 28,
+      "http": 200,
+      "interval_status": "EXPLORATORY"
+    },
+    {
+      "domain": "STEM",
+      "N": 56,
+      "http": 200,
+      "interval_status": "EXPLORATORY"
+    },
+    {
+      "domain": "Social Sciences",
+      "N": 1,
+      "http": 200,
+      "interval_status": "EXPLORATORY"
+    },
+    {
+      "domain": "Social Sciences",
+      "N": 28,
+      "http": 200,
+      "interval_status": "EXPLORATORY"
+    },
+    {
+      "domain": "Social Sciences",
+      "N": 56,
+      "http": 200,
+      "interval_status": "EXPLORATORY"
+    },
+    {
+      "strict_http": 409
+    },
+    {
+      "Streamlit_AppTest": "STEM",
+      "N": 1,
+      "charts": 2,
+      "exception_count": 0
+    },
+    {
+      "Streamlit_AppTest": "Social Sciences",
+      "N": 56,
+      "charts": 2,
+      "exception_count": 0
+    },
+    {
+      "local_HTTP_server": "FastAPI",
+      "http": 200,
+      "path": "/health/ready"
+    },
+    {
+      "local_HTTP_server": "Streamlit",
+      "http": 200,
+      "path": "/_stcore/health"
+    }
+  ],
+  "root_release_manifest_sha256": "04ea0d1645624f2d8eb29dfbc39ca413cf235eab7babc2e40715f78c7fa1c133",
+  "training_rerun": false,
+  "cloud_access": false,
+  "new_dependency_install": false,
+  "existing_scientific_tests_rerun": false
+}

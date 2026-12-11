@@ -1,0 +1,182 @@
+"""Focused TASK-207 only; toy fixtures, no training or old evaluator execution."""
+from pathlib import Path
+import ast
+import copy
+import json
+import math
+import numpy as np
+import pandas as pd
+import pytest
+from src.models import intervals as it
+from src.evaluation import splits as sp
+from src.evaluation import metrics as met
+from src.features import build as fe
+
+ROOT=Path(__file__).resolve().parents[1]
+
+def tuning():
+    candidates=[{'scope':'protocol_macro_category','protocol':'H28','model':m,'mae':v,'rmse':v+1} for m,v in zip(met.MODELS,[5.,3.,4.,2.])]
+    return {'final_test':'LOCKED','final_model_promotion':'NOT_RUN','metrics':candidates,'paired_loss':[]}
+
+def test_selection_h28_only_not_h56_calibration_or_test():
+    one=tuning();two=copy.deepcopy(one)
+    two['metrics'] += [{'scope':'protocol_macro_category','protocol':'H56','model':met.ETS,'mae':0.,'rmse':0.}]
+    two['calibration_outcomes']=['POISON'];two['test_outcomes']=['POISON']
+    assert it.select_model(one)==it.select_model(two)
+    assert it.select_model(one)['model']==met.ML
+
+def test_selection_tie_and_invalid_candidates():
+    d=tuning();d['metrics'][1].update(mae=2.,rmse=1.)
+    assert it.select_model(d)['model']==met.REFERENCE
+    d['metrics'].pop()
+    with pytest.raises(it.IntervalError):it.select_model(d)
+
+@pytest.mark.parametrize('values',[[],[np.nan],[np.inf],[True],['1'],[[1]]])
+def test_bad_residuals(values):
+    with pytest.raises(it.IntervalError):it.numbers(values)
+
+@pytest.mark.parametrize('point',[-1.,float('nan'),float('inf'),True,'1'])
+def test_bad_point(point):
+    with pytest.raises(it.IntervalError):it.interval(point,[1.,2.])
+
+def test_aggregation_before_absolute_error_not_sum_marginal_bands():
+    a={'STEM':np.ones(28)*10,'Social Sciences':np.ones(28)*10}
+    p={'STEM':np.ones(28)*8,'Social Sciences':np.ones(28)*12}
+    rows=it.aggregate_paths(a,p)
+    total=[r for r in rows if r['group']=='ALL_DOMAINS']
+    assert len(rows)==96 and all(x['error']==0 for x in total)
+    stemweek=next(x for x in rows if x['group']=='STEM' and x['unit']=='week')
+    assert stemweek['actual']==70 and stemweek['point']==56 and stemweek['error']==14
+    with pytest.raises(it.IntervalError):it.aggregate_paths({'STEM':a['STEM']},p)
+
+@pytest.mark.parametrize('K',[7,11])
+def test_insufficient_K_never_calibrated(K):
+    x=it.interval(5.,list(range(K)),independence=True,credible_heldout=True)
+    assert x['status']=='EXPLORATORY' and 'K_BELOW_12' in x['reasons'] and x['interval_level'] is None
+    assert x['n_effective'] is None
+
+def test_n_effective_conservative_formula_and_degenerate():
+    errors=np.sin(np.arange(18)/4)+np.arange(18)/100
+    d=it.dependence(errors)
+    assert 0<d['n_effective']<=18
+    for v in d['series'].values():
+        assert v['n_effective']==pytest.approx(min(18,18/(1+2*sum(max(0,r) for r in v['rho']))))
+    assert d['n_effective']==min(v['n_effective'] for v in d['series'].values())
+    assert it.dependence(np.ones(18))['n_effective'] is None
+
+def test_three_interval_states_and_strict_point_first():
+    unavailable=it.interval(10.,[]);assert unavailable['status']=='UNAVAILABLE' and unavailable['lower'] is None
+    exploratory=it.interval(10.,np.arange(18,dtype=float));assert exploratory['status']=='EXPLORATORY'
+    # A controlled fixture with separately asserted eligibility evidence, not real calibration certification.
+    rng=np.random.default_rng(91);errors=rng.normal(size=200)
+    calibrated=it.interval(10.,errors,independence=True,credible_heldout=True)
+    assert calibrated['status']=='CALIBRATED' and calibrated['interval_level']==.9
+    for b in [unavailable,exploratory,calibrated]:
+        assert it.response(10.,b)['http_status']==200
+        assert it.response(10.,b,'require_calibrated')['http_status']==(200 if b['status']=='CALIBRATED' else 409)
+    for b in [exploratory,calibrated]:assert isinstance(b['lower'],int) and isinstance(b['upper'],int) and 0<=b['lower']<=b['upper']
+    with pytest.raises(it.IntervalError):it.response(1.,exploratory,'unknown')
+
+def test_finite_sample_rank_and_selection_reuse():
+    b=it.interval(5.,list(range(7)))
+    assert b['rank']==8 and b['q']==6 and 'FINITE_SAMPLE_90_PERCENT_RANK_UNAVAILABLE' in b['reasons']
+    assert 'SELECTION_CALIBRATION_REUSE' in it.eligibility(20,20,isolated=False)
+    assert 'N_EFFECTIVE_BELOW_10_OR_INVALID' in it.eligibility(18,9.99)
+
+def test_coverage_CI_blocks_not_row_IID_and_deterministic():
+    assert it.coverage_ci(np.ones((3,28)))['lower'] is None
+    assert it.coverage_ci(np.ones((18,2)))['status']=='NOT_ESTIMABLE_DEGENERATE_COVERAGE'
+    matrix=np.array([[i%2,1-i%2] for i in range(18)])
+    a=it.coverage_ci(matrix);assert a==it.coverage_ci(matrix)
+    assert a['K']==18 and a['block_length']==5 and a['replicates']==500
+    assert a['lower'][0]==pytest.approx(1-a['upper'][1])
+    with pytest.raises(it.IntervalError):it.coverage_ci([[float('nan')]])
+
+@pytest.mark.parametrize('horizon,origin,count',[(28,871,15),(28,899,16),(28,927,17),(56,843,5),(56,899,6)])
+def test_mature_calibration_only_future_residual_poison(horizon,origin,count):
+    rows=[{'origin':o,'error':float(o)} for o in sp.PROTOCOLS[horizon].calibration]
+    valid=it.mature_errors(rows,origin,horizon);assert len(valid)==count
+    later=[{**r,'error':1e20 if r['origin']+horizon>origin else r['error']} for r in rows]
+    assert valid==it.mature_errors(later,origin,horizon)
+    assert it.interval(10.,valid)==it.interval(10.,it.mature_errors(later,origin,horizon))
+
+@pytest.mark.parametrize('stage,origin', [('test',955),('test',983),('tuning',365)])
+def test_forbidden_stage_before_IO(stage,origin,monkeypatch,tmp_path):
+    ledger=sp.AccessLedger(28);fold=sp.Fold(28,stage,origin,'STEM')
+    monkeypatch.setattr(it.pq,'read_table',lambda *a,**kw:pytest.fail('No forbidden label I/O'))
+    with pytest.raises(it.IntervalError):it.read_labels(tmp_path,fold,ledger)
+    with pytest.raises(it.IntervalError):it.frozen_points({'rows':[]},fold,met.ML)
+
+@pytest.mark.parametrize('horizon,stage,origin',[(28,'calibration',449),(28,'diagnostic',871),(56,'calibration',533),(56,'diagnostic',843)])
+def test_stage_ledger_and_exact_category_maturity_filter(horizon,stage,origin,monkeypatch,tmp_path):
+    fold=sp.Fold(horizon,stage,origin,'STEM');ledger=sp.AccessLedger(horizon);seen=[]
+    class Table:
+        def to_pandas(self):
+            idx=np.arange(origin+1,origin+horizon+1)
+            return pd.DataFrame({'scenario_id':'SIM_42_MAIN','published_domain':'STEM','time_index':idx,'date':sp.ANCHOR+pd.to_timedelta(idx,unit='D'),fe.TARGET:np.ones(horizon,dtype=int)})
+    def read(path,columns,filters):seen.append(filters);return Table()
+    monkeypatch.setattr(it.pq,'read_table',read)
+    with pytest.raises(sp.SplitError):it.read_labels(tmp_path,fold,ledger)
+    assert not seen
+    ledger.freeze_recipe('a'*64,knowledge_cutoff=sp.PROTOCOLS[horizon].freeze)
+    if stage=='diagnostic':ledger.complete_calibration('b'*64)
+    assert len(it.read_labels(tmp_path,fold,ledger))==horizon
+    assert seen==[[('scenario_id','=','SIM_42_MAIN'),('published_domain','=','STEM'),('time_index','>=',origin+1),('time_index','<=',origin+horizon)]]
+    assert ledger.events[-1]['knowledge_cutoff']==origin+horizon and ledger.phase!='test'
+
+def test_recipe_persisted_before_access_and_no_overwrite(tmp_path):
+    pins={}
+    for relative in [*it.SOURCES,'reports/ml-models.json']:
+        p=tmp_path/relative;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('fixture')
+        pins[relative]=fe.sha256(p)
+    protocols={str(h):{'policy':it.POLICY,'logical_freeze_cutoff':p.freeze,'calibration_origins':list(p.calibration),'diagnostic_origins':list(p.diagnostic),'selected_model':met.ML,'model_recipe':{},'model_recipe_sha256':it.digest({})} for h,p in sp.PROTOCOLS.items()}
+    value={'version':it.VERSION,'final_test':'LOCKED','source_hashes':pins,'protocols':protocols,'model_artifact':'reports/ml-models.json','selection':{'model':met.ML}}
+    value['recipe_sha256']=it.digest(value);path=tmp_path/'recipe.json';it.write_new(path,value)
+    assert it.load_recipe(tmp_path,path)==value
+    with pytest.raises(FileExistsError):it.write_new(path,value)
+    changed={**value,'final_test':'UNLOCKED'};path.write_text(json.dumps(changed))
+    with pytest.raises(it.IntervalError):it.load_recipe(tmp_path,path)
+
+def test_wrong_source_hash(tmp_path):
+    path=tmp_path/'source';path.write_text('a')
+    with pytest.raises(it.IntervalError):it.verify_pins(tmp_path,{'source':'a'*64})
+
+def test_scope_response_deterministic_and_wrong_counts():
+    assert it.interval(13.1,list(range(18)))==it.interval(13.1,list(range(18)))
+    assert 'CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED' in it.eligibility(18,18)
+    assert 'INDEPENDENCE_STABILITY_NOT_ESTABLISHED' in it.eligibility(18,18)
+
+def test_source_has_no_training_evaluation_or_unlock_call():
+    tree=ast.parse((ROOT/'src/models/intervals.py').read_text())
+    assert not any(isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute) and n.func.attr in ('fit','evaluate','unlock_final_test') for n in ast.walk(tree))
+
+
+def test_empty_protocols_rejected_even_with_recomputed_digest(tmp_path):
+    value={'version':it.VERSION,'final_test':'LOCKED','source_hashes':{},'protocols':{}}
+    value['recipe_sha256']=it.digest(value);path=tmp_path/'bad.json';it.write_new(path,value)
+    with pytest.raises(it.IntervalError,match='Both frozen protocols'):it.load_recipe(tmp_path,path)
+
+
+def test_toy_pipeline_freeze_order_counts_and_deterministic(tmp_path,monkeypatch):
+    (tmp_path/'model.json').write_text('{}')
+    recipe={'recipe_sha256':'a'*64,'selection':{'model':met.ML},'model_artifact':'model.json','source_hashes':{}}
+    monkeypatch.setattr(it,'load_recipe',lambda *a:recipe)
+    reads=[]
+    def labels(root,fold,ledger):
+        assert fold.stage in ('calibration','diagnostic')
+        ledger.authorize(fold,fold.stage,fold.origin+fold.horizon)
+        reads.append((fold.stage,fold.origin,fold.category))
+        return np.maximum(0,(np.arange(fold.horizon)+fold.origin)%11).astype(float)
+    monkeypatch.setattr(it,'read_labels',labels)
+    monkeypatch.setattr(it,'frozen_points',lambda document,fold,model:np.ones(fold.horizon)*5)
+    one=it.run(tmp_path,tmp_path/'recipe.json',tmp_path/'one.json')
+    two=it.run(tmp_path,tmp_path/'recipe.json',tmp_path/'two.json')
+    assert one==two and one['counts']=={'calibration_scopes':288,'calibration_residuals':3072,'diagnostic_intervals':672}
+    assert all(x['status']=='EXPLORATORY' for x in one['diagnostic_intervals'])
+    assert one['final_test']=='LOCKED' and all(stage!='test' for stage,_,_ in reads)
+    for horizon,events in one['access_events'].items():
+        assert events[0]['event']=='RECIPE_FREEZE_DECLARED'
+        assert events[-1]['event']=='OUTCOME_ACCESS_AUTHORIZED' and ':diagnostic:' in events[-1]['fold_id']
+        assert not any('UNLOCK' in x['event'] for x in events)
+    assert all(x['calibration_origin_max']+x['horizon']<=x['origin'] for x in one['diagnostic_intervals'])
+    with pytest.raises(it.IntervalError,match='OUTPUT_EXISTS'):it.run(tmp_path,tmp_path/'recipe.json',tmp_path/'one.json')

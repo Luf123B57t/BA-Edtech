@@ -1,0 +1,2 @@
+2026-11-18 23:56:09,802 INFO USER_EVALUATION_STARTED tuning-only H28/H56 separate;no model fitting/test unlock
+2026-11-18 23:56:15,587 INFO RUN_FINISHED counts={'tuning_fold_category_origins': 12, 'common_keys_per_model': 504, 'forecast_values': 2016, 'models': 4, 'baseline_paths': 24, 'ETS_paths': 12, 'ML_paths': 12};all outputs pending review;no final promotion

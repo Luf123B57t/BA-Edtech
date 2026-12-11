@@ -1,0 +1,138 @@
+{
+  "started_utc": "2026-11-20T06:58:07.729451+00:00",
+  "screenshots": [
+    {
+      "case": "exploratory",
+      "url": "http://127.0.0.1:50455/?domain=STEM&as_of=2026-08-13&horizon=28&strict=0",
+      "as_of": "2026-08-13",
+      "horizon": 28,
+      "expected_status": "EXPLORATORY",
+      "TEST_FIXTURE": false,
+      "canvas_count": 6,
+      "path": "reports/task302-run/screenshots/exploratory.png",
+      "sha256": "c99cfdce6bd4549a88387ea4728f29189ada3843b0f6ef8b9f3a20f2bb208683",
+      "assertion": "Real browser-rendered Streamlit UI; API forecast paths; no screenshot fabrication"
+    },
+    {
+      "case": "unavailable",
+      "url": "http://127.0.0.1:50455/?domain=STEM&as_of=2025-03-25&horizon=28&strict=0",
+      "as_of": "2025-03-25",
+      "horizon": 28,
+      "expected_status": "UNAVAILABLE",
+      "TEST_FIXTURE": false,
+      "canvas_count": 6,
+      "path": "reports/task302-run/screenshots/unavailable.png",
+      "sha256": "2f15b06afe04dff157c0ae0195f5f453aa9f92e755760bd56410f072eee78bd3",
+      "assertion": "Real browser-rendered Streamlit UI; API forecast paths; no screenshot fabrication"
+    },
+    {
+      "case": "calibrated-TEST-FIXTURE",
+      "url": "http://127.0.0.1:50456/?domain=STEM&as_of=2026-08-13&horizon=28&strict=0",
+      "as_of": "2026-08-13",
+      "horizon": 28,
+      "expected_status": "CALIBRATED",
+      "TEST_FIXTURE": true,
+      "canvas_count": 6,
+      "path": "reports/task302-run/screenshots/calibrated-TEST-FIXTURE.png",
+      "sha256": "f2bba9dc85475e33a67e41d934af3c88c2075c7054b69f5cb89701437d83c1fb",
+      "assertion": "Real browser-rendered Streamlit UI; API forecast paths; no screenshot fabrication"
+    },
+    {
+      "case": "strict-409",
+      "url": "http://127.0.0.1:50455/?domain=STEM&as_of=2026-08-13&horizon=28&strict=1",
+      "as_of": "2026-08-13",
+      "horizon": 28,
+      "expected_status": "INSUFFICIENT_CALIBRATION",
+      "TEST_FIXTURE": false,
+      "canvas_count": 0,
+      "path": "reports/task302-run/screenshots/strict-409.png",
+      "sha256": "6caffae1f6786649406e2ed440114d313804d73c32937e88571f27bf72fe93bd",
+      "assertion": "Real browser-rendered Streamlit UI; API forecast paths; no screenshot fabrication"
+    }
+  ],
+  "scope": "LOCAL_ONLY",
+  "browser": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "real_API_unchanged": true,
+  "model_fitting": false,
+  "scoring": false,
+  "fixture": "CALIBRATED is controlled TEST FIXTURE only",
+  "processes": [
+    {
+      "label": "api-local-smoke",
+      "pid": 37702,
+      "command": [
+        "/Users/minhdt/Desktop/Project BA/.venv-task302/bin/python",
+        "-m",
+        "uvicorn",
+        "src.api.app:app",
+        "--host",
+        "127.0.0.1",
+        "--port",
+        "50453"
+      ]
+    },
+    {
+      "label": "api-controlled-fixture",
+      "pid": 37703,
+      "command": [
+        "/Users/minhdt/Desktop/Project BA/.venv-task302/bin/python",
+        "/Users/minhdt/Desktop/Project BA/scripts/task302_browser_smoke.py",
+        "--fixture-api",
+        "50454"
+      ]
+    },
+    {
+      "label": "streamlit-real",
+      "pid": 37735,
+      "command": [
+        "/Users/minhdt/Desktop/Project BA/.venv-task302/bin/python",
+        "-m",
+        "streamlit",
+        "run",
+        "app/dashboard.py",
+        "--server.address=127.0.0.1",
+        "--server.port=50455",
+        "--server.headless=true",
+        "--browser.gatherUsageStats=false",
+        "--server.fileWatcherType=none"
+      ]
+    },
+    {
+      "label": "streamlit-test-fixture",
+      "pid": 37740,
+      "command": [
+        "/Users/minhdt/Desktop/Project BA/.venv-task302/bin/python",
+        "-m",
+        "streamlit",
+        "run",
+        "app/dashboard.py",
+        "--server.address=127.0.0.1",
+        "--server.port=50456",
+        "--server.headless=true",
+        "--browser.gatherUsageStats=false",
+        "--server.fileWatcherType=none"
+      ]
+    },
+    {
+      "label": "chrome-headless",
+      "pid": 37745,
+      "command": [
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+        "--headless=new",
+        "--no-first-run",
+        "--no-default-browser-check",
+        "--disable-background-networking",
+        "--disable-component-update",
+        "--disable-sync",
+        "--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1",
+        "--user-data-dir=/private/tmp/task302-browser-_u4k9us6/profile",
+        "--remote-debugging-port=50457",
+        "about:blank"
+      ]
+    }
+  ],
+  "status": "PASS",
+  "DEMO01": "PASS_LOCAL_REAL_BANDS_WITH_MARKED_CALIBRATED_FIXTURE",
+  "finished_utc": "2026-11-20T06:58:37.532476+00:00",
+  "owned_processes_cleaned_up": true
+}

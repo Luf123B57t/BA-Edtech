@@ -1,0 +1,26 @@
+{
+  "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+  "gate": "G6_INTERNAL_APPROVED_FOR_TASK301",
+  "generator_version": "TASK103-v1",
+  "input_hashes": {
+    "config/simulation.yaml": "0024978d06d977e11fd540103aa68defd7f7f52609ec374509c0c3e1323c6b27",
+    "data/features/category-enrollment.parquet": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+    "docs/metadata/module-domain.md": "073cf3aeda534b7e45588d6832b8157d8e9bc22767bca3ba96333ae80117ad14",
+    "reports/features-manifest.json": "9f9f7da617c769a02035460287c0182a95309cf4255d8e41fbb032a857022e88",
+    "reports/ml-models.json": "dff301ee821274f2839cb8d4c49ff868210dee8a68d8303c3cfebd21ae4d2189",
+    "reports/task207-closure/context-v2.json": "9babebe0082e3f510d7afe7b14c936906184289385ccdea38bbab8b9a6bea2be",
+    "reports/task207-closure/intervals-chronological.json": "8f9bd7644b56fcce08e1a10ff9dd345bc98b95ebee1898d17bd9cf8d68431137",
+    "reports/task207-recipe.json": "ac8909b822ad3637d9ef5957486a4e48f40c5834ee3fc3bea020c9e84ca5d9da",
+    "reports/task208-run/constructed-H28-o955.json": "5d8df8faa657007e5bdd7380bc300f4b7f45410f352824164b1cee244e290b21",
+    "reports/task208-run/constructed-H28-o983.json": "192739a911a4f2cc325047ac9b7688e3e69c916be3337c2e70a4fb395487be01",
+    "reports/task208-run/constructed-H56-o955.json": "91a1fc68c1d58e9fb707214eadccc7cc08ce5b5de1fbf4d15b38dbf7f3b27c2b",
+    "reports/task208-run/fit-receipts.json": "0d9a4093e23886c5fd0fe4a06747a76eab4d0039f99ec49145ad36a6a3be50ea"
+  },
+  "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+  "no_final_actual_inputs": true,
+  "no_fitting": true,
+  "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+  "scope": "LOCAL_INTERNAL_ONLY",
+  "selected_model": "HistGradientBoostingRegressor_fixed_seed42",
+  "version": "TASK301-local-artifact-v1"
+}

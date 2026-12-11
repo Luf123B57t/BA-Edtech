@@ -1,0 +1,28 @@
+{
+  "E-209..E-212": "NOT_VERIFIED_PENDING_REVIEW",
+  "checksums_sha256": "26f9e0de88d303f969703d21a43401ffbc53a3ed795539950735fd0472741ca8",
+  "counts": {
+    "ETS_paths": 12,
+    "ML_paths": 12,
+    "baseline_paths": 24,
+    "common_keys_per_model": 504,
+    "forecast_values": 2016,
+    "models": 4,
+    "tuning_fold_category_origins": 12
+  },
+  "cutoffs": {
+    "H28": 449,
+    "H56": 533
+  },
+  "exit_code": 0,
+  "final_test": "LOCKED",
+  "final_test_metrics": "DEFERRED_FINAL_TEST_LOCKED",
+  "finished_utc": "2026-11-18T16:56:15.588018+00:00",
+  "integrity": "MATCH",
+  "no_model_training": true,
+  "output_directory": "/Users/minhdt/Desktop/Project BA/reports/task206-run",
+  "protected_hash_count": 81,
+  "semantic_sha256": "579d92f814e71b6814e24de899b16c84d3b5e8ccc2146abe9372d207b6f1ec22",
+  "started_utc": "2026-11-18T16:56:09.802328+00:00",
+  "status": "RUN_COMPLETED_PENDING_REVIEW"
+}

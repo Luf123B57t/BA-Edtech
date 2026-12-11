@@ -1,0 +1,10 @@
+{
+  "Python": "3.12.6 (v3.12.6:a4a2d2b0d85, Sep  6 2024, 16:08:03) [Clang 13.0.0 (clang-1300.0.29.30)]",
+  "base_interpreter": "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+  "protected_MATCH": 166,
+  "TASK208": "DONE",
+  "TASK301": "DONE",
+  "authorization": "Project Owner permits task302 venv/pip/PyPI only; local development",
+  "base_pip_check_exit": 1,
+  "scratch": "/private/tmp/task302-resume-qz_9jzll"
+}

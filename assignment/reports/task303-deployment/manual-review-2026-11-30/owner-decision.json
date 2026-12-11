@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-30",
+  "source": "Owner reply to request_user_input_async call_906b5906e7a8446e8315039487fa7d8b question 0",
+  "owner_answer": "Chưa sửa, tiếp tục thu evidence",
+  "decision": "DEFER_UI_CHANGE_CONTINUE_EVIDENCE",
+  "issue": "UI-303-01",
+  "issue_status": "OPEN",
+  "successor_release_authorized": false,
+  "patch_applied": false,
+  "scope": "Continue TASK-303 evidence collection only; TASK-304 not opened",
+  "acceptance": "TASK-303 IN_PROGRESS; no acceptance waiver implied"
+}

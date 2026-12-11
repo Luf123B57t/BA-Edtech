@@ -1,0 +1,6 @@
+# NONSECRET example only. No account credentials belong in this release.
+TASK303_API_URL = "https://ba-enrollment-api.onrender.com"
+TASK303_ALLOWED_API_ORIGINS = "https://ba-enrollment-api.onrender.com"
+TASK303_API_TIMEOUT = "75"
+TASK303_RELEASE_SHA256 = "REPLACE_WITH_REVIEWED_RELEASE_MANIFEST_SHA256"
+# TASK303_LOCAL is absent in cloud. Actual assigned API hostname must be approved.

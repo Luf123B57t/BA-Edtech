@@ -1,0 +1,48 @@
+FIRST_REQUEST {"seconds": 27.829507005000778, "status_code": 200, "classification": "FIRST_OBSERVED_REQUEST; cold/warm process state not proven without provider logs", "started_utc": "2026-11-27T16:30:37.937425+00:00"}
+PASS current_readiness
+PASS current_metadata_frozen_parity
+PASS current_/health/live
+PASS current_/docs
+PASS current_frozen_parity:STEM:N1
+PASS current_frozen_parity:STEM:N7
+PASS current_frozen_parity:STEM:N8
+PASS current_frozen_parity:STEM:N28
+PASS current_frozen_parity:STEM:N29
+PASS current_frozen_parity:STEM:N35
+PASS current_frozen_parity:STEM:N56
+PASS current_frozen_parity:Social Sciences:N1
+PASS current_frozen_parity:Social Sciences:N7
+PASS current_frozen_parity:Social Sciences:N8
+PASS current_frozen_parity:Social Sciences:N28
+PASS current_frozen_parity:Social Sciences:N29
+PASS current_frozen_parity:Social Sciences:N35
+PASS current_frozen_parity:Social Sciences:N56
+PASS current_unavailable_no_fabricated_bounds
+PASS current_strict409
+PASS current_invalid_horizon422
+PASS current_ineligible_asof409
+PASS current_data_version409
+PASS current_deterministic_warm_1
+PASS current_deterministic_warm_2
+PASS current_deterministic_warm_3
+PASS current_deterministic_warm_4
+PASS current_deterministic_warm_5
+PASS current_github_public
+PASS current_local_release_pin
+PASS current_exact15_remote_files
+PASS current_remote_sha256:.gitignore
+PASS current_remote_sha256:.python-version
+PASS current_remote_sha256:.streamlit/config.toml
+PASS current_remote_sha256:NOTICE.md
+PASS current_remote_sha256:app/dashboard.py
+PASS current_remote_sha256:data/history.parquet
+PASS current_remote_sha256:data/responses.zip
+PASS current_remote_sha256:deploy/task303/api.py
+PASS current_remote_sha256:deploy/task303/dashboard.py
+PASS current_remote_sha256:deploy/task303/release.py
+PASS current_remote_sha256:deploy/task303/requirements-api.lock
+PASS current_remote_sha256:deploy/task303/requirements.txt
+PASS current_remote_sha256:deploy/task303/settings.example.toml
+PASS current_remote_sha256:release-manifest.json
+PASS current_remote_sha256:render.yaml
+{"status": "PASS", "checks": 46, "passed": 46, "failed": 0, "http_requests": 47, "fatal_error": null}

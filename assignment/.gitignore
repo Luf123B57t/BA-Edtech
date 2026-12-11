@@ -1,0 +1,14 @@
+# Include evidence and tests, which the deployment root ignores by default.
+!reports/
+!tests/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+archive/

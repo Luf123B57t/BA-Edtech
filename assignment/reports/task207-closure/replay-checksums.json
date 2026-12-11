@@ -1,0 +1,19 @@
+{
+  "changes": [
+    "version/execution provenance context",
+    "new chronological access ledger/69events vs64",
+    "5explicit interval-construction events",
+    "constructed/scored_as_of_index metadata and canonical diagnostic sorting"
+  ],
+  "durable_copy_sha256": "8f9bd7644b56fcce08e1a10ff9dd345bc98b95ebee1898d17bd9cf8d68431137",
+  "exact_serialized_replay": "PASS",
+  "first_sha256": "8f9bd7644b56fcce08e1a10ff9dd345bc98b95ebee1898d17bd9cf8d68431137",
+  "first_temporary_path": "/private/tmp/task207-closure.LmMDhV/pytest-final/task207-actual-asof0/replay-1.json",
+  "original_output_file_sha256": "2525f401722284a2dd4206c0da42ce41e6570274bc37e40fa7ec9af4d0d1df91",
+  "original_recipe_file_sha256": "ac8909b822ad3637d9ef5957486a4e48f40c5834ee3fc3bea020c9e84ca5d9da",
+  "original_scientific_projection_sha256": "543c4b0d1119c406416d141dfbf53ac1a09e3c5ab8d1842babf694a8f89fb22e",
+  "scientific_projection_sha256": "543c4b0d1119c406416d141dfbf53ac1a09e3c5ab8d1842babf694a8f89fb22e",
+  "second_sha256": "8f9bd7644b56fcce08e1a10ff9dd345bc98b95ebee1898d17bd9cf8d68431137",
+  "second_temporary_path": "/private/tmp/task207-closure.LmMDhV/pytest-final/task207-actual-asof0/replay-2.json",
+  "v1_v2_scientific_comparison": "IDENTICAL"
+}

@@ -1,0 +1,23 @@
+{
+  "algorithm": "SHA-256",
+  "self_excluded": true,
+  "files": {
+    "AGENTS.md": "35547f3582cc9a42ff66e907bbc3b2de629186375c286a8b308f2935a8bb7cbe",
+    "docs/deployment.md": "2811613689bba77675cc2bc7631f0b8bbe1d51eae14548a3769fcdb5014b2939",
+    "reports/task303-deployment/public-smoke-2026-11-20/changed-files.json": "90e4de5f87f35be0576d2d2aca5bebdefc3d9d8fd78e8c2e412f244d5e0e9ea7",
+    "reports/task303-deployment/public-smoke-2026-11-20/dashboard-observation.json": "dba79df51b3a7a137409bb265ba1640b824b18c7eb5b7a5df0035d2ba12cb477",
+    "reports/task303-deployment/public-smoke-2026-11-20/documentation-verification.json": "4e30fba475cba16b6d622e97747f662c761f174baa05e3e06cc33adde4923b40",
+    "reports/task303-deployment/public-smoke-2026-11-20/exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reports/task303-deployment/public-smoke-2026-11-20/github-verification.json": "b94030fd7e33a08ae26df6a63d868b3113e9a6e1e7e0d88b00bd32281e485a9a",
+    "reports/task303-deployment/public-smoke-2026-11-20/http-receipts.jsonl": "26e492e6ed3a68ed4c3dbd004575d7d78131aebdf2fcde10f32f9845f92eba49",
+    "reports/task303-deployment/public-smoke-2026-11-20/owner-confirmations.json": "a8baa0d0bf327927a02ea0698be3f755196be5c0070511f20ee90c2757b3b172",
+    "reports/task303-deployment/public-smoke-2026-11-20/review.md": "bc38993eb16f5f09868e1b1d7d6fdd43ac228703178c57959455387f2d768055",
+    "reports/task303-deployment/public-smoke-2026-11-20/smoke-junit.xml": "ae49c1db40e1e6466cc965780db2267d99fa2e9087d89d04a09a6bd78851d69f",
+    "reports/task303-deployment/public-smoke-2026-11-20/verification-runner.py": "e8a87132c4e83bf7a399693ee63b5d73b1cbe2a218bea467e09dabcfc53322ed",
+    "reports/task303-deployment/public-smoke-2026-11-20/verification.json": "6112a759d625bc2df93a0b3d8a044d7bc94d536608b16fc0a89760143e6bd5fa",
+    "reports/task303-deployment/public-smoke-2026-11-20/verification.log": "f8b89dd33d9f10ffca2f6ff056b255263aee4bef11ff1b7f63ee6293f667a03f",
+    "specs/review-report.md": "5043fae942b3a45416ae521fc6a4d7793ffa4663e4f0fb6466d7e05a17cd38fa",
+    "specs/tasks.md": "a4a93f914fee6d1333a424b50b77628dc78cfe663eb54c4b6531ce398b3a9996",
+    "specs/traceability.md": "17aecccb0471a4cff8d56c029902020e6e0fb404a55c7aa31f0dc2dbaa4379eb"
+  }
+}

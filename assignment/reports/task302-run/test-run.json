@@ -1,0 +1,31 @@
+{
+  "command": [
+    "/Users/minhdt/Desktop/Project BA/.venv-task302/bin/python",
+    "-m",
+    "pytest",
+    "tests/test_dashboard.py",
+    "-q",
+    "--junitxml=/Users/minhdt/Desktop/Project BA/reports/task302-run/pytest.xml"
+  ],
+  "started_utc": "2026-11-20T06:57:15.621749+00:00",
+  "finished_utc": "2026-11-20T06:57:31.823839+00:00",
+  "runtime_seconds": 16.201702319000105,
+  "exit_code": 0,
+  "source_hashes": {
+    "app/dashboard.py": "ad2503caf5dd7ef2e0c57e93834b72110c6264caa230496ad5b2f962b9f642d2",
+    "tests/test_dashboard.py": "7d716edb7741e2e22c446923cb9bdc873d9f7b4e1bba53738ef9cf93c1a9ddd2",
+    "scripts/task302_browser_smoke.py": "e02a33870064ff5e62b9895a2f91d95bca5d67120f99e645991d108192f2bedf",
+    "requirements-task302.in": "d0693da927046a75beb23d2844175428ec2c449cd399471db9b482b4c3a0842b",
+    "requirements-task302.lock": "370d2ed73b208f38b3e9025863ba3d8b01d0149932a10abe7528a21070b2c158",
+    "specs/adr-025-task302-local-dashboard.md": "9d0eb10f023d81bebca9bf294deee8a3b082feb8204690e0263a00454bd8f4d8"
+  },
+  "process_thread_limits": {
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "LOKY_MAX_CPU_COUNT": "1"
+  },
+  "environment": ".venv-task302",
+  "historical_model_tests_rerun": false
+}

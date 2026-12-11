@@ -1,0 +1,9 @@
+{
+  "local_new_links_checked": 15,
+  "broken_links": [],
+  "syntax_parse": "3/3 PASS",
+  "protected_before_after": "19/19 MATCH",
+  "test_rerun": "NOT_RUN; final code unchanged since 23/23 PASS",
+  "source_or_cloud_mutation": "Original root/frozen/scientific files and remote providers unchanged; successor UI copy only",
+  "exit_code": 0
+}

@@ -1,0 +1,6 @@
+tokenizers 0.19.1 has requirement huggingface-hub<1.0,>=0.16.4, but you have huggingface-hub 2.1.1.
+llama-index-llms-openai 0.7.10 has requirement openai<3,>=1.108.1, but you have openai 3.3.1.
+transformers 4.41.2 has requirement huggingface-hub<1.0,>=0.23.0, but you have huggingface-hub 2.1.1.
+tensorflow 2.16.2 has requirement protobuf!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,<5.0.0dev,>=3.20.3, but you have protobuf 6.33.6.
+datasets 5.0.1 has requirement huggingface-hub<2.0,>=0.25.0, but you have huggingface-hub 2.1.1.
+WARNING: The directory '/Users/minhdt/Library/Caches/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.

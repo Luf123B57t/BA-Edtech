@@ -1,0 +1,87 @@
+{
+  "as_of": "End-of-day; historical d uses d-1; recursive keeps original origin fixed",
+  "builder_sha256": "ac26e7fb3a657f267e3ab8e2fdd7bdfe816563ccac47123ebb898616dda746c1",
+  "categorical_predictor": "published_domain",
+  "config_sha256": "0024978d06d977e11fd540103aa68defd7f7f52609ec374509c0c3e1323c6b27",
+  "downstream_issues": [
+    "FE-CAT-01: category-aware metric/eligibility review before TASK-202+",
+    "FE-CAT-02: no category-to-course staffing or staff pooling"
+  ],
+  "encoding_policy": "Train-only one-hot; unseen error default/explicit indicator; reject SIM_CAT",
+  "event_aggregation": "OR across all members; flags checked against published scenario schedule",
+  "event_availability": "MAX(member event_known_at, schedule_known_at)<=origin UTC end-of-day",
+  "excluded_predictors": [
+    "expected_rate",
+    "noise_component",
+    "*_factor",
+    "future actual target",
+    "cohort base_volume/profile/normalizer",
+    "student identifiers/demographics"
+  ],
+  "gate": "G6_INTERNAL_APPROVED_FOR_TASK_201;SUBMISSION_ACCEPTANCE_PENDING",
+  "grain": [
+    "scenario_id",
+    "published_domain",
+    "date"
+  ],
+  "history_policy": "lags1/7/14/28;rolling_mean7/28 after shift1;never read actual after origin",
+  "mapping_sha256": "073cf3aeda534b7e45588d6832b8157d8e9bc22767bca3ba96333ae80117ad14",
+  "mapping_version": "OULAD_2017_TABLE_1",
+  "members": {
+    "STEM": [
+      "CCC",
+      "DDD",
+      "EEE",
+      "FFF"
+    ],
+    "Social Sciences": [
+      "AAA",
+      "BBB",
+      "GGG"
+    ]
+  },
+  "missing_policy": "Fail gaps/member/null targets; cold-start/unknown plans not ready; no imputation",
+  "numeric_predictors": [
+    "weekday",
+    "month",
+    "time_index",
+    "semester_start_flag",
+    "semester_end_flag",
+    "holiday_flag",
+    "campaign_flag",
+    "lag_1",
+    "lag_7",
+    "lag_14",
+    "lag_28",
+    "rolling_mean_7",
+    "rolling_mean_28"
+  ],
+  "observed_policy": "Relative runs remain separate diagnostics; never join to synthetic calendar",
+  "output_path": "data/features/category-enrollment.parquet",
+  "output_sha256": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+  "provenance": "SYNTHETIC_CATEGORY_DERIVED_NOT_OBSERVED_OU",
+  "published_domain_source": "EXTERNAL_VERIFIED_PAPER_TABLE_1",
+  "rows": 2192,
+  "scaling_policy": "Train-only standard ddof0/std0->1 if needed; tree identity",
+  "schema": {
+    "campaign_flag": "bool",
+    "category_enrollments": "int64",
+    "date": "timestamp[ns]",
+    "event_known_at": "timestamp[ns, tz=UTC]",
+    "holiday_flag": "bool",
+    "member_count": "int64",
+    "module_domain_mapping_version": "string",
+    "provenance": "string",
+    "published_domain": "string",
+    "published_domain_source": "string",
+    "scenario_id": "string",
+    "semester_end_flag": "bool",
+    "semester_start_flag": "bool",
+    "time_index": "int64"
+  },
+  "source_path": "data/processed/synthetic-enrollment-clean.parquet",
+  "source_sha256": "9f56ee6ce4e0cc39ae0c276ad304c89be89c5c2b2a59a848dac1cab331a724e6",
+  "target": "category_enrollments",
+  "total": 62247,
+  "version": "TASK201-category-v1"
+}

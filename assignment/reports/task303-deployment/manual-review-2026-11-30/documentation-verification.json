@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "verified_utc": "2026-11-30T16:51:39.116222+00:00",
+  "markdown_files": 8,
+  "local_link_targets_checked": 513,
+  "broken_local_targets": [],
+  "trailing_whitespace": [],
+  "existing_fragments_not_revalidated": 106,
+  "new_comparison_receipts_consistent": true,
+  "weekly_comparison": "15/15MATCH,exit0",
+  "unapplied_candidate_chart_checks": "6/6PASS,exit0;browserNOT_RUN",
+  "N1_daily_visibility": "OPEN_UI-303-01",
+  "daily_table_images": "NOT_VERIFIED_EXPANDER_CLOSED_OR_NOT_VISIBLE",
+  "source_or_release_changes": [],
+  "network_or_browser_actions": [],
+  "native_git_diff": "NOT_AVAILABLE_NO_PROJECT_WORKTREE;not rerun",
+  "TASK303": "IN_PROGRESS",
+  "TASK304": "TODO_NOT_OPENED"
+}

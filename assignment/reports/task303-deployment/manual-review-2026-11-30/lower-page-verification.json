@@ -1,0 +1,1079 @@
+{
+  "recorded_utc": "2026-11-30T16:48:24.008077+00:00",
+  "client_date": "2026-11-30",
+  "new_screenshots": 8,
+  "reviewed_cases": 4,
+  "weekly_rows_received": 15,
+  "weekly_rows_MATCH": 15,
+  "point_sum_display_tolerance": 5e-05,
+  "comparison_reason": "Compare new screenshot values with previously frozen response JSON; not a model/HTTP/test rerun",
+  "cases": [
+    {
+      "case": "A01",
+      "source_image_indices": [
+        1,
+        2
+      ],
+      "source": "Actual inline owner images; manually inspected and transcribed; no local originals supplied",
+      "classification": "OWNER_EXECUTED / AGENT_REVIEWED",
+      "frozen_member": "H28/955/STEM/28.json",
+      "weekly_chart": "PASS_VISUAL_BAR_COUNT_AND_AVAILABLE_OR_NULL_BOUNDS",
+      "weekly_table": "PASS",
+      "weekly_rows": [
+        {
+          "row": 1,
+          "observed": {
+            "start_date": "2026-08-14",
+            "end_date": "2026-08-20",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 741.6309,
+            "lower": 431,
+            "upper": 1052,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H28:STEM:week:1",
+              "calibration_max_label": 953,
+              "calibration_origins": [
+                449,
+                477,
+                505,
+                533,
+                561,
+                589,
+                617,
+                645,
+                673,
+                701,
+                729,
+                757,
+                785,
+                813,
+                841,
+                869,
+                897,
+                925
+              ],
+              "candidate_origin_blocks": 18,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": 13.554990084452157,
+              "n_effective_reason": "HEURISTIC_NOT_INDEPENDENCE_PROOF",
+              "n_raw": 18,
+              "reason_codes": [
+                "INDEPENDENCE_STABILITY_NOT_ESTABLISHED",
+                "CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 4
+            },
+            "covered_days": 7,
+            "end_date": "2026-08-20",
+            "interval_level": null,
+            "interval_method": "absolute_aggregate_error_quantile",
+            "interval_status": "EXPLORATORY",
+            "lower": 431,
+            "partial": false,
+            "point_sum": 741.6308561005924,
+            "start_date": "2026-08-14",
+            "upper": 1052
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "row": 2,
+          "observed": {
+            "start_date": "2026-08-21",
+            "end_date": "2026-08-27",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 648.4798,
+            "lower": 113,
+            "upper": 1184,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H28:STEM:week:2",
+              "calibration_max_label": 953,
+              "calibration_origins": [
+                449,
+                477,
+                505,
+                533,
+                561,
+                589,
+                617,
+                645,
+                673,
+                701,
+                729,
+                757,
+                785,
+                813,
+                841,
+                869,
+                897,
+                925
+              ],
+              "candidate_origin_blocks": 18,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": 10.762229348247516,
+              "n_effective_reason": "HEURISTIC_NOT_INDEPENDENCE_PROOF",
+              "n_raw": 18,
+              "reason_codes": [
+                "INDEPENDENCE_STABILITY_NOT_ESTABLISHED",
+                "CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 4
+            },
+            "covered_days": 7,
+            "end_date": "2026-08-27",
+            "interval_level": null,
+            "interval_method": "absolute_aggregate_error_quantile",
+            "interval_status": "EXPLORATORY",
+            "lower": 113,
+            "partial": false,
+            "point_sum": 648.4797637560068,
+            "start_date": "2026-08-21",
+            "upper": 1184
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "row": 3,
+          "observed": {
+            "start_date": "2026-08-28",
+            "end_date": "2026-09-03",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 565.2817,
+            "lower": 32,
+            "upper": 1099,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H28:STEM:week:3",
+              "calibration_max_label": 953,
+              "calibration_origins": [
+                449,
+                477,
+                505,
+                533,
+                561,
+                589,
+                617,
+                645,
+                673,
+                701,
+                729,
+                757,
+                785,
+                813,
+                841,
+                869,
+                897,
+                925
+              ],
+              "candidate_origin_blocks": 18,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": 10.634060286871687,
+              "n_effective_reason": "HEURISTIC_NOT_INDEPENDENCE_PROOF",
+              "n_raw": 18,
+              "reason_codes": [
+                "INDEPENDENCE_STABILITY_NOT_ESTABLISHED",
+                "CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 4
+            },
+            "covered_days": 7,
+            "end_date": "2026-09-03",
+            "interval_level": null,
+            "interval_method": "absolute_aggregate_error_quantile",
+            "interval_status": "EXPLORATORY",
+            "lower": 32,
+            "partial": false,
+            "point_sum": 565.2817224551084,
+            "start_date": "2026-08-28",
+            "upper": 1099
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "row": 4,
+          "observed": {
+            "start_date": "2026-09-04",
+            "end_date": "2026-09-10",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 533.7673,
+            "lower": 0,
+            "upper": 1079,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H28:STEM:week:4",
+              "calibration_max_label": 953,
+              "calibration_origins": [
+                449,
+                477,
+                505,
+                533,
+                561,
+                589,
+                617,
+                645,
+                673,
+                701,
+                729,
+                757,
+                785,
+                813,
+                841,
+                869,
+                897,
+                925
+              ],
+              "candidate_origin_blocks": 18,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": 9.819653088417697,
+              "n_effective_reason": "HEURISTIC_NOT_INDEPENDENCE_PROOF",
+              "n_raw": 18,
+              "reason_codes": [
+                "N_EFFECTIVE_BELOW_10_OR_INVALID",
+                "INDEPENDENCE_STABILITY_NOT_ESTABLISHED",
+                "CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 4
+            },
+            "covered_days": 7,
+            "end_date": "2026-09-10",
+            "interval_level": null,
+            "interval_method": "absolute_aggregate_error_quantile",
+            "interval_status": "EXPLORATORY",
+            "lower": 0,
+            "partial": false,
+            "point_sum": 533.7672646913012,
+            "start_date": "2026-09-04",
+            "upper": 1079
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        }
+      ],
+      "daily_chart": "PASS_VISUAL_HISTORY_FORECAST_CUTOFF_AND_API_BAND",
+      "daily_table": "NOT_VERIFIED_EXPANDER_NOT_OPEN_OR_NOT_VISIBLE",
+      "expander_observed": "COLLAPSED",
+      "original_image_paths": null,
+      "original_image_sha256": null
+    },
+    {
+      "case": "A02",
+      "source_image_indices": [
+        3,
+        4
+      ],
+      "source": "Actual inline owner images; manually inspected and transcribed; no local originals supplied",
+      "classification": "OWNER_EXECUTED / AGENT_REVIEWED",
+      "frozen_member": "H56/955/Social Sciences/56.json",
+      "weekly_chart": "PASS_VISUAL_BAR_COUNT_AND_AVAILABLE_OR_NULL_BOUNDS",
+      "weekly_table": "PASS",
+      "weekly_rows": [
+        {
+          "row": 1,
+          "observed": {
+            "start_date": "2026-08-14",
+            "end_date": "2026-08-20",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 280.0531,
+            "lower": 253,
+            "upper": 307,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H56:Social Sciences:week:1",
+              "calibration_max_label": 925,
+              "calibration_origins": [
+                533,
+                589,
+                645,
+                701,
+                757,
+                813,
+                869
+              ],
+              "candidate_origin_blocks": 7,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": null,
+              "n_effective_reason": "INSUFFICIENT_K_FOR_STABLE_ESTIMATE",
+              "n_raw": 7,
+              "reason_codes": [
+                "K_BELOW_12",
+                "N_EFFECTIVE_UNKNOWN",
+                "INDEPENDENCE_STABILITY_NOT_ESTABLISHED",
+                "CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED",
+                "FINITE_SAMPLE_90_PERCENT_RANK_UNAVAILABLE"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 3
+            },
+            "covered_days": 7,
+            "end_date": "2026-08-20",
+            "interval_level": null,
+            "interval_method": "absolute_aggregate_error_quantile",
+            "interval_status": "EXPLORATORY",
+            "lower": 253,
+            "partial": false,
+            "point_sum": 280.0531332722955,
+            "start_date": "2026-08-14",
+            "upper": 307
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "row": 2,
+          "observed": {
+            "start_date": "2026-08-21",
+            "end_date": "2026-08-27",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 286.2405,
+            "lower": 247,
+            "upper": 325,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H56:Social Sciences:week:2",
+              "calibration_max_label": 925,
+              "calibration_origins": [
+                533,
+                589,
+                645,
+                701,
+                757,
+                813,
+                869
+              ],
+              "candidate_origin_blocks": 7,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": null,
+              "n_effective_reason": "INSUFFICIENT_K_FOR_STABLE_ESTIMATE",
+              "n_raw": 7,
+              "reason_codes": [
+                "K_BELOW_12",
+                "N_EFFECTIVE_UNKNOWN",
+                "INDEPENDENCE_STABILITY_NOT_ESTABLISHED",
+                "CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED",
+                "FINITE_SAMPLE_90_PERCENT_RANK_UNAVAILABLE"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 3
+            },
+            "covered_days": 7,
+            "end_date": "2026-08-27",
+            "interval_level": null,
+            "interval_method": "absolute_aggregate_error_quantile",
+            "interval_status": "EXPLORATORY",
+            "lower": 247,
+            "partial": false,
+            "point_sum": 286.2404732965529,
+            "start_date": "2026-08-21",
+            "upper": 325
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "row": 3,
+          "observed": {
+            "start_date": "2026-08-28",
+            "end_date": "2026-09-03",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 303.9546,
+            "lower": 212,
+            "upper": 396,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H56:Social Sciences:week:3",
+              "calibration_max_label": 925,
+              "calibration_origins": [
+                533,
+                589,
+                645,
+                701,
+                757,
+                813,
+                869
+              ],
+              "candidate_origin_blocks": 7,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": null,
+              "n_effective_reason": "INSUFFICIENT_K_FOR_STABLE_ESTIMATE",
+              "n_raw": 7,
+              "reason_codes": [
+                "K_BELOW_12",
+                "N_EFFECTIVE_UNKNOWN",
+                "INDEPENDENCE_STABILITY_NOT_ESTABLISHED",
+                "CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED",
+                "FINITE_SAMPLE_90_PERCENT_RANK_UNAVAILABLE"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 3
+            },
+            "covered_days": 7,
+            "end_date": "2026-09-03",
+            "interval_level": null,
+            "interval_method": "absolute_aggregate_error_quantile",
+            "interval_status": "EXPLORATORY",
+            "lower": 212,
+            "partial": false,
+            "point_sum": 303.9545530132117,
+            "start_date": "2026-08-28",
+            "upper": 396
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "row": 4,
+          "observed": {
+            "start_date": "2026-09-04",
+            "end_date": "2026-09-10",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 322.4728,
+            "lower": 172,
+            "upper": 473,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H56:Social Sciences:week:4",
+              "calibration_max_label": 925,
+              "calibration_origins": [
+                533,
+                589,
+                645,
+                701,
+                757,
+                813,
+                869
+              ],
+              "candidate_origin_blocks": 7,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": null,
+              "n_effective_reason": "INSUFFICIENT_K_FOR_STABLE_ESTIMATE",
+              "n_raw": 7,
+              "reason_codes": [
+                "K_BELOW_12",
+                "N_EFFECTIVE_UNKNOWN",
+                "INDEPENDENCE_STABILITY_NOT_ESTABLISHED",
+                "CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED",
+                "FINITE_SAMPLE_90_PERCENT_RANK_UNAVAILABLE"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 3
+            },
+            "covered_days": 7,
+            "end_date": "2026-09-10",
+            "interval_level": null,
+            "interval_method": "absolute_aggregate_error_quantile",
+            "interval_status": "EXPLORATORY",
+            "lower": 172,
+            "partial": false,
+            "point_sum": 322.47284293482886,
+            "start_date": "2026-09-04",
+            "upper": 473
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "row": 5,
+          "observed": {
+            "start_date": "2026-09-11",
+            "end_date": "2026-09-17",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 332.6536,
+            "lower": 149,
+            "upper": 516,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H56:Social Sciences:week:5",
+              "calibration_max_label": 925,
+              "calibration_origins": [
+                533,
+                589,
+                645,
+                701,
+                757,
+                813,
+                869
+              ],
+              "candidate_origin_blocks": 7,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": null,
+              "n_effective_reason": "INSUFFICIENT_K_FOR_STABLE_ESTIMATE",
+              "n_raw": 7,
+              "reason_codes": [
+                "K_BELOW_12",
+                "N_EFFECTIVE_UNKNOWN",
+                "INDEPENDENCE_STABILITY_NOT_ESTABLISHED",
+                "CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED",
+                "FINITE_SAMPLE_90_PERCENT_RANK_UNAVAILABLE"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 3
+            },
+            "covered_days": 7,
+            "end_date": "2026-09-17",
+            "interval_level": null,
+            "interval_method": "absolute_aggregate_error_quantile",
+            "interval_status": "EXPLORATORY",
+            "lower": 149,
+            "partial": false,
+            "point_sum": 332.65359307106985,
+            "start_date": "2026-09-11",
+            "upper": 516
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "row": 6,
+          "observed": {
+            "start_date": "2026-09-18",
+            "end_date": "2026-09-24",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 202.177,
+            "lower": 0,
+            "upper": 482,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H56:Social Sciences:week:6",
+              "calibration_max_label": 925,
+              "calibration_origins": [
+                533,
+                589,
+                645,
+                701,
+                757,
+                813,
+                869
+              ],
+              "candidate_origin_blocks": 7,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": null,
+              "n_effective_reason": "INSUFFICIENT_K_FOR_STABLE_ESTIMATE",
+              "n_raw": 7,
+              "reason_codes": [
+                "K_BELOW_12",
+                "N_EFFECTIVE_UNKNOWN",
+                "INDEPENDENCE_STABILITY_NOT_ESTABLISHED",
+                "CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED",
+                "FINITE_SAMPLE_90_PERCENT_RANK_UNAVAILABLE"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 3
+            },
+            "covered_days": 7,
+            "end_date": "2026-09-24",
+            "interval_level": null,
+            "interval_method": "absolute_aggregate_error_quantile",
+            "interval_status": "EXPLORATORY",
+            "lower": 0,
+            "partial": false,
+            "point_sum": 202.1770492511575,
+            "start_date": "2026-09-18",
+            "upper": 482
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "row": 7,
+          "observed": {
+            "start_date": "2026-09-25",
+            "end_date": "2026-10-01",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 132.4578,
+            "lower": 0,
+            "upper": 451,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H56:Social Sciences:week:7",
+              "calibration_max_label": 925,
+              "calibration_origins": [
+                533,
+                589,
+                645,
+                701,
+                757,
+                813,
+                869
+              ],
+              "candidate_origin_blocks": 7,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": null,
+              "n_effective_reason": "INSUFFICIENT_K_FOR_STABLE_ESTIMATE",
+              "n_raw": 7,
+              "reason_codes": [
+                "K_BELOW_12",
+                "N_EFFECTIVE_UNKNOWN",
+                "INDEPENDENCE_STABILITY_NOT_ESTABLISHED",
+                "CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED",
+                "FINITE_SAMPLE_90_PERCENT_RANK_UNAVAILABLE"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 3
+            },
+            "covered_days": 7,
+            "end_date": "2026-10-01",
+            "interval_level": null,
+            "interval_method": "absolute_aggregate_error_quantile",
+            "interval_status": "EXPLORATORY",
+            "lower": 0,
+            "partial": false,
+            "point_sum": 132.45781402129714,
+            "start_date": "2026-09-25",
+            "upper": 451
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "row": 8,
+          "observed": {
+            "start_date": "2026-10-02",
+            "end_date": "2026-10-08",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 108.3045,
+            "lower": 0,
+            "upper": 476,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H56:Social Sciences:week:8",
+              "calibration_max_label": 925,
+              "calibration_origins": [
+                533,
+                589,
+                645,
+                701,
+                757,
+                813,
+                869
+              ],
+              "candidate_origin_blocks": 7,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": null,
+              "n_effective_reason": "INSUFFICIENT_K_FOR_STABLE_ESTIMATE",
+              "n_raw": 7,
+              "reason_codes": [
+                "K_BELOW_12",
+                "N_EFFECTIVE_UNKNOWN",
+                "INDEPENDENCE_STABILITY_NOT_ESTABLISHED",
+                "CREDIBLE_HELDOUT_COVERAGE_CI_NOT_ESTABLISHED",
+                "FINITE_SAMPLE_90_PERCENT_RANK_UNAVAILABLE"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 3
+            },
+            "covered_days": 7,
+            "end_date": "2026-10-08",
+            "interval_level": null,
+            "interval_method": "absolute_aggregate_error_quantile",
+            "interval_status": "EXPLORATORY",
+            "lower": 0,
+            "partial": false,
+            "point_sum": 108.30454712233322,
+            "start_date": "2026-10-02",
+            "upper": 476
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        }
+      ],
+      "daily_chart": "PASS_VISUAL_HISTORY_FORECAST_CUTOFF_AND_API_BAND",
+      "daily_table": "NOT_VERIFIED_EXPANDER_NOT_OPEN_OR_NOT_VISIBLE",
+      "expander_observed": "COLLAPSED",
+      "original_image_paths": null,
+      "original_image_sha256": null
+    },
+    {
+      "case": "A03",
+      "source_image_indices": [
+        5,
+        6
+      ],
+      "source": "Actual inline owner images; manually inspected and transcribed; no local originals supplied",
+      "classification": "OWNER_EXECUTED / AGENT_REVIEWED",
+      "frozen_member": "H28/449/Social Sciences/8.json",
+      "weekly_chart": "PASS_VISUAL_BAR_COUNT_AND_AVAILABLE_OR_NULL_BOUNDS",
+      "weekly_table": "PASS",
+      "weekly_rows": [
+        {
+          "row": 1,
+          "observed": {
+            "start_date": "2025-03-26",
+            "end_date": "2025-04-01",
+            "covered_days": 7,
+            "partial": false,
+            "point_sum": 34.5286,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "aggregate_scope": "H28:Social Sciences:week:1",
+              "calibration_max_label": null,
+              "calibration_origins": [],
+              "candidate_origin_blocks": 0,
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+              "independence": "NOT_ESTABLISHED",
+              "model_recipe_sha256": "acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8",
+              "n_effective": null,
+              "n_effective_reason": "INSUFFICIENT_K",
+              "n_raw": 0,
+              "reason_codes": [
+                "INSUFFICIENT_MATURE_CALIBRATION"
+              ],
+              "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+              "represented_course_count": 3
+            },
+            "covered_days": 7,
+            "end_date": "2025-04-01",
+            "interval_level": null,
+            "interval_method": null,
+            "interval_status": "UNAVAILABLE",
+            "lower": null,
+            "partial": false,
+            "point_sum": 34.52856538706444,
+            "start_date": "2025-03-26",
+            "upper": null
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "row": 2,
+          "observed": {
+            "start_date": "2025-04-02",
+            "end_date": "2025-04-02",
+            "covered_days": 1,
+            "partial": true,
+            "point_sum": 3.9803,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "reason_codes": [
+                "PARTIAL_WEEK_UNSUPPORTED"
+              ]
+            },
+            "covered_days": 1,
+            "end_date": "2025-04-02",
+            "interval_level": null,
+            "interval_method": null,
+            "interval_status": "UNAVAILABLE",
+            "lower": null,
+            "partial": true,
+            "point_sum": 3.980315643011968,
+            "start_date": "2025-04-02",
+            "upper": null
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        }
+      ],
+      "daily_chart": "PASS_VISUAL_HISTORY_FORECAST_CUTOFF_NO_FABRICATED_BAND",
+      "daily_table": "NOT_VERIFIED_EXPANDER_NOT_OPEN_OR_NOT_VISIBLE",
+      "expander_observed": "NOT_VISIBLE_IN_CROP",
+      "original_image_paths": null,
+      "original_image_sha256": null
+    },
+    {
+      "case": "A05",
+      "source_image_indices": [
+        7,
+        8
+      ],
+      "source": "Actual inline owner images; manually inspected and transcribed; no local originals supplied",
+      "classification": "OWNER_EXECUTED / AGENT_REVIEWED",
+      "frozen_member": "H28/955/STEM/1.json",
+      "weekly_chart": "PASS_VISUAL_BAR_COUNT_AND_AVAILABLE_OR_NULL_BOUNDS",
+      "weekly_table": "PASS",
+      "weekly_rows": [
+        {
+          "row": 1,
+          "observed": {
+            "start_date": "2026-08-14",
+            "end_date": "2026-08-14",
+            "covered_days": 1,
+            "partial": true,
+            "point_sum": 69.0533,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "expected": {
+            "calibration_evidence": {
+              "coverage_ci_status": "NOT_ESTIMABLE_INSUFFICIENT_TEST_BLOCKS",
+              "reason_codes": [
+                "PARTIAL_WEEK_UNSUPPORTED"
+              ]
+            },
+            "covered_days": 1,
+            "end_date": "2026-08-14",
+            "interval_level": null,
+            "interval_method": null,
+            "interval_status": "UNAVAILABLE",
+            "lower": null,
+            "partial": true,
+            "point_sum": 69.05330468011229,
+            "start_date": "2026-08-14",
+            "upper": null
+          },
+          "matches": {
+            "start_date": true,
+            "end_date": true,
+            "covered_days": true,
+            "partial": true,
+            "point_sum": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        }
+      ],
+      "daily_chart": "OPEN_UI_303_01_SINGLE_POINT_NOT_VISIBLE",
+      "daily_table": "NOT_VERIFIED_EXPANDER_NOT_OPEN_OR_NOT_VISIBLE",
+      "expander_observed": "COLLAPSED",
+      "original_image_paths": null,
+      "original_image_sha256": null
+    }
+  ],
+  "open_issue": {
+    "id": "UI-303-01",
+    "scope": "N1 daily forecast/interval visibility",
+    "observed": "A05 dailychart shows history and cutoff but no clearly visible orange single-day forecast/band; weeklybar/table and header do show correct69.0533 point",
+    "source_cause": "app/dashboard.py daily_chart uses mark_line/mark_area without single-point marker or interval rule",
+    "status": "OPEN_NOT_FIXED; originalrelease/source immutable",
+    "data_correct": true,
+    "proposed_patch": "UI-303-01-proposed.patch",
+    "proposal_applied": false,
+    "requires": "Owner-reviewed successor UI release before changing serving bytes/pin; no scientific data/model change"
+  },
+  "daily_vs_weekly_status": {
+    "case": "A05",
+    "daily_status": "EXPLORATORY",
+    "weekly_status": "UNAVAILABLE",
+    "valid": true,
+    "reason": "One-day partialweek lacks aggregate interval support; never fabricate weekly bounds or sum marginal bands"
+  },
+  "acceptance": {
+    "TASK303": "IN_PROGRESS / CHARTS_WEEKLY_REVIEWED_DAILY_AND_PROVIDER_PENDING",
+    "E303": "PARTIAL:3dailycharts and4weeklycharts/tables reviewed;4daily tables not visible;N1 daily rendering issue open;operational evidence pending",
+    "E003": "PARTIAL:prior owner confirms Render check meets requirements;no provider rawrecords newly supplied",
+    "TASK304": "TODO_NOT_OPENED",
+    "TASK305": "TODO_NOT_OPENED"
+  },
+  "no_model_or_scientific_execution": true,
+  "no_source_or_release_modifications": true,
+  "no_browser_or_provider_actions": true
+}

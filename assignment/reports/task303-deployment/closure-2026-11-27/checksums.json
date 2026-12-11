@@ -1,0 +1,25 @@
+{
+  "algorithm": "SHA-256",
+  "self_excluded": true,
+  "files": {
+    "AGENTS.md": "4ba2f563270ec0a69701e0030d97fdf6d2cb9d865cccb6f8655067c7fe5ac0c6",
+    "docs/deployment.md": "19416059a639831d6c100e051881d9c04ccd711ee453db1d479424eb5790d850",
+    "reports/task303-deployment/closure-2026-11-27/changed-files.json": "435a465d82dcb23213831f8094e0aec86de3ad1934f5ad43eaebd8604ad18a0e",
+    "reports/task303-deployment/closure-2026-11-27/dashboard-frontdoor.json": "dbeeb8ec0064c89bab7fa8ac2184c3109ceb7c3c961d7420d012ede9a6aac5cd",
+    "reports/task303-deployment/closure-2026-11-27/documentation-verification.json": "dd85ae00ce8120dcad8250a844e06984a165cf78ae7841cf50b987d80fe18519",
+    "reports/task303-deployment/closure-2026-11-27/http-receipts.jsonl": "e7f1613d24f4a95663db39e496a4cae769051a47598af82ea574266bd16a7e22",
+    "reports/task303-deployment/closure-2026-11-27/manual-checklist.md": "ad3955ca4b293abaaed833988e92d2441dd1b9231a3af2d120eeac49df2e5052",
+    "reports/task303-deployment/closure-2026-11-27/owner-browser-choice.json": "9ebcc3157dbf2944a9d7eabfae6446d7d0aced433c87ad52fc4b67d07113b8e7",
+    "reports/task303-deployment/closure-2026-11-27/protected-integrity.json": "75d53e840cb25eb2f19c4da2d83b97eb041e5368a09c9d8cbf34858b4ef78454",
+    "reports/task303-deployment/closure-2026-11-27/public-recheck-exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "reports/task303-deployment/closure-2026-11-27/public-recheck-junit.xml": "8fa6d3d4c8ef91a2240532c64abaab5ad36d45ab4ae755e8d80dd37da0ea685e",
+    "reports/task303-deployment/closure-2026-11-27/public-recheck.json": "70ef6d2fc5377c4952ff7bd732501fb4d3747ba9934bd52a933e70d3de0c9f78",
+    "reports/task303-deployment/closure-2026-11-27/public-recheck.log": "9f0d763fb31a8e668db11eecba28d817c0b7eb48371fc01dbf0d23205c65e64b",
+    "reports/task303-deployment/closure-2026-11-27/recheck-public.py": "3a960a14d0cbf36a42915bc0e1bdac6aae40c6c167c6cc5bfc594d9f8c553fdf",
+    "reports/task303-deployment/closure-2026-11-27/review.md": "7c44b651ccc6d2fa3d2f5540885f58cf79dc844b10f17e3402a8a57955420efa",
+    "specs/review-report.md": "7bfe162a2e072d97d76914a37f3ad6d19a17fcf6d03afbba61432f51e16d04bc",
+    "specs/tasks.md": "f497535488a3a12e048dc542cad25437f58c141bfbbd7d0511e4073701723e64",
+    "specs/traceability.md": "1dd9420429c04abbd1f9e8ee359b9e2a5fc42fde6a24703ab1f633f8e0dc92a0",
+    "reports/task303-deployment/closure-2026-11-27/owner-ui-replacement.json": "ad29d197f95d844c854e07d28bc27ea865bebbe699023795dde1f49957268d68"
+  }
+}

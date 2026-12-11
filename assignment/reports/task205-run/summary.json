@@ -1,0 +1,32 @@
+{
+  "E-208": "NOT_VERIFIED_PENDING_REVIEW",
+  "counts": {
+    "eligible": 72,
+    "failed": 0,
+    "fallback": 0,
+    "folds": 78,
+    "ineligible": 0,
+    "locked": 6,
+    "predictions": 2688,
+    "success": 72
+  },
+  "coverage_check": "PASS",
+  "exit_code": 0,
+  "final_test": "LOCKED",
+  "finished_utc": "2026-11-18T14:22:02.702598+00:00",
+  "integrity": "MATCH",
+  "manifest_sha256": "dff301ee821274f2839cb8d4c49ff868210dee8a68d8303c3cfebd21ae4d2189",
+  "model_version": "TASK205-category-HistGB-v1",
+  "outputs": {
+    "log": "/Users/minhdt/Desktop/Project BA/reports/task205-run/train.log",
+    "manifest": "/Users/minhdt/Desktop/Project BA/reports/ml-models.json",
+    "report": "/Users/minhdt/Desktop/Project BA/reports/ml.md",
+    "summary": "/Users/minhdt/Desktop/Project BA/reports/task205-run/summary.json"
+  },
+  "protected_hash_count": 66,
+  "runtime_seconds": 60.96502757599956,
+  "semantic_sha256": "80d0bec13fb343111b6c985e45972fd20550d96199b9a9e23574bbf22bab7434",
+  "source_integrity": "MATCH",
+  "started_utc": "2026-11-18T14:21:01.736291+00:00",
+  "status": "RUN_COMPLETED_PENDING_REVIEW"
+}

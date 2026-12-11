@@ -1,0 +1,24 @@
+{
+  "TASK208": "DONE_INTERNAL_TECHNICAL_ACCEPTANCE",
+  "TASK301": "IN_PROGRESS",
+  "approval_scope": "M2 internal technical acceptance; local TASK301 only",
+  "authority": "Project Owner; current user instruction CODEX — G6 M2 ACCEPTANCE → TASK-301",
+  "inherited_tests": "49/49_PASS_EXIT0_NOT_RERUN",
+  "not_run": [
+    "final_test",
+    "evaluation",
+    "model_fitting",
+    "tuning"
+  ],
+  "owner_decision": "G6_INTERNAL_APPROVED_FOR_TASK301",
+  "protected_MATCH": 148,
+  "scientific_limitations": "Accepted: H28 2 test origins/H56 1; all intervals EXPLORATORY; no nominal90% guarantee",
+  "separate_gates": {
+    "cloud_publication": "DEFERRED",
+    "production_readiness": "NOT_APPROVED",
+    "rubric_submission": "PENDING"
+  },
+  "status": "PASS",
+  "task208_verification_sha256": "cf717100145ee529a0ded09550bb58129036b9eefe24457d83568b13762340c8",
+  "verified_utc": "2026-11-19T11:04:56.506028+00:00"
+}

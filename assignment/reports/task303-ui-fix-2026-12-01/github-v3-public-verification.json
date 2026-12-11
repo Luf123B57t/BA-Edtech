@@ -1,0 +1,35 @@
+{
+  "client_date": "2026-12-01",
+  "classification": "VERIFIED_READ_ONLY_PUBLIC_GITHUB",
+  "owner_reported_commit": "86a89c8ee02d6fde9b8630d23db0b6453d152e31",
+  "remote_branch_commit": "86a89c8ee02d6fde9b8630d23db0b6453d152e31",
+  "parent_commit": "f0bd221ffc9426e9d13058f5e7ecb7f4d0ec4794",
+  "changed_files": [
+    "app/dashboard.py",
+    "release-manifest.json"
+  ],
+  "file_sha256": {
+    "app/dashboard.py": "7f355cb80bed6e401c1fb997eb518a5147ba432108e502f836744543f4fdca0d",
+    "release-manifest.json": "04ea0d1645624f2d8eb29dfbc39ca413cf235eab7babc2e40715f78c7fa1c133"
+  },
+  "checks": {
+    "branch_matches_owner_commit": true,
+    "parent_is_original_v2": true,
+    "exactly_two_changed_files": true,
+    "app/dashboard.py_SHA256_MATCH": true,
+    "release-manifest.json_SHA256_MATCH": true
+  },
+  "result": "PASS",
+  "http_requests": 4,
+  "response_codes": {
+    "branch": 200,
+    "compare": 200,
+    "dashboard": 200,
+    "manifest": 200
+  },
+  "dashboard_image_observation": "Owner inline screenshot shows historical line/cutoff but no clearly visible N1 marker or vertical bounds; no URL/asof/sidebar visible. Cannot establish candidate is running from this image.",
+  "cloud_reboot_cause": "NOT_VERIFIED; owner reports oven after secrets update; no Streamlit logs reviewed",
+  "API_requests": 0,
+  "agent_Git_or_account_mutation": false,
+  "task303": "IN_PROGRESS"
+}

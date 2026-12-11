@@ -1,0 +1,17 @@
+{
+  "algorithm": "SHA-256",
+  "self_excluded": true,
+  "files": {
+    "AGENTS.md": "be6ee05d55d269c117ea8ac0ea4186eb456733a891ec6f8fd3e361c21582e32a",
+    "docs/deployment.md": "88fa8020431d270397ff9e8ac87e4cb73c995f82faee6168ba4b15fd5a5633cf",
+    "reports/task303-deployment/closure-2026-11-27/manual-checklist.md": "ac71317439b17e2583525577822ed35269e099ad857e8376608992387b6a2bff",
+    "reports/task303-deployment/manual-daily-review-2026-12-01/provider-documentation-checks.json": "7b382da0bcd17ed873d3e58b301972a3d0ed21cc6e7503b72d86262cf55327ce",
+    "reports/task303-deployment/manual-daily-review-2026-12-01/render-deploy-observation.json": "709e6f1b888a051a42bfaa1e4fe1f12064d23807d81915cb89bc03adc07d9b6b",
+    "reports/task303-deployment/manual-daily-review-2026-12-01/render-provider-observations.json": "8cb2a2f79df84e39cdf1286248d5f9d3e1079a67f90424d8735e8bfe8c4eb3de",
+    "reports/task303-deployment/manual-daily-review-2026-12-01/review.md": "61fc7e55ec027b6e4f8946a3127f1cf1a2df6f5c98dec84d3f8944f79ba6d1be",
+    "reports/task303-deployment/manual-daily-review-2026-12-01/verification.json": "8db0491af431db259eb56cfc650a4ed2cc49e61fc4773be9c2606d2fcc2a2a97",
+    "specs/review-report.md": "f7df0028a49e2416e5f44da02deae5c808c4bf4e525529145feb28c9d848e059",
+    "specs/tasks.md": "b7fc869ed67a1f352a214b07496c5b7eebddd08ac8e293d0b8a2e466de1e8584",
+    "specs/traceability.md": "787aeb832aa72c571abde9dbd3ad397d714261429600846c6006567e1f218fbb"
+  }
+}

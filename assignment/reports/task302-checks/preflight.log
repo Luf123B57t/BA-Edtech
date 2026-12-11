@@ -1,0 +1,13 @@
+TASK302 Phase-A preflight 2026-11-19T11:51:22.504011+00:00
+Interpreter /Library/Frameworks/Python.framework/Versions/3.12/bin/python3; version 3.12.6 (v3.12.6:a4a2d2b0d85, Sep  6 2024, 16:08:03) [Clang 13.0.0 (clang-1300.0.29.30)]
+dependency streamlit {"version": null, "module_available": false}
+dependency pandas {"version": "2.3.3", "module_available": true}
+dependency pyarrow {"version": "25.0.1", "module_available": true}
+dependency httpx {"version": "0.28.1", "module_available": true}
+dependency requests {"version": "2.32.5", "module_available": true}
+dependency matplotlib {"version": "3.10.8", "module_available": true}
+dependency pillow {"version": "11.3.0", "module_available": true}
+dependency pytest {"version": "9.1.1", "module_available": true}
+project_env_configs []
+Gate/task statuses PASS; inherited API73/73 receipts MATCH; not rerun
+Protected baseline 163/163 MATCH; original148 and TASK301 source/contract/receipts unchanged

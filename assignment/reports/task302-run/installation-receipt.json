@@ -1,0 +1,35 @@
+{
+  "started_utc": "2026-11-20T06:44:00.267566+00:00",
+  "finished_utc": "2026-11-20T06:44:13.558723+00:00",
+  "runtime_seconds": 13.289172578999569,
+  "commands": [
+    [
+      "/Library/Frameworks/Python.framework/Versions/3.12/bin/python3",
+      "-m",
+      "venv",
+      "/Users/minhdt/Desktop/Project BA/.venv-task302"
+    ],
+    [
+      "/Users/minhdt/Desktop/Project BA/.venv-task302/bin/python",
+      "-m",
+      "pip",
+      "install",
+      "--index-url",
+      "https://pypi.org/simple",
+      "--disable-pip-version-check",
+      "--no-cache-dir",
+      "--report",
+      "/Users/minhdt/Desktop/Project BA/reports/task302-run/pip-install-report.json",
+      "-r",
+      "/Users/minhdt/Desktop/Project BA/requirements-task302.in"
+    ]
+  ],
+  "exit_codes": [
+    0,
+    1
+  ],
+  "base_python_unchanged": true,
+  "environment": ".venv-task302",
+  "system_site_packages": false,
+  "authorized_network": "PyPI dependency installation only"
+}

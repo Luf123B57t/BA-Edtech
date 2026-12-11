@@ -1,0 +1,116 @@
+{
+  "received_client_date": "2026-12-01",
+  "classification": "OWNER_EXECUTED / AGENT_REVIEWED",
+  "source": "Five actual inline owner screenshots, visually reviewed; no local original images or image hashes supplied",
+  "observations": [
+    {
+      "image": 1,
+      "view": "ba-enrollment-api Settings",
+      "verified": {
+        "service": "ba-enrollment-api",
+        "region": "Ohio (US East)",
+        "instance_type_notice": "Instance Type is now Compute Plan",
+        "free_usage_link_present": true
+      }
+    },
+    {
+      "image": 2,
+      "view": "runtime log crop",
+      "verified": {
+        "displayed_date": "Nov 30",
+        "displayed_year": null,
+        "displayed_timezone": null,
+        "instance_tag": "r6sf7",
+        "running_at": "11:33:43 PM",
+        "command": "python -m uvicorn deploy.task303.api:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log --timeout-keep-alive 5",
+        "started_at": "11:33:51 PM",
+        "process_id": 42,
+        "application_startup_complete_at": "11:33:51 PM",
+        "listening_address": "http://0.0.0.0:10000",
+        "shutdown_at": "11:52:51 PM",
+        "application_shutdown_complete_at": "11:52:51 PM",
+        "process_finished_at": "11:52:51 PM",
+        "error_lines_visible": false
+      },
+      "limits": [
+        "No year/timezone/service name visible in log crop; association follows owner screenshot sequence and entrypoint",
+        "Startup and graceful shutdown observed; cause of shutdown not shown",
+        "No measured user-request-to-ready cold-start duration or recovery sequence shown",
+        "Not correlated to the Nov 27 readiness request; do not infer same event"
+      ]
+    },
+    {
+      "image": 3,
+      "view": "service Compute",
+      "verified": {
+        "service": "ba-enrollment-api",
+        "runtime_badge": "Python 3",
+        "compute_badge": "Free",
+        "compute_price_display": "$0 / month",
+        "cpu_display": "0.1 CPU",
+        "memory_display": "512 MB RAM",
+        "repository": "Luf123B57t/BA-Edtech",
+        "branch": "task303-release-v2",
+        "commit_prefix": "f0bd221",
+        "status_badge": "Live",
+        "host": "ba-enrollment-api.onrender.com"
+      },
+      "limits": [
+        "Compute pricing is not an account invoice or a guarantee of all future costs",
+        "Part of URL prefix is obscured in crop; host visible and agrees with prior URL"
+      ]
+    },
+    {
+      "image": 4,
+      "view": "Billing Information",
+      "verified": {
+        "current_plan": "Hobby",
+        "payment_method": "No card on file."
+      },
+      "limits": [
+        "Workspace name/URL not visible in this crop; association follows owner screenshot sequence",
+        "No invoice or actual charges field visible; do not claim all charges verified zero"
+      ]
+    },
+    {
+      "image": 5,
+      "view": "Monthly Included Usage",
+      "verified": {
+        "scope": "entire workspace",
+        "free_instance_hours_used": 1.88,
+        "free_instance_hours_allowance": 750,
+        "bandwidth_used_display": "0 MB",
+        "bandwidth_allowance_display": "5 GB",
+        "custom_domains_used": 0,
+        "custom_domains_allowance": 2,
+        "services_used": 1,
+        "services_allowance": 25,
+        "pipeline_minutes_used": 0,
+        "pipeline_minutes_allowance": 500,
+        "generic_notice": "You will be charged for usage beyond your included limits."
+      },
+      "limits": [
+        "Snapshot only; account-specific values, not universal plan quotas",
+        "Generic notice is not evidence of incurred charges",
+        "No exact capture timestamp or billing-period dates visible in crop"
+      ]
+    }
+  ],
+  "verification": {
+    "service_free_plan": "VERIFIED_IN_SCREENSHOT",
+    "workspace_hobby_no_card": "VERIFIED_IN_SCREENSHOT",
+    "current_usage_and_quotas": "VERIFIED_IN_SCREENSHOT",
+    "startup_and_graceful_shutdown": "VERIFIED_IN_SCREENSHOT",
+    "all_current_or_future_charges_zero": "NOT_VERIFIED",
+    "cold_start_latency_and_cause": "NOT_VERIFIED",
+    "predeployment_account_verification_timing": "NOT_RECONSTRUCTED",
+    "budget_guard": "Keep approved 0 USD ceiling; no upgrade, card addition, paid resources or keepalive authorized by these screenshots"
+  },
+  "remaining_acceptance": [
+    "UI-303-01 OPEN: owner deferred N1 chart fix; not an acceptance waiver",
+    "Cold-start request-to-readiness correlation/recovery not established; startup/shutdown evidence is now reviewed"
+  ],
+  "task303": "IN_PROGRESS",
+  "task304": "NOT_OPENED",
+  "agent_browser_account_or_cloud_actions": false
+}

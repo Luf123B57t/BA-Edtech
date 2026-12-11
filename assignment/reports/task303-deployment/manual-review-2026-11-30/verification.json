@@ -1,0 +1,229 @@
+{
+  "recorded_utc": "2026-11-30T16:41:08.673459+00:00",
+  "client_date": "2026-11-30",
+  "task": "TASK-303",
+  "current_app_url": "https://ba-edtech-demo.streamlit.app/",
+  "app_origin_evidence": "Owner supplied URL previously; browser address bar absent from these cropped images",
+  "screenshot_cases_received": 5,
+  "header_cases_pass": 5,
+  "frozen_displayed_totals_match": 4,
+  "freeze_comparison": "Read-only saved JSON response comparison; no HTTP/model prediction/scoring/rerun of prior passed tests",
+  "cases": [
+    {
+      "case": "A01",
+      "source_image_index": 1,
+      "evidence_classification": "OWNER_EXECUTED / AGENT_REVIEWED",
+      "source": "Inline actual dashboard screenshot supplied by owner in current message; fields transcribed by visual inspection",
+      "frozen_member": "H28/955/STEM/28.json",
+      "observed": {
+        "domain": "STEM",
+        "horizon_days": 28,
+        "as_of": "2026-08-13",
+        "interval_status": "EXPLORATORY",
+        "total_points_display": "2489.16",
+        "model_version": "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o955:0c375e0d00d9",
+        "strict": false,
+        "synthetic_warning": true,
+        "no_90_percent_guarantee_warning": true,
+        "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+      },
+      "matches": {
+        "domain": true,
+        "horizon_days": true,
+        "as_of": true,
+        "interval_status": true,
+        "displayed_total": true,
+        "model_version": true,
+        "data_version": true
+      },
+      "header_status": "PASS",
+      "expected_weekly_rows": 4,
+      "expected_weekly_covered_days": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "chart_status": "NOT_VERIFIED_IMAGE_CROPPED_BEFORE_CHART",
+      "daily_table_status": "NOT_VERIFIED_NOT_VISIBLE",
+      "weekly_table_status": "NOT_VERIFIED_NOT_VISIBLE",
+      "original_screenshot_local_file": null,
+      "original_image_sha256": null
+    },
+    {
+      "case": "A02",
+      "source_image_index": 2,
+      "evidence_classification": "OWNER_EXECUTED / AGENT_REVIEWED",
+      "source": "Inline actual dashboard screenshot supplied by owner in current message; fields transcribed by visual inspection",
+      "frozen_member": "H56/955/Social Sciences/56.json",
+      "observed": {
+        "domain": "Social Sciences",
+        "horizon_days": 56,
+        "as_of": "2026-08-13",
+        "interval_status": "EXPLORATORY",
+        "total_points_display": "1968.31",
+        "model_version": "TASK205-category-HistGB-v1:acc0c6354dfd:H56:o955:6775bfd51800",
+        "strict": false,
+        "synthetic_warning": true,
+        "no_90_percent_guarantee_warning": true,
+        "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+      },
+      "matches": {
+        "domain": true,
+        "horizon_days": true,
+        "as_of": true,
+        "interval_status": true,
+        "displayed_total": true,
+        "model_version": true,
+        "data_version": true
+      },
+      "header_status": "PASS",
+      "expected_weekly_rows": 8,
+      "expected_weekly_covered_days": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "chart_status": "NOT_VERIFIED_IMAGE_CROPPED_BEFORE_CHART",
+      "daily_table_status": "NOT_VERIFIED_NOT_VISIBLE",
+      "weekly_table_status": "NOT_VERIFIED_NOT_VISIBLE",
+      "original_screenshot_local_file": null,
+      "original_image_sha256": null
+    },
+    {
+      "case": "A03",
+      "source_image_index": 3,
+      "evidence_classification": "OWNER_EXECUTED / AGENT_REVIEWED",
+      "source": "Inline actual dashboard screenshot supplied by owner in current message; fields transcribed by visual inspection",
+      "frozen_member": "H28/449/Social Sciences/8.json",
+      "observed": {
+        "domain": "Social Sciences",
+        "horizon_days": 8,
+        "as_of": "2025-03-25",
+        "interval_status": "UNAVAILABLE",
+        "total_points_display": "38.51",
+        "model_version": "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o449:03483ff3f06e",
+        "strict": false,
+        "synthetic_warning": true,
+        "no_90_percent_guarantee_warning": true,
+        "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+      },
+      "matches": {
+        "domain": true,
+        "horizon_days": true,
+        "as_of": true,
+        "interval_status": true,
+        "displayed_total": true,
+        "model_version": true,
+        "data_version": true
+      },
+      "header_status": "PASS",
+      "expected_weekly_rows": 2,
+      "expected_weekly_covered_days": [
+        7,
+        1
+      ],
+      "chart_status": "NOT_VERIFIED_IMAGE_CROPPED_BEFORE_CHART",
+      "daily_table_status": "NOT_VERIFIED_NOT_VISIBLE",
+      "weekly_table_status": "NOT_VERIFIED_NOT_VISIBLE",
+      "original_screenshot_local_file": null,
+      "original_image_sha256": null
+    },
+    {
+      "case": "A04",
+      "source_image_index": 4,
+      "evidence_classification": "OWNER_EXECUTED / AGENT_REVIEWED",
+      "source": "Inline actual dashboard screenshot supplied by owner in current message",
+      "observed": {
+        "domain": "STEM",
+        "horizon_days": 28,
+        "as_of": "2026-08-13",
+        "strict": true,
+        "error_code": "INSUFFICIENT_CALIBRATION",
+        "displayed_http_status": 409,
+        "forecast_fallback_visible": false,
+        "calibrated_claim_visible": false
+      },
+      "header_status": "PASS",
+      "whole_case_status": "PASS_SCOPED_STRICT_ERROR_PRESENTATION",
+      "wire_http_status": "INHERITED_FROM_PRIOR_PUBLIC_HTTP; screenshot displays409, not a new packet capture",
+      "original_screenshot_local_file": null,
+      "original_image_sha256": null
+    },
+    {
+      "case": "A05",
+      "source_image_index": 5,
+      "evidence_classification": "OWNER_EXECUTED / AGENT_REVIEWED",
+      "source": "Inline actual dashboard screenshot supplied by owner in current message; fields transcribed by visual inspection",
+      "frozen_member": "H28/955/STEM/1.json",
+      "observed": {
+        "domain": "STEM",
+        "horizon_days": 1,
+        "as_of": "2026-08-13",
+        "interval_status": "EXPLORATORY",
+        "total_points_display": "69.05",
+        "model_version": "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o955:0c375e0d00d9",
+        "strict": false,
+        "synthetic_warning": true,
+        "no_90_percent_guarantee_warning": true,
+        "data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+      },
+      "matches": {
+        "domain": true,
+        "horizon_days": true,
+        "as_of": true,
+        "interval_status": true,
+        "displayed_total": true,
+        "model_version": true,
+        "data_version": true
+      },
+      "header_status": "PASS",
+      "expected_weekly_rows": 1,
+      "expected_weekly_covered_days": [
+        1
+      ],
+      "chart_status": "NOT_VERIFIED_IMAGE_CROPPED_BEFORE_CHART",
+      "daily_table_status": "NOT_VERIFIED_NOT_VISIBLE",
+      "weekly_table_status": "NOT_VERIFIED_NOT_VISIBLE",
+      "original_screenshot_local_file": null,
+      "original_image_sha256": null
+    }
+  ],
+  "owner_render_attestation": {
+    "quote": "render check thoả mãn yêu cầu",
+    "source": "Current owner message,2026-11-30",
+    "classification": "OWNER_CONFIRMED",
+    "provider_plan_usage_billing_screenshots_received": false,
+    "build_startup_logs_received": false,
+    "limits": "No quota values, billing details, account identity or charges invented; not independent agent account verification"
+  },
+  "inherited": {
+    "2026-11-27_public_checks": "46/46 PASS,exit0; not rerun",
+    "2026-11-27_protected_hashes": "210/210 MATCH; not rehashed",
+    "2026-11-27_github_release_hashes": "15/15 MATCH; not rehashed"
+  },
+  "acceptance": {
+    "TASK303": "IN_PROGRESS / UI_HEADERS_PASS_REMAINING_EVIDENCE",
+    "E303": "PARTIAL:5header/state cases reviewed;new-app charts/tables and operational evidence pending",
+    "E003": "PARTIAL:owner confirms Render requirements met;no dated provider screenshots/logs independently reviewed",
+    "TASK304": "TODO / NOT_OPENED",
+    "TASK305": "TODO / NOT_OPENED"
+  },
+  "remaining": [
+    "A01/A02/A03/A05 lower-page chart,weekly table and daily table screenshots",
+    "Provider Free/quota/billing evidence per existing scoped DoD (owner attestation preserved)",
+    "Cold-start/startup logs or actual operational observation;slow firstrequest not relabeled coldstart"
+  ],
+  "agent_actions": {
+    "browser_launch": false,
+    "provider_account_access": false,
+    "scientific_execution": false,
+    "source_or_release_changes": false,
+    "GitHub_mutations": false
+  }
+}

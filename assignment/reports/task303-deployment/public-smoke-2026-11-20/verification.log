@@ -1,0 +1,8 @@
+Runner stdout: GITHUB_HASHES 15 /15
+FORECAST_PARITY_PASS STEM 28
+FORECAST_PARITY_PASS STEM 56
+FORECAST_PARITY_PASS Social Sciences 28
+FORECAST_PARITY_PASS Social Sciences 56
+Final status PASS, checks153, passed153, failed0, HTTPrequests154, process exit0.
+Raw tool invocation: .venv-task302/bin/python -u /private/tmp/task303_verify_public.py
+This text transcribes observed stdout; raw HTTP outcomes are in http-receipts.jsonl.

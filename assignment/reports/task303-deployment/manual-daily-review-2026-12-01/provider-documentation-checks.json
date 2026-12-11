@@ -1,0 +1,66 @@
+{
+  "scope": "New current overview/registry links and status consistency only; not full audit/tests",
+  "local_links_checked": 11,
+  "links": [
+    {
+      "file": "AGENTS.md",
+      "target": "reports/task303-deployment/manual-daily-review-2026-12-01/review.md",
+      "exists": true
+    },
+    {
+      "file": "AGENTS.md",
+      "target": "reports/task303-deployment/manual-daily-review-2026-12-01/review.md",
+      "exists": true
+    },
+    {
+      "file": "AGENTS.md",
+      "target": "reports/task303-deployment/manual-daily-review-2026-12-01/render-deploy-observation.json",
+      "exists": true
+    },
+    {
+      "file": "specs/tasks.md",
+      "target": "../reports/task303-deployment/manual-daily-review-2026-12-01/review.md",
+      "exists": true
+    },
+    {
+      "file": "specs/traceability.md",
+      "target": "../reports/task303-deployment/manual-daily-review-2026-12-01/review.md",
+      "exists": true
+    },
+    {
+      "file": "specs/review-report.md",
+      "target": "../reports/task303-deployment/manual-daily-review-2026-12-01/review.md",
+      "exists": true
+    },
+    {
+      "file": "docs/deployment.md",
+      "target": "../reports/task303-deployment/manual-daily-review-2026-12-01/review.md",
+      "exists": true
+    },
+    {
+      "file": "reports/task303-deployment/closure-2026-11-27/manual-checklist.md",
+      "target": "../manual-daily-review-2026-12-01/review.md",
+      "exists": true
+    },
+    {
+      "file": "reports/task303-deployment/closure-2026-11-27/manual-checklist.md",
+      "target": "../manual-daily-review-2026-12-01/render-provider-observations.json",
+      "exists": true
+    },
+    {
+      "file": "reports/task303-deployment/closure-2026-11-27/manual-checklist.md",
+      "target": "../manual-daily-review-2026-12-01/render-deploy-observation.json",
+      "exists": true
+    },
+    {
+      "file": "reports/task303-deployment/manual-daily-review-2026-12-01/review.md",
+      "target": "render-provider-observations.json",
+      "exists": true
+    }
+  ],
+  "task303_status": "IN_PROGRESS",
+  "task304_task305": "TODO",
+  "source_release_cloud_mutations": false,
+  "test_suite_rerun": false,
+  "exit_code": 0
+}

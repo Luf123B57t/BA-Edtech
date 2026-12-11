@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-11-27T16:58:57.659256+00:00",
+  "source": "Owner supplied replacement URL and inline actual dashboard screenshot in current conversation",
+  "old_url": "https://ba-edtech-5vyfjyfyujf5uexzc2jfya.streamlit.app",
+  "new_url": "https://ba-edtech-demo.streamlit.app",
+  "old_app_status": "INACTIVE_OWNER_REPORTED",
+  "provider_actions": "OWNER_EXECUTED; not performed by agent",
+  "agent_browser": "NOT_RUN; owner elected manual browser",
+  "screenshot_observed": {
+    "published_domain": "STEM",
+    "horizon_days": 28,
+    "as_of": "2026-09-10",
+    "protocol": "H28",
+    "interval_status": "EXPLORATORY",
+    "displayed_total_points": "1802.89",
+    "synthetic_warning": true,
+    "no_90_percent_guarantee_warning": true,
+    "charts_visible": false,
+    "weekly_daily_tables_visible": false,
+    "local_screenshot_file": null
+  },
+  "frozen_header_check": {
+    "archive": "build/task303-release-v2/data/responses.zip",
+    "member": "H28/983/STEM/28.json",
+    "expected_displayed_total_points": "1802.89",
+    "matches_owner_screenshot_total": true
+  },
+  "manual_checklist_old_sha256": "7d517932de0359549b87ccfc9912f5f2e879121a2e761c54222dd712b079da0c",
+  "release_or_scientific_files_modified": [],
+  "TASK303": "IN_PROGRESS_WAITING_OWNER_EVIDENCE",
+  "TASK304": "TODO_NOT_OPENED"
+}

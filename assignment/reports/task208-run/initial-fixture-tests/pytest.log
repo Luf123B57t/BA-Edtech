@@ -1,0 +1,16 @@
+...................................F............                         [100%]
+=================================== FAILURES ===================================
+_______________ test_counts_metrics_paired_and_deterministic_csv _______________
+
+    def test_counts_metrics_paired_and_deterministic_csv():
+        f,y=aligned_fixture();c=ft.align(f,y)
+        assert len(c)==896
+        scores=met.score_common(c)
+>       assert len(scores)==1432
+E       AssertionError: assert 1424 == 1432
+E        +  where 1424 = len([{'scope': 'category', 'protocol': 'H28', 'category': 'STEM', 'model': 'ETS_ANN_SES_FIXED_ALPHA_0.2', ...}, {'scope': ...y', 'protocol': 'H28', 'category': 'Social Sciences', 'model': 'HistGradientBoostingRegressor_fixed_seed42', ...}, ...])
+
+tests/test_final_test.py:128: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_final_test.py::test_counts_metrics_paired_and_deterministic_csv
+1 failed, 47 passed in 26.70s

@@ -1,0 +1,80 @@
+2026-11-18 21:21:01,737 INFO USER_RUN_STARTED fixed recipe=acc0c6354dfdf3d29f98ad29e752803a3220af2fe40a8ae860a5e0347ee467a8 final_test=LOCKED
+2026-11-18 21:21:02,405 INFO SIM_42_MAIN:H28:tuning:o365:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:02,887 INFO SIM_42_MAIN:H28:tuning:o365:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:03,367 INFO SIM_42_MAIN:H28:tuning:o393:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:03,896 INFO SIM_42_MAIN:H28:tuning:o393:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:04,387 INFO SIM_42_MAIN:H28:tuning:o421:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:04,907 INFO SIM_42_MAIN:H28:tuning:o421:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:05,694 INFO SIM_42_MAIN:H28:calibration:o449:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:06,393 INFO SIM_42_MAIN:H28:calibration:o449:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:07,218 INFO SIM_42_MAIN:H28:calibration:o477:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:07,828 INFO SIM_42_MAIN:H28:calibration:o477:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:08,330 INFO SIM_42_MAIN:H28:calibration:o505:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:09,013 INFO SIM_42_MAIN:H28:calibration:o505:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:09,626 INFO SIM_42_MAIN:H28:calibration:o533:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:10,198 INFO SIM_42_MAIN:H28:calibration:o533:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:10,728 INFO SIM_42_MAIN:H28:calibration:o561:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:11,359 INFO SIM_42_MAIN:H28:calibration:o561:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:11,868 INFO SIM_42_MAIN:H28:calibration:o589:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:12,516 INFO SIM_42_MAIN:H28:calibration:o589:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:13,027 INFO SIM_42_MAIN:H28:calibration:o617:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:13,792 INFO SIM_42_MAIN:H28:calibration:o617:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:14,350 INFO SIM_42_MAIN:H28:calibration:o645:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:14,857 INFO SIM_42_MAIN:H28:calibration:o645:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:15,379 INFO SIM_42_MAIN:H28:calibration:o673:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:15,891 INFO SIM_42_MAIN:H28:calibration:o673:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:16,634 INFO SIM_42_MAIN:H28:calibration:o701:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:17,435 INFO SIM_42_MAIN:H28:calibration:o701:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:17,949 INFO SIM_42_MAIN:H28:calibration:o729:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:18,473 INFO SIM_42_MAIN:H28:calibration:o729:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:19,067 INFO SIM_42_MAIN:H28:calibration:o757:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:19,595 INFO SIM_42_MAIN:H28:calibration:o757:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:20,136 INFO SIM_42_MAIN:H28:calibration:o785:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:20,922 INFO SIM_42_MAIN:H28:calibration:o785:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:21,563 INFO SIM_42_MAIN:H28:calibration:o813:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:22,220 INFO SIM_42_MAIN:H28:calibration:o813:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:22,738 INFO SIM_42_MAIN:H28:calibration:o841:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:23,328 INFO SIM_42_MAIN:H28:calibration:o841:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:24,357 INFO SIM_42_MAIN:H28:calibration:o869:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:24,995 INFO SIM_42_MAIN:H28:calibration:o869:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:25,602 INFO SIM_42_MAIN:H28:calibration:o897:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:26,327 INFO SIM_42_MAIN:H28:calibration:o897:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:26,931 INFO SIM_42_MAIN:H28:calibration:o925:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:27,645 INFO SIM_42_MAIN:H28:calibration:o925:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:28,662 INFO SIM_42_MAIN:H28:diagnostic:o871:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:29,300 INFO SIM_42_MAIN:H28:diagnostic:o871:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:30,571 INFO SIM_42_MAIN:H28:diagnostic:o899:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:31,616 INFO SIM_42_MAIN:H28:diagnostic:o899:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:32,469 INFO SIM_42_MAIN:H28:diagnostic:o927:STEM status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:33,596 INFO SIM_42_MAIN:H28:diagnostic:o927:Social Sciences status=ML_FIT_SUCCESS predictions=28 error=None
+2026-11-18 21:21:33,596 INFO SIM_42_MAIN:H28:test:o955:STEM status=FINAL_TEST_LOCKED predictions=0 error=None
+2026-11-18 21:21:33,597 INFO SIM_42_MAIN:H28:test:o955:Social Sciences status=FINAL_TEST_LOCKED predictions=0 error=None
+2026-11-18 21:21:33,597 INFO SIM_42_MAIN:H28:test:o983:STEM status=FINAL_TEST_LOCKED predictions=0 error=None
+2026-11-18 21:21:33,597 INFO SIM_42_MAIN:H28:test:o983:Social Sciences status=FINAL_TEST_LOCKED predictions=0 error=None
+2026-11-18 21:21:35,361 INFO SIM_42_MAIN:H56:tuning:o365:STEM status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:37,679 INFO SIM_42_MAIN:H56:tuning:o365:Social Sciences status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:38,718 INFO SIM_42_MAIN:H56:tuning:o421:STEM status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:39,899 INFO SIM_42_MAIN:H56:tuning:o421:Social Sciences status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:40,798 INFO SIM_42_MAIN:H56:tuning:o477:STEM status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:41,631 INFO SIM_42_MAIN:H56:tuning:o477:Social Sciences status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:42,460 INFO SIM_42_MAIN:H56:calibration:o533:STEM status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:43,268 INFO SIM_42_MAIN:H56:calibration:o533:Social Sciences status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:44,080 INFO SIM_42_MAIN:H56:calibration:o589:STEM status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:45,367 INFO SIM_42_MAIN:H56:calibration:o589:Social Sciences status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:47,152 INFO SIM_42_MAIN:H56:calibration:o645:STEM status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:48,996 INFO SIM_42_MAIN:H56:calibration:o645:Social Sciences status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:50,162 INFO SIM_42_MAIN:H56:calibration:o701:STEM status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:51,043 INFO SIM_42_MAIN:H56:calibration:o701:Social Sciences status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:52,008 INFO SIM_42_MAIN:H56:calibration:o757:STEM status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:53,133 INFO SIM_42_MAIN:H56:calibration:o757:Social Sciences status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:54,120 INFO SIM_42_MAIN:H56:calibration:o813:STEM status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:55,608 INFO SIM_42_MAIN:H56:calibration:o813:Social Sciences status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:56,559 INFO SIM_42_MAIN:H56:calibration:o869:STEM status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:57,523 INFO SIM_42_MAIN:H56:calibration:o869:Social Sciences status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:58,354 INFO SIM_42_MAIN:H56:diagnostic:o843:STEM status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:21:59,215 INFO SIM_42_MAIN:H56:diagnostic:o843:Social Sciences status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:22:00,062 INFO SIM_42_MAIN:H56:diagnostic:o899:STEM status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:22:00,884 INFO SIM_42_MAIN:H56:diagnostic:o899:Social Sciences status=ML_FIT_SUCCESS predictions=56 error=None
+2026-11-18 21:22:00,884 INFO SIM_42_MAIN:H56:test:o955:STEM status=FINAL_TEST_LOCKED predictions=0 error=None
+2026-11-18 21:22:00,885 INFO SIM_42_MAIN:H56:test:o955:Social Sciences status=FINAL_TEST_LOCKED predictions=0 error=None
+2026-11-18 21:22:02,702 INFO RUN_FINISHED status=RUN_COMPLETED_PENDING_REVIEW counts={'folds': 78, 'eligible': 72, 'ineligible': 0, 'success': 72, 'failed': 0, 'fallback': 0, 'locked': 6, 'predictions': 2688}

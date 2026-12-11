@@ -1,0 +1,12 @@
+[server]
+headless = true
+fileWatcherType = "none"
+runOnSave = false
+enableStaticServing = false
+enableCORS = true
+enableXsrfProtection = true
+maxUploadSize = 1
+[browser]
+gatherUsageStats = false
+[client]
+showErrorDetails = false

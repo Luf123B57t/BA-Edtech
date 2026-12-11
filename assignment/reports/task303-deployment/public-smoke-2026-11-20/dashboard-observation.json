@@ -1,0 +1,9 @@
+{
+  "url": "https://ba-edtech-5vyfjyfyujf5uexzc2jfya.streamlit.app",
+  "direct_http_status": 303,
+  "redirect_origin": "https://share.streamlit.io",
+  "automated_browser": "NOT_RUN; owner requested no automatic browser reopening",
+  "anonymous_render": "OWNER_CONFIRMED_IN_INCOGNITO; NOT_INDEPENDENTLY_BROWSER_VERIFIED",
+  "owner_screenshot": "STEM N35, as_of2026-08-13, history/forecast/interval chart, versions and provenance visible",
+  "caveat": "HTTP303 front-door redirect alone does not establish private/public app accessibility"
+}

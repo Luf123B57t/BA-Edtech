@@ -1,0 +1,30 @@
+{
+  "modified": [
+    "AGENTS.md",
+    "specs/tasks.md",
+    "specs/traceability.md",
+    "specs/review-report.md",
+    "docs/deployment.md",
+    "reports/task303-deployment/closure-2026-11-27/manual-checklist.md"
+  ],
+  "created": [
+    "reports/task303-deployment/manual-review-2026-11-30/UI-303-01-candidate-checks.json",
+    "reports/task303-deployment/manual-review-2026-11-30/UI-303-01-proposal.json",
+    "reports/task303-deployment/manual-review-2026-11-30/UI-303-01-proposed.patch",
+    "reports/task303-deployment/manual-review-2026-11-30/changed-files.json",
+    "reports/task303-deployment/manual-review-2026-11-30/checksums.json",
+    "reports/task303-deployment/manual-review-2026-11-30/comparison-exit-code.txt",
+    "reports/task303-deployment/manual-review-2026-11-30/comparison-lower-exit-code.txt",
+    "reports/task303-deployment/manual-review-2026-11-30/documentation-verification.json",
+    "reports/task303-deployment/manual-review-2026-11-30/lower-page-review.md",
+    "reports/task303-deployment/manual-review-2026-11-30/lower-page-verification.json",
+    "reports/task303-deployment/manual-review-2026-11-30/review.md",
+    "reports/task303-deployment/manual-review-2026-11-30/verification.json",
+    "reports/task303-deployment/manual-review-2026-11-30/owner-decision.json"
+  ],
+  "source_or_release_changes": [],
+  "scientific_changes": [],
+  "remote_mutations": [],
+  "patch_applied": false,
+  "owner_decision": "DEFER_UI_CHANGE_CONTINUE_EVIDENCE"
+}

@@ -1,0 +1,21 @@
+{
+  "build/task303-release-v2/.gitignore": "47f1d15bbcea5c93e2e4a2880499c5e36e2c2e85083642f91e7fe54e3e0e59eb",
+  "build/task303-release-v2/.python-version": "bd867648bab22fce24d12e0faa50af6ee5c1d81fcb33ef4083e73dbaa913589f",
+  "build/task303-release-v2/.streamlit/config.toml": "32ae5c03ce138099a9807e5efcb104934a504e3305824d9a8b5742609a775e30",
+  "build/task303-release-v2/NOTICE.md": "a72848c1c4ecd21219cae5dccc0ddb93e53b64bb412f113962bbce9a0f7878c6",
+  "build/task303-release-v2/app/dashboard.py": "ad2503caf5dd7ef2e0c57e93834b72110c6264caa230496ad5b2f962b9f642d2",
+  "build/task303-release-v2/data/history.parquet": "72bc7cab745c231ee3d7bf32ed6fa50861d9fe6f620971aa1f99e726c81a4e7e",
+  "build/task303-release-v2/data/responses.zip": "0ad600896d5e37d012a1937882212e8905dffcaff994bf688dc3c02272dfa076",
+  "build/task303-release-v2/deploy/task303/api.py": "1795ae6bc592d2af6c4004153de0b81da68e2458db93159d1dbb1fc2c7faec67",
+  "build/task303-release-v2/deploy/task303/dashboard.py": "0c279f7c41680d70cd5b73890c21d4d3f04b46c4bafdfb2ab94587eca334908a",
+  "build/task303-release-v2/deploy/task303/release.py": "76c43963bec5f264abc9ed617c3034722345e7e9213ceb8fd239e0b2f58cd6d6",
+  "build/task303-release-v2/deploy/task303/requirements-api.lock": "43e3aa2c809b6d57db4d5fc307c634bca4c6fd02ca3834e43c1b3c1aaea68a31",
+  "build/task303-release-v2/deploy/task303/requirements.txt": "5242dfda858ea9bf716ab6e4031aafb997e5a07bee774f4e0110fe8b9cb28f22",
+  "build/task303-release-v2/deploy/task303/settings.example.toml": "e20c66e22d1ece8c1988b62570c6d95d22f122c10e9dfe1a9a8c68709c33a100",
+  "build/task303-release-v2/render.yaml": "c90316b3c6206526a06736442c955bbb36fcd79585121fea9741bd1864107a61",
+  "build/task303-release-v2/release-manifest.json": "ed8db8a3c7043c47dae7f24ccab47129f3df2af6b0f2d1017c7368b018b28a7e",
+  "app/dashboard.py": "ad2503caf5dd7ef2e0c57e93834b72110c6264caa230496ad5b2f962b9f642d2",
+  "src/api/app.py": "3a241ac9133fc75ff9d32c35ff4e45b26128cd76b161ab8d48ab9e18b495c262",
+  "config/simulation.yaml": "0024978d06d977e11fd540103aa68defd7f7f52609ec374509c0c3e1323c6b27",
+  "reports/task207-recipe.json": "ac8909b822ad3637d9ef5957486a4e48f40c5834ee3fc3bea020c9e84ca5d9da"
+}

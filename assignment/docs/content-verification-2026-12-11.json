@@ -1,0 +1,132 @@
+{
+  "date": "2026-12-11",
+  "repo": "Luf123B57t/BA-Edtech",
+  "branch": "main",
+  "base_commit": "86a89c8ee02d6fde9b8630d23db0b6453d152e31",
+  "original_assignment_files_preserved": 336,
+  "root_manifest_files_preserved": 15,
+  "data": [
+    {
+      "path": "assignment/data/derived/observed-enrollment.parquet",
+      "rows": 5951,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "relative_day",
+        "recorded_known_date_signups",
+        "observation_window_start",
+        "observation_window_end",
+        "missing_day_mask",
+        "unknown_mask_signups",
+        "undated_count"
+      ]
+    },
+    {
+      "path": "assignment/data/derived/synthetic-enrollment.parquet",
+      "rows": 7672,
+      "columns": [
+        "scenario_id",
+        "series_id",
+        "course_code",
+        "date",
+        "time_index",
+        "enrollments",
+        "coverage_status",
+        "scenario_group",
+        "event_known_at",
+        "provenance",
+        "calibration_partition",
+        "generator_version",
+        "seed",
+        "trend_factor",
+        "weekday_factor",
+        "semester_factor",
+        "holiday_factor",
+        "campaign_factor",
+        "expected_rate",
+        "noise_component",
+        "semester_start_flag",
+        "semester_end_flag",
+        "holiday_flag",
+        "campaign_flag",
+        "published_domain",
+        "published_domain_source",
+        "module_domain_mapping_version"
+      ]
+    },
+    {
+      "path": "assignment/data/features/category-enrollment.parquet",
+      "rows": 2192,
+      "columns": [
+        "scenario_id",
+        "published_domain",
+        "date",
+        "category_enrollments",
+        "member_count",
+        "event_known_at",
+        "semester_start_flag",
+        "semester_end_flag",
+        "holiday_flag",
+        "campaign_flag",
+        "time_index",
+        "provenance",
+        "published_domain_source",
+        "module_domain_mapping_version"
+      ]
+    },
+    {
+      "path": "assignment/data/processed/observed-enrollment-clean.parquet",
+      "rows": 5951,
+      "columns": [
+        "code_module",
+        "code_presentation",
+        "relative_day",
+        "recorded_known_date_signups",
+        "observation_window_start",
+        "observation_window_end",
+        "missing_day_mask",
+        "unknown_mask_signups",
+        "undated_count"
+      ]
+    },
+    {
+      "path": "assignment/data/processed/synthetic-enrollment-clean.parquet",
+      "rows": 7672,
+      "columns": [
+        "scenario_id",
+        "series_id",
+        "course_code",
+        "date",
+        "time_index",
+        "enrollments",
+        "coverage_status",
+        "scenario_group",
+        "event_known_at",
+        "provenance",
+        "calibration_partition",
+        "generator_version",
+        "seed",
+        "trend_factor",
+        "weekday_factor",
+        "semester_factor",
+        "holiday_factor",
+        "campaign_factor",
+        "expected_rate",
+        "noise_component",
+        "semester_start_flag",
+        "semester_end_flag",
+        "holiday_flag",
+        "campaign_flag",
+        "published_domain",
+        "published_domain_source",
+        "module_domain_mapping_version"
+      ]
+    }
+  ],
+  "secret_scan_units": 7731,
+  "secret_pattern_findings": [],
+  "raw_files_excluded": 7,
+  "no_training_or_scoring_rerun": true,
+  "clean_dependency_install": "NOT_RUN",
+  "full_assignment_acceptance": "NOT_COMPLETE; see repository-checklist.md"
+}

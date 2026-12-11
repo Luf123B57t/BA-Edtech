@@ -1,0 +1,49 @@
+{
+  "client_date": "2026-12-01",
+  "status": "LOCAL_FIX_PASS_PENDING_OWNER_PUBLICATION_AND_LIVE_REVIEW",
+  "issue": "UI-303-01",
+  "local_fix": "PASS",
+  "live_fix": "NOT_DEPLOYED_NOT_VERIFIED",
+  "pytest": {
+    "tests": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "exit_code": 0,
+  "runtime": {
+    "python": "3.12.6",
+    "streamlit": "1.67.0",
+    "altair": "6.3.0",
+    "pytest": "9.1.1"
+  },
+  "rendering": "5 actual Streamlit AppTest scenarios with frozen FastAPI TestClient; no browser screenshot claim",
+  "candidate": {
+    "path": "build/task303-release-v3",
+    "files": 15,
+    "manifest_sha256": "04ea0d1645624f2d8eb29dfbc39ca413cf235eab7babc2e40715f78c7fa1c133",
+    "changed_from_v2": [
+      "app/dashboard.py",
+      "release-manifest.json"
+    ],
+    "unchanged_payload_files": 13,
+    "parent_manifest_sha256": "ed8db8a3c7043c47dae7f24ccab47129f3df2af6b0f2d1017c7368b018b28a7e"
+  },
+  "protected": {
+    "scoped_before_after_paths": 19,
+    "MATCH": 19,
+    "raw_hash_210": "INHERITED_2026-11-27_NOT_RERUN",
+    "scientific_hash_scope": "V2 all15 files plus original root dashboard/API/simulation config/interval recipe; no blanket fresh hash claim"
+  },
+  "browser_screenshots": "NOT_RUN_OWNER_HANDLES_BROWSER",
+  "cold_start_correlation": "NOT_VERIFIED; startup/shutdown logs already reviewed, not a code fix",
+  "no_actions": [
+    "Git commit/push",
+    "provider changes",
+    "model fitting/scoring/calibration",
+    "raw or frozen output edits",
+    "TASK-304/305"
+  ],
+  "task303": "IN_PROGRESS",
+  "rerun_command": ".venv-task302/bin/python -B -m pytest tests/test_task303_n1_ui.py -q -p no:cacheprovider"
+}

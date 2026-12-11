@@ -1,0 +1,28 @@
+# PREPARATION ONLY. Do not sync/create until exact release/account approval.
+services:
+  - type: web
+    name: ba-enrollment-api
+    runtime: python
+    plan: free
+    region: singapore
+    autoDeployTrigger: 'off'
+    buildCommand: pip install -r deploy/task303/requirements-api.lock
+    startCommand: python -m uvicorn deploy.task303.api:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log --timeout-keep-alive 5
+    healthCheckPath: /health/ready
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: PYTHONDONTWRITEBYTECODE
+        value: '1'
+      - key: OMP_NUM_THREADS
+        value: '1'
+      - key: OPENBLAS_NUM_THREADS
+        value: '1'
+      - key: VECLIB_MAXIMUM_THREADS
+        value: '1'
+      - key: MKL_NUM_THREADS
+        value: '1'
+      - key: LOKY_MAX_CPU_COUNT
+        value: '1'
+      - key: TASK303_RELEASE_SHA256
+        sync: false

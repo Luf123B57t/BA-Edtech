@@ -1,0 +1,33 @@
+{
+  "command": [
+    "python3",
+    "-m",
+    "pytest",
+    "tests/test_api.py",
+    "-q",
+    "--junitxml=/Users/minhdt/Desktop/Project BA/reports/task301-checks/pytest.xml"
+  ],
+  "exit_code": 0,
+  "finished_utc": "2026-11-19T11:12:31.746928+00:00",
+  "no_training_or_evaluation": true,
+  "runtime_seconds": 19.781748880000123,
+  "runtime_versions": {
+    "fastapi": "0.141.1",
+    "httpx": "0.28.1",
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "pyarrow": "25.0.1",
+    "pydantic": "2.13.4",
+    "pytest": "9.1.1",
+    "starlette": "1.6.0",
+    "uvicorn": "0.52.4"
+  },
+  "source_hashes": {
+    "docs/api-contract.md": "e11146f0c661576248eed28db6771086a58f2d2c146a0f9767f38091501ee43f",
+    "reports/task301-checks/serving-manifest.json": "e95be79b2c278177aca9debdffe6b98d0289f79741278d27139a10958089af83",
+    "specs/adr-024-task301-local-serving.md": "3622e68f41119e6877b99590bc47b0dbc4e84fcd40634ab967b7033fe8fcaf5e",
+    "src/api/app.py": "3a241ac9133fc75ff9d32c35ff4e45b26128cd76b161ab8d48ab9e18b495c262",
+    "tests/test_api.py": "796f2a953e51cc2714683ac074d0337de87f4cdf02f8db9066fb4f77564accff"
+  },
+  "started_utc": "2026-11-19T11:12:11.965371+00:00"
+}

@@ -1,0 +1,3 @@
+# Demo only. Python 3.12; both API and dashboard dependencies are required.
+-r deploy/task303/requirements-api.lock
+-r deploy/task303/requirements.txt

@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "scope": "Five modified docs plus new review; local Markdown target existence and trailing whitespace only",
+  "markdown_files": 6,
+  "local_link_targets_checked": 490,
+  "broken_local_targets": [],
+  "trailing_whitespace": [],
+  "existing_fragments_not_revalidated": 106,
+  "external_links": "NOT_RECHECKED; bounded public endpoint checks in HTTP receipts",
+  "git_diff_check": {
+    "exit_code": 129,
+    "status": "NOT_AVAILABLE_NO_GIT_WORKTREE"
+  },
+  "git_diff_stat": {
+    "exit_code": 129,
+    "status": "NOT_AVAILABLE_NO_GIT_WORKTREE"
+  }
+}

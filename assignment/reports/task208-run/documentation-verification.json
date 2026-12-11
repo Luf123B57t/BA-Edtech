@@ -1,0 +1,86 @@
+{
+  "active_markdown": 36,
+  "actual_no_index_diff_check": {
+    "AGENTS.md": "PASS",
+    "reports/m2-review.md": "PASS",
+    "reports/model-card.md": "PASS",
+    "specs/review-report.md": "PASS",
+    "specs/tasks.md": "PASS",
+    "specs/traceability.md": "PASS"
+  },
+  "broken_links": [],
+  "diff_stat": {
+    "AGENTS.md": "1\t1\t/{private/tmp/task208-sktbh86c/before => Users/minhdt/Desktop/Project BA}/AGENTS.md",
+    "reports/m2-review.md": "94\t0\t/{private/tmp/task208-sktbh86c/before => Users/minhdt/Desktop/Project BA}/reports/m2-review.md",
+    "reports/model-card.md": "19\t0\t/{private/tmp/task208-sktbh86c/before => Users/minhdt/Desktop/Project BA}/reports/model-card.md",
+    "specs/review-report.md": "33\t0\t/{private/tmp/task208-sktbh86c/before => Users/minhdt/Desktop/Project BA}/specs/review-report.md",
+    "specs/tasks.md": "4\t3\t/{private/tmp/task208-sktbh86c/before => Users/minhdt/Desktop/Project BA}/specs/tasks.md",
+    "specs/traceability.md": "12\t6\t/{private/tmp/task208-sktbh86c/before => Users/minhdt/Desktop/Project BA}/specs/traceability.md"
+  },
+  "documentation_hashes": {
+    "AGENTS.md": "df4402d8c7d067326bfdbbb8d98bc524d00b1661e7e13c5becd00ea1657e1a99",
+    "reports/m2-review.md": "8f2cb2416edc92f51ec22fdeba860aa4d1fdb527d2731cb370b3c80ab42f2a95",
+    "reports/model-card.md": "3b7e9f7ffbaf9a63dba3b75e74ea2609cdfb842d075db707b6dd4016df7f2020",
+    "specs/review-report.md": "347f604a550a7ad1b2e07e64e2d9137e2f9e7e7b72aae8ebfe88f8f96d59765e",
+    "specs/tasks.md": "357b8bec50bd40d48d6d12d92f7c1444451a59e6419e04d6add0571674f26ad9",
+    "specs/traceability.md": "09347c2f83a8b7fba054fcbd50ed8d29e5ccb874bcf658e48742516d9444a698"
+  },
+  "git_diff": "NOT_AVAILABLE_NO_GIT_WORKTREE",
+  "local_links": 638,
+  "modified_files": [
+    "AGENTS.md",
+    "specs/review-report.md",
+    "specs/traceability.md",
+    "specs/tasks.md",
+    "reports/model-card.md",
+    "reports/m2-review.md"
+  ],
+  "new_files": [
+    "reports/task208-run/constructed-H28-o955.json",
+    "reports/task208-run/constructed-H28-o983.json",
+    "reports/task208-run/constructed-H56-o955.json",
+    "reports/task208-run/documentation-verification.json",
+    "reports/task208-run/evaluation.log",
+    "reports/task208-run/final-forecasts.csv",
+    "reports/task208-run/final-intervals.json",
+    "reports/task208-run/final-metrics.csv",
+    "reports/task208-run/final-paired-loss.csv",
+    "reports/task208-run/fit-receipts.json",
+    "reports/task208-run/initial-fixture-tests/pytest-exit-code.txt",
+    "reports/task208-run/initial-fixture-tests/pytest.log",
+    "reports/task208-run/initial-fixture-tests/pytest.xml",
+    "reports/task208-run/initial-fixture-tests/test-run.json",
+    "reports/task208-run/manifest.json",
+    "reports/task208-run/pytest-exit-code.txt",
+    "reports/task208-run/pytest.log",
+    "reports/task208-run/pytest.xml",
+    "reports/task208-run/summary.json",
+    "reports/task208-run/test-run.json",
+    "reports/task208-run/verification.json",
+    "scripts/run_task208_final_test.py",
+    "src/evaluation/final_test.py",
+    "tests/test_final_test.py"
+  ],
+  "new_source_MATCH": 3,
+  "no_model_or_evaluation_rerun": true,
+  "original_AC": "VERBATIM_UNCHANGED_PINNED_specs/spec.md",
+  "output_hashes_MATCH": 15,
+  "protected_MATCH": 124,
+  "pytest": "49/49_PASS_EXIT0",
+  "removed_files": [],
+  "requirements": 68,
+  "source_hashes": {
+    "scripts/run_task208_final_test.py": "58a9cab3eb063ef53746e71a27e359970be2809542fc1bd06869b2cbcf071492",
+    "src/evaluation/final_test.py": "a3fd07b3cc3223341fa55e5c9539703415c3d703c13aa340392cd41be181b4b5",
+    "tests/test_final_test.py": "d3f3f2810a4ae8d90617753d35c72fdf558cb3550e8f69411890e89435b55b1f"
+  },
+  "status": "PASS",
+  "stop": "STOP_TASK208_AWAITING_G6_APPROVAL",
+  "task_registry": {
+    "BLOCKED": 2,
+    "DONE": 18,
+    "IN_PROGRESS": 1,
+    "TODO": 8
+  },
+  "verified_utc": "2026-11-19T10:19:02.778346+00:00"
+}

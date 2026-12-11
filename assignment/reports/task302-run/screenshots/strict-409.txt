@@ -1,0 +1,31 @@
+Skip to main content
+Chọn forecast
+
+API local: http://127.0.0.1:50453
+
+Published domain
+
+Horizon N (ngày)
+
+28
+
+1
+
+56
+
+As-of (UTC end-of-day)
+
+Yêu cầu CALIBRATED (strict)
+
+Published mapping: CCC, DDD, EEE, FFF → STEM
+
+N≤28: H28 primary · N>28: H56 sensitivity. Chỉ exact eligible as-of; không đổi recipe.
+
+Deploy
+Synthetic Enrollment Forecast
+
+LOCAL INTERNAL · Dữ liệu mô phỏng, không phải nhu cầu ghi danh thực tế của OULAD.
+
+INSUFFICIENT_CALIBRATION: Yêu cầu chưa đủ điều kiện (409). Nếu strict thiếu calibration, tắt strict để xem point forecasts.
+
+Kiểm tra FastAPI /health/ready và /docs. Strict409: tắt strict nếu muốn point-first. Không dùng forecast cũ hoặc tự tạo values/bands.

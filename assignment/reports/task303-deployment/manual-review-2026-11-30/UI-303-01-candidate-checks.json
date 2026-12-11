@@ -1,0 +1,34 @@
+{
+  "scope": "In-memory chart candidate only; no production source/release modification, no browser or model execution",
+  "checks": [
+    {
+      "name": "N1_prior_spec_has_no_point_mark",
+      "status": "PASS"
+    },
+    {
+      "name": "N1_candidate_adds_point_and_interval_rule",
+      "status": "PASS"
+    },
+    {
+      "name": "N1_marker_exact_frozen_point",
+      "status": "PASS"
+    },
+    {
+      "name": "N1_bounds_exact_API_bounds",
+      "status": "PASS"
+    },
+    {
+      "name": "N1_null_bounds_remain_absent",
+      "status": "PASS"
+    },
+    {
+      "name": "N28_entire_chart_spec_unchanged",
+      "status": "PASS"
+    }
+  ],
+  "passed": 6,
+  "failed": 0,
+  "exit_code": 0,
+  "browser_render": "NOT_RUN",
+  "candidate_applied": false
+}

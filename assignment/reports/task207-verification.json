@@ -1,0 +1,197 @@
+{
+  "ADR": "ADR-022",
+  "E214": "PASS",
+  "E215": "PARTIAL_FINAL_TEST_DEFERRED_AND_INDEPENDENCE_NOT_ESTABLISHED",
+  "TASK206_acceptance": "SCOPED_TUNING_ONLY_ACCEPTED",
+  "TASK206_phase_A": "PASS_EXISTING_EVIDENCE",
+  "TASK208": "NOT_OPENED",
+  "actual_non_test_execution": "PASS",
+  "aggregate_residual_verification": "PASS_CATEGORY_SUMS_AND_DAILY_TO_WEEK_SUMS_BEFORE_QUANTILE",
+  "calibration_summary": {
+    "H28": {
+      "K": 18,
+      "diagnostic_origin_blocks": 3,
+      "n_eff_ge10": 48,
+      "n_eff_max": 16.82670381453678,
+      "n_eff_min": 4.388947006917662,
+      "n_eff_unknown": 0,
+      "scopes": 96,
+      "status": "EXPLORATORY"
+    },
+    "H56": {
+      "K": 7,
+      "diagnostic_origin_blocks": 2,
+      "n_eff_ge10": 0,
+      "n_eff_max": null,
+      "n_eff_min": null,
+      "n_eff_unknown": 192,
+      "scopes": 192,
+      "status": "EXPLORATORY"
+    }
+  },
+  "counts": {
+    "calibration_residuals": 3072,
+    "calibration_scopes": 288,
+    "diagnostic_intervals": 672
+  },
+  "diagnostic_maturity_bounds_and_coverage": "PASS_672_SAVED_ROWS_CHECKED",
+  "final_integrity_and_registry_check": {
+    "ADRIDs": "22_UNIQUE",
+    "DAG": "ACYCLIC",
+    "TASK206": "DONE_SCOPED_TUNING_ONLY_ACCEPTED",
+    "TASK207": "PARTIAL_PRE_TEST_TECHNICAL_PACKAGE_COMPLETE",
+    "TASK207_recipe_output_file_hashes": "2/2 MATCH",
+    "TASK207_source_pins": "2/2 MATCH",
+    "TASK208": "TODO_NOT_OPENED",
+    "active_markdown": 35,
+    "authorized_metadata_changes": {
+      "reports/calibration-feasibility.md": {
+        "after": "bb6d6f68da67ae3d4c939cf9651ea5c5093942850cfe97d1e362876a3f88f0c3",
+        "before": "8fe16d7a35e07a7d7d910d00d66273b7e531d2b961664bf8ac44e1345d9ef383"
+      },
+      "specs/decisions.md": {
+        "after": "f6d463f0cca31388f06f8442498e56d36714be0b7b8f598fee099ff2ba93a22f",
+        "before": "6e6d56585ad02ccbc52c03a2fed2d48b4892858ac8da348d134b17341ed311a3"
+      },
+      "specs/plan.md": {
+        "after": "1aa85fe9ec12bd00b0679fcf25195118f6cd4e6d6d0bc374f35aa4d868f555d0",
+        "before": "a80714db7f1b944eac10167435f4508c630eb6fe51d79d2676250e7d5180a0f1"
+      },
+      "specs/spec.md": {
+        "after": "fc1d090148fc3e30f6c911eca2c80dd1c7e649053903ea0da30a50f638cc0ac5",
+        "before": "3ee607f74c051affe3cf5793684c6cdd66514ae9adf2cc57d5640f238ae661ce"
+      }
+    },
+    "broken_links": [],
+    "deletions": 0,
+    "diff_stat": {
+      "AGENTS.md": "1\t1\t/{private/tmp/task207.zq7fRe/before => Users/minhdt/Desktop/Project BA}/AGENTS.md",
+      "reports/calibration-feasibility.md": "17\t0\t/{private/tmp/task207.zq7fRe/before => Users/minhdt/Desktop/Project BA}/reports/calibration-feasibility.md",
+      "reports/model-comparison.md": "2\t0\t/{private/tmp/task207.zq7fRe/before => Users/minhdt/Desktop/Project BA}/reports/model-comparison.md",
+      "specs/decisions.md": "11\t0\t/{private/tmp/task207.zq7fRe/before => Users/minhdt/Desktop/Project BA}/specs/decisions.md",
+      "specs/plan.md": "17\t0\t/{private/tmp/task207.zq7fRe/before => Users/minhdt/Desktop/Project BA}/specs/plan.md",
+      "specs/review-report.md": "41\t0\t/{private/tmp/task207.zq7fRe/before => Users/minhdt/Desktop/Project BA}/specs/review-report.md",
+      "specs/spec.md": "17\t0\t/{private/tmp/task207.zq7fRe/before => Users/minhdt/Desktop/Project BA}/specs/spec.md",
+      "specs/tasks.md": "17\t3\t/{private/tmp/task207.zq7fRe/before => Users/minhdt/Desktop/Project BA}/specs/tasks.md",
+      "specs/traceability.md": "20\t6\t/{private/tmp/task207.zq7fRe/before => Users/minhdt/Desktop/Project BA}/specs/traceability.md"
+    },
+    "final_test": "LOCKED",
+    "git_diff": "NOT_AVAILABLE_NO_GIT_WORKTREE_NO_INDEX_CHECK_PASS",
+    "legacy_protected_after_unchanged": "77/77 MATCH",
+    "legacy_protected_before": "81/81 MATCH",
+    "local_links": 584,
+    "modified_files": [
+      "AGENTS.md",
+      "specs/spec.md",
+      "specs/plan.md",
+      "specs/tasks.md",
+      "specs/traceability.md",
+      "specs/review-report.md",
+      "specs/decisions.md",
+      "reports/model-comparison.md",
+      "reports/calibration-feasibility.md"
+    ],
+    "new_files": [
+      "reports/model-card.md",
+      "reports/task207-intervals.json",
+      "reports/task207-recipe.json",
+      "reports/task207-verification.json",
+      "src/models/intervals.py",
+      "tests/test_intervals.py"
+    ],
+    "original_AC_rows": "68/68 VERBATIM_UNCHANGED",
+    "requirements": {
+      "BLOCKED": 6,
+      "PASS": 40,
+      "PLANNED": 22
+    },
+    "scientific_and_immutable_inputs": "99/99 MATCH",
+    "separate_TASK206_run_test_receipts": "19/19 MATCH",
+    "separate_evaluation_sources": "3/3 MATCH",
+    "stop": "STOP_BEFORE_FINAL_TEST_UNLOCK",
+    "tasks": {
+      "BLOCKED": 2,
+      "DONE": 17,
+      "PARTIAL": 1,
+      "TODO": 9
+    },
+    "utc": "2026-11-19T07:18:59.353565+00:00",
+    "whitespace_compile": "PASS"
+  },
+  "final_test": "LOCKED_NOT_READ_OR_SCORED",
+  "focused_tests_latest": {
+    "tests.test_intervals::test_aggregation_before_absolute_error_not_sum_marginal_bands": "PASS",
+    "tests.test_intervals::test_bad_point[-1.0]": "PASS",
+    "tests.test_intervals::test_bad_point[1]": "PASS",
+    "tests.test_intervals::test_bad_point[True]": "PASS",
+    "tests.test_intervals::test_bad_point[inf]": "PASS",
+    "tests.test_intervals::test_bad_point[nan]": "PASS",
+    "tests.test_intervals::test_bad_residuals[values0]": "PASS",
+    "tests.test_intervals::test_bad_residuals[values1]": "PASS",
+    "tests.test_intervals::test_bad_residuals[values2]": "PASS",
+    "tests.test_intervals::test_bad_residuals[values3]": "PASS",
+    "tests.test_intervals::test_bad_residuals[values4]": "PASS",
+    "tests.test_intervals::test_bad_residuals[values5]": "PASS",
+    "tests.test_intervals::test_coverage_CI_blocks_not_row_IID_and_deterministic": "PASS",
+    "tests.test_intervals::test_empty_protocols_rejected_even_with_recomputed_digest": "PASS",
+    "tests.test_intervals::test_finite_sample_rank_and_selection_reuse": "PASS",
+    "tests.test_intervals::test_forbidden_stage_before_IO[test-955]": "PASS",
+    "tests.test_intervals::test_forbidden_stage_before_IO[test-983]": "PASS",
+    "tests.test_intervals::test_forbidden_stage_before_IO[tuning-365]": "PASS",
+    "tests.test_intervals::test_insufficient_K_never_calibrated[11]": "PASS",
+    "tests.test_intervals::test_insufficient_K_never_calibrated[7]": "PASS",
+    "tests.test_intervals::test_mature_calibration_only_future_residual_poison[28-871-15]": "PASS",
+    "tests.test_intervals::test_mature_calibration_only_future_residual_poison[28-899-16]": "PASS",
+    "tests.test_intervals::test_mature_calibration_only_future_residual_poison[28-927-17]": "PASS",
+    "tests.test_intervals::test_mature_calibration_only_future_residual_poison[56-843-5]": "PASS",
+    "tests.test_intervals::test_mature_calibration_only_future_residual_poison[56-899-6]": "PASS",
+    "tests.test_intervals::test_n_effective_conservative_formula_and_degenerate": "PASS",
+    "tests.test_intervals::test_recipe_persisted_before_access_and_no_overwrite": "PASS",
+    "tests.test_intervals::test_scope_response_deterministic_and_wrong_counts": "PASS",
+    "tests.test_intervals::test_selection_h28_only_not_h56_calibration_or_test": "PASS",
+    "tests.test_intervals::test_selection_tie_and_invalid_candidates": "PASS",
+    "tests.test_intervals::test_source_has_no_training_evaluation_or_unlock_call": "PASS",
+    "tests.test_intervals::test_stage_ledger_and_exact_category_maturity_filter[28-calibration-449]": "PASS",
+    "tests.test_intervals::test_stage_ledger_and_exact_category_maturity_filter[28-diagnostic-871]": "PASS",
+    "tests.test_intervals::test_stage_ledger_and_exact_category_maturity_filter[56-calibration-533]": "PASS",
+    "tests.test_intervals::test_stage_ledger_and_exact_category_maturity_filter[56-diagnostic-843]": "PASS",
+    "tests.test_intervals::test_three_interval_states_and_strict_point_first": "PASS",
+    "tests.test_intervals::test_toy_pipeline_freeze_order_counts_and_deterministic": "PASS",
+    "tests.test_intervals::test_wrong_source_hash": "PASS"
+  },
+  "freeze_before_calibration": "PASS_RECIPE_ON_DISK_PLUS_ACCESS_LEDGER_ORDER",
+  "full_single_final_suite_rerun": "NOT_RUN_NOT_NEEDED_UNCHANGED_TESTS_INHERITED",
+  "interval_output_sha256": "2525f401722284a2dd4206c0da42ce41e6570274bc37e40fa7ec9af4d0d1df91",
+  "interval_semantic_sha256": "e812f4816f35c47f3cd5d3800bb27ae0810267355c9c275194b31c8d55de28bb",
+  "limitations": [
+    "CI not estimable with3/2diagnostic blocks",
+    "calibration/diagnostic shared82days/protocol,not independent holdout",
+    "n_eff heuristic is not independence proof",
+    "SYNTHETIC accuracy only",
+    "legacy course tolerance not verified",
+    "recipe metadata hashes record frozen-context snapshot;later authorized governance/report edits are separately audited,not byte-identical inputs for replay"
+  ],
+  "recipe_file_sha256": "ac8909b822ad3637d9ef5957486a4e48f40c5834ee3fc3bea020c9e84ca5d9da",
+  "recipe_sha256": "77645712b7cdbb4beba55ea3b396dbf8e709c315a4d2453b3593afbf8bd69dd4",
+  "source_sha256": {
+    "src/models/intervals.py": "2f2203ae8289c6221b69d77ed6317a35c3dccc7ff76a8cb6f2d6768fe4c655ee",
+    "tests/test_intervals.py": "46e31db8fa1d9b30d7fe18830d73aed079e2eb8f74dd3824dcfb33e75d1f1c78"
+  },
+  "test_runs": [
+    {
+      "run": "tests",
+      "seconds": 1.159,
+      "tests": 36,
+      "xml_sha256": "280a9cbb23cdd437a7accadf5f0bb91cd942b8954cea72cb1035352eb993e71f"
+    },
+    {
+      "run": "affected",
+      "seconds": 2.795,
+      "tests": 3,
+      "xml_sha256": "c7bb62a775ec7cba6212a32b82db2e5117059ed1499d805dbc9cbc3338ee91d6"
+    }
+  ],
+  "two_real_data_runs": "NOT_RUN_TOY_PIPELINE_TWO_RUN_MATCH",
+  "unique_cases_latest_PASS": 38,
+  "verified_utc": "2026-11-19T07:14:19.160021+00:00"
+}

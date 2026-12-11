@@ -1,0 +1,855 @@
+{
+  "client_date": "2026-12-01",
+  "classification": "OWNER_EXECUTED / AGENT_REVIEWED",
+  "source": "Four actual inline owner screenshots; visually inspected and manually transcribed; original image files not supplied, no image hashes available",
+  "comparison": "Read-only frozen JSON comparison; no HTTP, model, calibration or test-suite reruns",
+  "screenshots": 4,
+  "visible_rows": 29,
+  "rows_MATCH": 29,
+  "point_display_tolerance": 5e-05,
+  "cases": [
+    {
+      "case": "A01",
+      "image_index": 1,
+      "member": "H28/955/STEM/28.json",
+      "daily_table_visual": "PASS_FOR_VISIBLE_ROWS",
+      "visible_rows": 10,
+      "complete_table_visible": false,
+      "case_association": "Prior case screenshots and frozen value matches; no address bar/sidebar in supplied crop",
+      "rows": [
+        {
+          "observed": {
+            "date": "2026-08-15",
+            "horizon_day": 2,
+            "point": 49.0608,
+            "lower": 18,
+            "upper": 80,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-15",
+            "horizon_day": 2,
+            "point": 49.06075904409173,
+            "lower": 18,
+            "upper": 80,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-16",
+            "horizon_day": 3,
+            "point": 174.3751,
+            "lower": 93,
+            "upper": 256,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-16",
+            "horizon_day": 3,
+            "point": 174.37514627378658,
+            "lower": 93,
+            "upper": 256,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-17",
+            "horizon_day": 4,
+            "point": 131.4662,
+            "lower": 3,
+            "upper": 260,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-17",
+            "horizon_day": 4,
+            "point": 131.466199298016,
+            "lower": 3,
+            "upper": 260,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-18",
+            "horizon_day": 5,
+            "point": 137.7075,
+            "lower": 72,
+            "upper": 203,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-18",
+            "horizon_day": 5,
+            "point": 137.70751154053917,
+            "lower": 72,
+            "upper": 203,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-19",
+            "horizon_day": 6,
+            "point": 98.3749,
+            "lower": 76,
+            "upper": 121,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-19",
+            "horizon_day": 6,
+            "point": 98.37487398830622,
+            "lower": 76,
+            "upper": 121,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-20",
+            "horizon_day": 7,
+            "point": 81.5931,
+            "lower": 52,
+            "upper": 111,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-20",
+            "horizon_day": 7,
+            "point": 81.59306127574042,
+            "lower": 52,
+            "upper": 111,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-21",
+            "horizon_day": 8,
+            "point": 83.3896,
+            "lower": 8,
+            "upper": 158,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-21",
+            "horizon_day": 8,
+            "point": 83.38955679855643,
+            "lower": 8,
+            "upper": 158,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-22",
+            "horizon_day": 9,
+            "point": 67.5555,
+            "lower": 21,
+            "upper": 114,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-22",
+            "horizon_day": 9,
+            "point": 67.55551287799871,
+            "lower": 21,
+            "upper": 114,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-23",
+            "horizon_day": 10,
+            "point": 127.4589,
+            "lower": 93,
+            "upper": 162,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-23",
+            "horizon_day": 10,
+            "point": 127.45888566827784,
+            "lower": 93,
+            "upper": 162,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-24",
+            "horizon_day": 11,
+            "point": 96.4702,
+            "lower": 0,
+            "upper": 271,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-24",
+            "horizon_day": 11,
+            "point": 96.47020889713617,
+            "lower": 0,
+            "upper": 271,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        }
+      ]
+    },
+    {
+      "case": "A02",
+      "image_index": 2,
+      "member": "H56/955/Social Sciences/56.json",
+      "daily_table_visual": "PASS_FOR_VISIBLE_ROWS",
+      "visible_rows": 10,
+      "complete_table_visible": false,
+      "case_association": "Prior case screenshots and frozen value matches; no address bar/sidebar in supplied crop",
+      "rows": [
+        {
+          "observed": {
+            "date": "2026-08-14",
+            "horizon_day": 1,
+            "point": 15.414,
+            "lower": 0,
+            "upper": 52,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-14",
+            "horizon_day": 1,
+            "point": 15.413951356457833,
+            "lower": 0,
+            "upper": 52,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-15",
+            "horizon_day": 2,
+            "point": 11.2438,
+            "lower": 0,
+            "upper": 26,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-15",
+            "horizon_day": 2,
+            "point": 11.24375212578607,
+            "lower": 0,
+            "upper": 26,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-16",
+            "horizon_day": 3,
+            "point": 48.3701,
+            "lower": 32,
+            "upper": 65,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-16",
+            "horizon_day": 3,
+            "point": 48.37013440637879,
+            "lower": 32,
+            "upper": 65,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-17",
+            "horizon_day": 4,
+            "point": 54.6878,
+            "lower": 43,
+            "upper": 66,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-17",
+            "horizon_day": 4,
+            "point": 54.68777743361707,
+            "lower": 43,
+            "upper": 66,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-18",
+            "horizon_day": 5,
+            "point": 43.6158,
+            "lower": 35,
+            "upper": 52,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-18",
+            "horizon_day": 5,
+            "point": 43.615841540373026,
+            "lower": 35,
+            "upper": 52,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-19",
+            "horizon_day": 6,
+            "point": 55.2058,
+            "lower": 36,
+            "upper": 75,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-19",
+            "horizon_day": 6,
+            "point": 55.2057586273215,
+            "lower": 36,
+            "upper": 75,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-20",
+            "horizon_day": 7,
+            "point": 51.5159,
+            "lower": 43,
+            "upper": 60,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-20",
+            "horizon_day": 7,
+            "point": 51.51591778236123,
+            "lower": 43,
+            "upper": 60,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-21",
+            "horizon_day": 8,
+            "point": 11.9849,
+            "lower": 0,
+            "upper": 36,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-21",
+            "horizon_day": 8,
+            "point": 11.984901638045182,
+            "lower": 0,
+            "upper": 36,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-22",
+            "horizon_day": 9,
+            "point": 11.5162,
+            "lower": 0,
+            "upper": 41,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-22",
+            "horizon_day": 9,
+            "point": 11.516213076171994,
+            "lower": 0,
+            "upper": 41,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2026-08-23",
+            "horizon_day": 10,
+            "point": 37.6846,
+            "lower": 13,
+            "upper": 62,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-23",
+            "horizon_day": 10,
+            "point": 37.68455516533714,
+            "lower": 13,
+            "upper": 62,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        }
+      ]
+    },
+    {
+      "case": "A03",
+      "image_index": 3,
+      "member": "H28/449/Social Sciences/8.json",
+      "daily_table_visual": "PASS_FOR_VISIBLE_ROWS",
+      "visible_rows": 8,
+      "complete_table_visible": true,
+      "case_association": "Prior case screenshots and frozen value matches; no address bar/sidebar in supplied crop",
+      "rows": [
+        {
+          "observed": {
+            "date": "2025-03-26",
+            "horizon_day": 1,
+            "point": 5.4764,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "expected": {
+            "date": "2025-03-26",
+            "horizon_day": 1,
+            "point": 5.476442343449905,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2025-03-27",
+            "horizon_day": 2,
+            "point": 6.9331,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "expected": {
+            "date": "2025-03-27",
+            "horizon_day": 2,
+            "point": 6.93311709767922,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2025-03-28",
+            "horizon_day": 3,
+            "point": 3.7223,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "expected": {
+            "date": "2025-03-28",
+            "horizon_day": 3,
+            "point": 3.722254926203198,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2025-03-29",
+            "horizon_day": 4,
+            "point": 3.7223,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "expected": {
+            "date": "2025-03-29",
+            "horizon_day": 4,
+            "point": 3.722254926203198,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2025-03-30",
+            "horizon_day": 5,
+            "point": 4.2999,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "expected": {
+            "date": "2025-03-30",
+            "horizon_day": 5,
+            "point": 4.299873443353042,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2025-03-31",
+            "horizon_day": 6,
+            "point": 7.3445,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "expected": {
+            "date": "2025-03-31",
+            "horizon_day": 6,
+            "point": 7.344507917533163,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2025-04-01",
+            "horizon_day": 7,
+            "point": 3.0301,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "expected": {
+            "date": "2025-04-01",
+            "horizon_day": 7,
+            "point": 3.030114732642712,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        },
+        {
+          "observed": {
+            "date": "2025-04-02",
+            "horizon_day": 8,
+            "point": 3.9803,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "expected": {
+            "date": "2025-04-02",
+            "horizon_day": 8,
+            "point": 3.980315643011968,
+            "lower": null,
+            "upper": null,
+            "interval_status": "UNAVAILABLE"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        }
+      ]
+    },
+    {
+      "case": "A05",
+      "image_index": 4,
+      "member": "H28/955/STEM/1.json",
+      "daily_table_visual": "PASS_FOR_VISIBLE_ROWS",
+      "visible_rows": 1,
+      "complete_table_visible": true,
+      "case_association": "Prior case screenshots and frozen value matches; no address bar/sidebar in supplied crop",
+      "rows": [
+        {
+          "observed": {
+            "date": "2026-08-14",
+            "horizon_day": 1,
+            "point": 69.0533,
+            "lower": 6,
+            "upper": 132,
+            "interval_status": "EXPLORATORY"
+          },
+          "expected": {
+            "date": "2026-08-14",
+            "horizon_day": 1,
+            "point": 69.05330468011229,
+            "lower": 6,
+            "upper": 132,
+            "interval_status": "EXPLORATORY"
+          },
+          "matches": {
+            "date": true,
+            "horizon_day": true,
+            "point": true,
+            "lower": true,
+            "upper": true,
+            "interval_status": true
+          },
+          "status": "MATCH"
+        }
+      ]
+    }
+  ],
+  "source_integrity": {
+    "scope": "Only the three files listed, before/after this comparison; not a fresh 210-path verification",
+    "before_after_sha256": {
+      "app/dashboard.py": "ad2503caf5dd7ef2e0c57e93834b72110c6264caa230496ad5b2f962b9f642d2",
+      "build/task303-release-v2/release-manifest.json": "ed8db8a3c7043c47dae7f24ccab47129f3df2af6b0f2d1017c7368b018b28a7e",
+      "build/task303-release-v2/data/responses.zip": "0ad600896d5e37d012a1937882212e8905dffcaff994bf688dc3c02272dfa076"
+    },
+    "status": "3/3 MATCH"
+  },
+  "remaining": [
+    "Render provider plan/usage/billing/build-startup evidence",
+    "UI-303-01 OPEN; owner deferred fix on 2026-11-30"
+  ],
+  "task303": "IN_PROGRESS",
+  "task304": "NOT_OPENED",
+  "exit_code": 0
+}

@@ -1,0 +1,101 @@
+Skip to main content
+Chọn forecast
+
+API local: http://127.0.0.1:50453
+
+Published domain
+
+Horizon N (ngày)
+
+28
+
+1
+
+56
+
+As-of (UTC end-of-day)
+
+Yêu cầu CALIBRATED (strict)
+
+Published mapping: CCC, DDD, EEE, FFF → STEM
+
+N≤28: H28 primary · N>28: H56 sensitivity. Chỉ exact eligible as-of; không đổi recipe.
+
+Deploy
+Synthetic Enrollment Forecast
+
+LOCAL INTERNAL · Dữ liệu mô phỏng, không phải nhu cầu ghi danh thực tế của OULAD.
+
+UNAVAILABLE — Vẫn có point forecasts; không vẽ band ở những ngày không có interval support.
+
+Actual intervals hiện là EXPLORATORY hoặc UNAVAILABLE. H28 chỉ có 2 test origins, H56 có 1; không đủ coverage CI đáng tin cậy.
+
+Ngày dự báo
+
+28
+
+Tổng point registrations
+
+483.72
+
+Interval status
+
+UNAVAILABLE
+
+As-of (UTC EOD): 2025-03-25T23:59:59.999999999+00:00 · Training cutoff: 2025-03-25 · H28
+
+Model version: TASK205-category-HistGB-v1:acc0c6354dfd:H28:o449:e7351e11cd2c
+
+Data version: 464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab · Generator: TASK103-v1 · Mapping: OULAD_2017_TABLE_1
+
+Provenance: SYNTHETIC target · DERIVED ML/category · ASSUMED calendar/interval target · EXTERNAL_VERIFIED_PAPER_TABLE_1 domains.
+
+Lịch sử và dự báo daily
+Dec 29
+Jan 05
+Jan 12
+Jan 19
+Jan 26
+Feb 02
+Feb 09
+Feb 16
+Feb 23
+Mar 02
+Mar 09
+Mar 16
+Mar 23
+Mar 30
+Apr 06
+Apr 13
+Apr 20
+Ngày lịch mô phỏng
+0
+100
+200
+50
+150
+250
+Registrations / category / day
+Lịch sử mô phỏng
+ML forecast
+series
+
+Đường xanh: 90 ngày lịch sử mô phỏng đến as-of. Đường cam: forecasts từ API. Vạch đứt: cutoff; vùng cam chỉ khi API cung cấp bounds.
+
+Tổng hợp 7 ngày
+1
+2
+3
+4
+Block 7 ngày sau as-of
+0
+100
+50
+150
+Registrations / covered window
+
+Partial week chỉ cộng point trong covered_days; null bounds khi chưa có aggregate support. Không prorate staffing hoặc cộng marginal bands.
+
+keyboard_arrow_right
+
+Daily forecasts và calibration evidence
