@@ -13,8 +13,8 @@
     },
     {
       "path": ".github/workflows/ba-edtech-tests.yml",
-      "bytes": 1124,
-      "sha256": "f7e8e88b91d4bf82eb75a8a1f35bb43ec1bd9124e2a72b91781784be13367427"
+      "bytes": 1123,
+      "sha256": "1df656a3aa734db5a0cc04cfee6790490753219ed28c879ea2d32bf2f80142d0"
     },
     {
       "path": "AUDIT-2026-12-14.md",

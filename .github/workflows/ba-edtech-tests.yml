@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   public-clone:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       PYTEST_DISABLE_PLUGIN_AUTOLOAD: "1"
       PYTHONDONTWRITEBYTECODE: "1"
