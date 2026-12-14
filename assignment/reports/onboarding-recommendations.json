@@ -1,0 +1,670 @@
+{
+  "scenario": {
+    "scenario_id": "ILLUSTRATIVE_DOMAIN_QUEUES_V1",
+    "capacity_source": "Assumed staffing roster for two dedicated onboarding queues",
+    "forecast_origin": 955,
+    "protocol": "H28",
+    "evaluation_model": "HistGradientBoostingRegressor_fixed_seed42",
+    "signups_per_instructor_week": 40,
+    "instructor_cost_vnd": 10000000,
+    "weekly_budget_vnd": 2000000,
+    "existing_instructors": {
+      "STEM": 17,
+      "Social Sciences": 8
+    }
+  },
+  "forecast_as_of": "2026-08-13T23:59:59.999999999+00:00",
+  "forecast_scenario_id": "SIM_42_MAIN",
+  "forecast_data_version": "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab",
+  "forecast_model_versions": {
+    "STEM": "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o955:0c375e0d00d9",
+    "Social Sciences": "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o955:c6f73fca56eb"
+  },
+  "weeks": [
+    {
+      "start_date": "2026-08-14",
+      "end_date": "2026-08-20",
+      "covered_days": 7,
+      "teams": {
+        "STEM": {
+          "point": "741.6308561005924",
+          "existing_instructors": 17,
+          "status": "AVAILABLE",
+          "required_instructors": 19,
+          "additional_instructors": 2,
+          "instructors_after": 19,
+          "existing_capacity": 680,
+          "capacity_after_staffing": 760,
+          "existing_deficit": "61.6308561005924",
+          "existing_slack": "0",
+          "post_staffing_slack": "18.3691438994076",
+          "cost_existing": 170000000,
+          "cost_after_staffing": 190000000,
+          "cost_incremental": 20000000,
+          "marketing_spend_vnd": 0
+        },
+        "Social Sciences": {
+          "point": "280.0531332722955",
+          "existing_instructors": 8,
+          "status": "AVAILABLE",
+          "required_instructors": 8,
+          "additional_instructors": 0,
+          "instructors_after": 8,
+          "existing_capacity": 320,
+          "capacity_after_staffing": 320,
+          "existing_deficit": "0",
+          "existing_slack": "39.9468667277045",
+          "post_staffing_slack": "39.9468667277045",
+          "cost_existing": 80000000,
+          "cost_after_staffing": 80000000,
+          "cost_incremental": 0,
+          "marketing_spend_vnd": 2000000
+        }
+      },
+      "marketing_status": "AVAILABLE",
+      "budget_vnd": 2000000,
+      "unallocated_vnd": 0
+    },
+    {
+      "start_date": "2026-08-21",
+      "end_date": "2026-08-27",
+      "covered_days": 7,
+      "teams": {
+        "STEM": {
+          "point": "648.4797637560068",
+          "existing_instructors": 17,
+          "status": "AVAILABLE",
+          "required_instructors": 17,
+          "additional_instructors": 0,
+          "instructors_after": 17,
+          "existing_capacity": 680,
+          "capacity_after_staffing": 680,
+          "existing_deficit": "0",
+          "existing_slack": "31.5202362439932",
+          "post_staffing_slack": "31.5202362439932",
+          "cost_existing": 170000000,
+          "cost_after_staffing": 170000000,
+          "cost_incremental": 0,
+          "marketing_spend_vnd": 965697
+        },
+        "Social Sciences": {
+          "point": "286.2404732965529",
+          "existing_instructors": 8,
+          "status": "AVAILABLE",
+          "required_instructors": 8,
+          "additional_instructors": 0,
+          "instructors_after": 8,
+          "existing_capacity": 320,
+          "capacity_after_staffing": 320,
+          "existing_deficit": "0",
+          "existing_slack": "33.7595267034471",
+          "post_staffing_slack": "33.7595267034471",
+          "cost_existing": 80000000,
+          "cost_after_staffing": 80000000,
+          "cost_incremental": 0,
+          "marketing_spend_vnd": 1034302
+        }
+      },
+      "marketing_status": "AVAILABLE",
+      "budget_vnd": 2000000,
+      "unallocated_vnd": 1
+    },
+    {
+      "start_date": "2026-08-28",
+      "end_date": "2026-09-03",
+      "covered_days": 7,
+      "teams": {
+        "STEM": {
+          "point": "565.2817224551084",
+          "existing_instructors": 17,
+          "status": "AVAILABLE",
+          "required_instructors": 15,
+          "additional_instructors": 0,
+          "instructors_after": 17,
+          "existing_capacity": 680,
+          "capacity_after_staffing": 680,
+          "existing_deficit": "0",
+          "existing_slack": "114.7182775448916",
+          "post_staffing_slack": "114.7182775448916",
+          "cost_existing": 170000000,
+          "cost_after_staffing": 170000000,
+          "cost_incremental": 0,
+          "marketing_spend_vnd": 1754588
+        },
+        "Social Sciences": {
+          "point": "303.9545530132117",
+          "existing_instructors": 8,
+          "status": "AVAILABLE",
+          "required_instructors": 8,
+          "additional_instructors": 0,
+          "instructors_after": 8,
+          "existing_capacity": 320,
+          "capacity_after_staffing": 320,
+          "existing_deficit": "0",
+          "existing_slack": "16.0454469867883",
+          "post_staffing_slack": "16.0454469867883",
+          "cost_existing": 80000000,
+          "cost_after_staffing": 80000000,
+          "cost_incremental": 0,
+          "marketing_spend_vnd": 245411
+        }
+      },
+      "marketing_status": "AVAILABLE",
+      "budget_vnd": 2000000,
+      "unallocated_vnd": 1
+    },
+    {
+      "start_date": "2026-09-04",
+      "end_date": "2026-09-10",
+      "covered_days": 7,
+      "teams": {
+        "STEM": {
+          "point": "533.7672646913012",
+          "existing_instructors": 17,
+          "status": "AVAILABLE",
+          "required_instructors": 14,
+          "additional_instructors": 0,
+          "instructors_after": 17,
+          "existing_capacity": 680,
+          "capacity_after_staffing": 680,
+          "existing_deficit": "0",
+          "existing_slack": "146.2327353086988",
+          "post_staffing_slack": "146.2327353086988",
+          "cost_existing": 170000000,
+          "cost_after_staffing": 170000000,
+          "cost_incremental": 0,
+          "marketing_spend_vnd": 2000000
+        },
+        "Social Sciences": {
+          "point": "322.47284293482886",
+          "existing_instructors": 8,
+          "status": "AVAILABLE",
+          "required_instructors": 9,
+          "additional_instructors": 1,
+          "instructors_after": 9,
+          "existing_capacity": 320,
+          "capacity_after_staffing": 360,
+          "existing_deficit": "2.47284293482886",
+          "existing_slack": "0",
+          "post_staffing_slack": "37.52715706517114",
+          "cost_existing": 80000000,
+          "cost_after_staffing": 90000000,
+          "cost_incremental": 10000000,
+          "marketing_spend_vnd": 0
+        }
+      },
+      "marketing_status": "AVAILABLE",
+      "budget_vnd": 2000000,
+      "unallocated_vnd": 0
+    }
+  ],
+  "first_full_week_sensitivity": {
+    "week_start": "2026-08-14",
+    "capacity": {
+      "20": {
+        "covered_days": 7,
+        "teams": {
+          "STEM": {
+            "point": "741.6308561005924",
+            "existing_instructors": 17,
+            "status": "AVAILABLE",
+            "required_instructors": 38,
+            "additional_instructors": 21,
+            "instructors_after": 38,
+            "existing_capacity": 340,
+            "capacity_after_staffing": 760,
+            "existing_deficit": "401.6308561005924",
+            "existing_slack": "0",
+            "post_staffing_slack": "18.3691438994076",
+            "cost_existing": 170000000,
+            "cost_after_staffing": 380000000,
+            "cost_incremental": 210000000,
+            "marketing_spend_vnd": 0
+          },
+          "Social Sciences": {
+            "point": "280.0531332722955",
+            "existing_instructors": 8,
+            "status": "AVAILABLE",
+            "required_instructors": 15,
+            "additional_instructors": 7,
+            "instructors_after": 15,
+            "existing_capacity": 160,
+            "capacity_after_staffing": 300,
+            "existing_deficit": "120.0531332722955",
+            "existing_slack": "0",
+            "post_staffing_slack": "19.9468667277045",
+            "cost_existing": 80000000,
+            "cost_after_staffing": 150000000,
+            "cost_incremental": 70000000,
+            "marketing_spend_vnd": 0
+          }
+        },
+        "marketing_status": "NO_EXISTING_SLACK",
+        "budget_vnd": 2000000,
+        "unallocated_vnd": 2000000
+      },
+      "40": {
+        "covered_days": 7,
+        "teams": {
+          "STEM": {
+            "point": "741.6308561005924",
+            "existing_instructors": 17,
+            "status": "AVAILABLE",
+            "required_instructors": 19,
+            "additional_instructors": 2,
+            "instructors_after": 19,
+            "existing_capacity": 680,
+            "capacity_after_staffing": 760,
+            "existing_deficit": "61.6308561005924",
+            "existing_slack": "0",
+            "post_staffing_slack": "18.3691438994076",
+            "cost_existing": 170000000,
+            "cost_after_staffing": 190000000,
+            "cost_incremental": 20000000,
+            "marketing_spend_vnd": 0
+          },
+          "Social Sciences": {
+            "point": "280.0531332722955",
+            "existing_instructors": 8,
+            "status": "AVAILABLE",
+            "required_instructors": 8,
+            "additional_instructors": 0,
+            "instructors_after": 8,
+            "existing_capacity": 320,
+            "capacity_after_staffing": 320,
+            "existing_deficit": "0",
+            "existing_slack": "39.9468667277045",
+            "post_staffing_slack": "39.9468667277045",
+            "cost_existing": 80000000,
+            "cost_after_staffing": 80000000,
+            "cost_incremental": 0,
+            "marketing_spend_vnd": 2000000
+          }
+        },
+        "marketing_status": "AVAILABLE",
+        "budget_vnd": 2000000,
+        "unallocated_vnd": 0
+      },
+      "80": {
+        "covered_days": 7,
+        "teams": {
+          "STEM": {
+            "point": "741.6308561005924",
+            "existing_instructors": 17,
+            "status": "AVAILABLE",
+            "required_instructors": 10,
+            "additional_instructors": 0,
+            "instructors_after": 17,
+            "existing_capacity": 1360,
+            "capacity_after_staffing": 1360,
+            "existing_deficit": "0",
+            "existing_slack": "618.3691438994076",
+            "post_staffing_slack": "618.3691438994076",
+            "cost_existing": 170000000,
+            "cost_after_staffing": 170000000,
+            "cost_incremental": 0,
+            "marketing_spend_vnd": 1264150
+          },
+          "Social Sciences": {
+            "point": "280.0531332722955",
+            "existing_instructors": 8,
+            "status": "AVAILABLE",
+            "required_instructors": 4,
+            "additional_instructors": 0,
+            "instructors_after": 8,
+            "existing_capacity": 640,
+            "capacity_after_staffing": 640,
+            "existing_deficit": "0",
+            "existing_slack": "359.9468667277045",
+            "post_staffing_slack": "359.9468667277045",
+            "cost_existing": 80000000,
+            "cost_after_staffing": 80000000,
+            "cost_incremental": 0,
+            "marketing_spend_vnd": 735849
+          }
+        },
+        "marketing_status": "AVAILABLE",
+        "budget_vnd": 2000000,
+        "unallocated_vnd": 1
+      }
+    },
+    "cost": {
+      "5000000": {
+        "covered_days": 7,
+        "teams": {
+          "STEM": {
+            "point": "741.6308561005924",
+            "existing_instructors": 17,
+            "status": "AVAILABLE",
+            "required_instructors": 19,
+            "additional_instructors": 2,
+            "instructors_after": 19,
+            "existing_capacity": 680,
+            "capacity_after_staffing": 760,
+            "existing_deficit": "61.6308561005924",
+            "existing_slack": "0",
+            "post_staffing_slack": "18.3691438994076",
+            "cost_existing": 85000000,
+            "cost_after_staffing": 95000000,
+            "cost_incremental": 10000000,
+            "marketing_spend_vnd": 0
+          },
+          "Social Sciences": {
+            "point": "280.0531332722955",
+            "existing_instructors": 8,
+            "status": "AVAILABLE",
+            "required_instructors": 8,
+            "additional_instructors": 0,
+            "instructors_after": 8,
+            "existing_capacity": 320,
+            "capacity_after_staffing": 320,
+            "existing_deficit": "0",
+            "existing_slack": "39.9468667277045",
+            "post_staffing_slack": "39.9468667277045",
+            "cost_existing": 40000000,
+            "cost_after_staffing": 40000000,
+            "cost_incremental": 0,
+            "marketing_spend_vnd": 2000000
+          }
+        },
+        "marketing_status": "AVAILABLE",
+        "budget_vnd": 2000000,
+        "unallocated_vnd": 0
+      },
+      "10000000": {
+        "covered_days": 7,
+        "teams": {
+          "STEM": {
+            "point": "741.6308561005924",
+            "existing_instructors": 17,
+            "status": "AVAILABLE",
+            "required_instructors": 19,
+            "additional_instructors": 2,
+            "instructors_after": 19,
+            "existing_capacity": 680,
+            "capacity_after_staffing": 760,
+            "existing_deficit": "61.6308561005924",
+            "existing_slack": "0",
+            "post_staffing_slack": "18.3691438994076",
+            "cost_existing": 170000000,
+            "cost_after_staffing": 190000000,
+            "cost_incremental": 20000000,
+            "marketing_spend_vnd": 0
+          },
+          "Social Sciences": {
+            "point": "280.0531332722955",
+            "existing_instructors": 8,
+            "status": "AVAILABLE",
+            "required_instructors": 8,
+            "additional_instructors": 0,
+            "instructors_after": 8,
+            "existing_capacity": 320,
+            "capacity_after_staffing": 320,
+            "existing_deficit": "0",
+            "existing_slack": "39.9468667277045",
+            "post_staffing_slack": "39.9468667277045",
+            "cost_existing": 80000000,
+            "cost_after_staffing": 80000000,
+            "cost_incremental": 0,
+            "marketing_spend_vnd": 2000000
+          }
+        },
+        "marketing_status": "AVAILABLE",
+        "budget_vnd": 2000000,
+        "unallocated_vnd": 0
+      },
+      "20000000": {
+        "covered_days": 7,
+        "teams": {
+          "STEM": {
+            "point": "741.6308561005924",
+            "existing_instructors": 17,
+            "status": "AVAILABLE",
+            "required_instructors": 19,
+            "additional_instructors": 2,
+            "instructors_after": 19,
+            "existing_capacity": 680,
+            "capacity_after_staffing": 760,
+            "existing_deficit": "61.6308561005924",
+            "existing_slack": "0",
+            "post_staffing_slack": "18.3691438994076",
+            "cost_existing": 340000000,
+            "cost_after_staffing": 380000000,
+            "cost_incremental": 40000000,
+            "marketing_spend_vnd": 0
+          },
+          "Social Sciences": {
+            "point": "280.0531332722955",
+            "existing_instructors": 8,
+            "status": "AVAILABLE",
+            "required_instructors": 8,
+            "additional_instructors": 0,
+            "instructors_after": 8,
+            "existing_capacity": 320,
+            "capacity_after_staffing": 320,
+            "existing_deficit": "0",
+            "existing_slack": "39.9468667277045",
+            "post_staffing_slack": "39.9468667277045",
+            "cost_existing": 160000000,
+            "cost_after_staffing": 160000000,
+            "cost_incremental": 0,
+            "marketing_spend_vnd": 2000000
+          }
+        },
+        "marketing_status": "AVAILABLE",
+        "budget_vnd": 2000000,
+        "unallocated_vnd": 0
+      }
+    },
+    "budget": {
+      "1000000": {
+        "covered_days": 7,
+        "teams": {
+          "STEM": {
+            "point": "741.6308561005924",
+            "existing_instructors": 17,
+            "status": "AVAILABLE",
+            "required_instructors": 19,
+            "additional_instructors": 2,
+            "instructors_after": 19,
+            "existing_capacity": 680,
+            "capacity_after_staffing": 760,
+            "existing_deficit": "61.6308561005924",
+            "existing_slack": "0",
+            "post_staffing_slack": "18.3691438994076",
+            "cost_existing": 170000000,
+            "cost_after_staffing": 190000000,
+            "cost_incremental": 20000000,
+            "marketing_spend_vnd": 0
+          },
+          "Social Sciences": {
+            "point": "280.0531332722955",
+            "existing_instructors": 8,
+            "status": "AVAILABLE",
+            "required_instructors": 8,
+            "additional_instructors": 0,
+            "instructors_after": 8,
+            "existing_capacity": 320,
+            "capacity_after_staffing": 320,
+            "existing_deficit": "0",
+            "existing_slack": "39.9468667277045",
+            "post_staffing_slack": "39.9468667277045",
+            "cost_existing": 80000000,
+            "cost_after_staffing": 80000000,
+            "cost_incremental": 0,
+            "marketing_spend_vnd": 1000000
+          }
+        },
+        "marketing_status": "AVAILABLE",
+        "budget_vnd": 1000000,
+        "unallocated_vnd": 0
+      },
+      "2000000": {
+        "covered_days": 7,
+        "teams": {
+          "STEM": {
+            "point": "741.6308561005924",
+            "existing_instructors": 17,
+            "status": "AVAILABLE",
+            "required_instructors": 19,
+            "additional_instructors": 2,
+            "instructors_after": 19,
+            "existing_capacity": 680,
+            "capacity_after_staffing": 760,
+            "existing_deficit": "61.6308561005924",
+            "existing_slack": "0",
+            "post_staffing_slack": "18.3691438994076",
+            "cost_existing": 170000000,
+            "cost_after_staffing": 190000000,
+            "cost_incremental": 20000000,
+            "marketing_spend_vnd": 0
+          },
+          "Social Sciences": {
+            "point": "280.0531332722955",
+            "existing_instructors": 8,
+            "status": "AVAILABLE",
+            "required_instructors": 8,
+            "additional_instructors": 0,
+            "instructors_after": 8,
+            "existing_capacity": 320,
+            "capacity_after_staffing": 320,
+            "existing_deficit": "0",
+            "existing_slack": "39.9468667277045",
+            "post_staffing_slack": "39.9468667277045",
+            "cost_existing": 80000000,
+            "cost_after_staffing": 80000000,
+            "cost_incremental": 0,
+            "marketing_spend_vnd": 2000000
+          }
+        },
+        "marketing_status": "AVAILABLE",
+        "budget_vnd": 2000000,
+        "unallocated_vnd": 0
+      },
+      "4000000": {
+        "covered_days": 7,
+        "teams": {
+          "STEM": {
+            "point": "741.6308561005924",
+            "existing_instructors": 17,
+            "status": "AVAILABLE",
+            "required_instructors": 19,
+            "additional_instructors": 2,
+            "instructors_after": 19,
+            "existing_capacity": 680,
+            "capacity_after_staffing": 760,
+            "existing_deficit": "61.6308561005924",
+            "existing_slack": "0",
+            "post_staffing_slack": "18.3691438994076",
+            "cost_existing": 170000000,
+            "cost_after_staffing": 190000000,
+            "cost_incremental": 20000000,
+            "marketing_spend_vnd": 0
+          },
+          "Social Sciences": {
+            "point": "280.0531332722955",
+            "existing_instructors": 8,
+            "status": "AVAILABLE",
+            "required_instructors": 8,
+            "additional_instructors": 0,
+            "instructors_after": 8,
+            "existing_capacity": 320,
+            "capacity_after_staffing": 320,
+            "existing_deficit": "0",
+            "existing_slack": "39.9468667277045",
+            "post_staffing_slack": "39.9468667277045",
+            "cost_existing": 80000000,
+            "cost_after_staffing": 80000000,
+            "cost_incremental": 0,
+            "marketing_spend_vnd": 4000000
+          }
+        },
+        "marketing_status": "AVAILABLE",
+        "budget_vnd": 4000000,
+        "unallocated_vnd": 0
+      }
+    }
+  },
+  "retrospective_capacity": {
+    "status": "RETROSPECTIVE_SYNTHETIC_ONLY",
+    "source": "reports/task208-run/final-forecasts.csv",
+    "source_sha256": "fdc6134881ccf1433622bf2fc913c8f0b38fbb1ae43193c748b4f924c565b828",
+    "cases": 8,
+    "shortfall_cases": 5,
+    "total_shortfall": 894,
+    "rows": [
+      {
+        "week_start": "2026-08-14",
+        "domain": "STEM",
+        "actual_simulated": 464,
+        "capacity_after_staffing": 760,
+        "shortfall": 0,
+        "spare_capacity": 296,
+        "marketing_spend_vnd": 0
+      },
+      {
+        "week_start": "2026-08-14",
+        "domain": "Social Sciences",
+        "actual_simulated": 298,
+        "capacity_after_staffing": 320,
+        "shortfall": 0,
+        "spare_capacity": 22,
+        "marketing_spend_vnd": 2000000
+      },
+      {
+        "week_start": "2026-08-21",
+        "domain": "STEM",
+        "actual_simulated": 516,
+        "capacity_after_staffing": 680,
+        "shortfall": 0,
+        "spare_capacity": 164,
+        "marketing_spend_vnd": 965697
+      },
+      {
+        "week_start": "2026-08-21",
+        "domain": "Social Sciences",
+        "actual_simulated": 353,
+        "capacity_after_staffing": 320,
+        "shortfall": 33,
+        "spare_capacity": 0,
+        "marketing_spend_vnd": 1034302
+      },
+      {
+        "week_start": "2026-08-28",
+        "domain": "STEM",
+        "actual_simulated": 892,
+        "capacity_after_staffing": 680,
+        "shortfall": 212,
+        "spare_capacity": 0,
+        "marketing_spend_vnd": 1754588
+      },
+      {
+        "week_start": "2026-08-28",
+        "domain": "Social Sciences",
+        "actual_simulated": 430,
+        "capacity_after_staffing": 320,
+        "shortfall": 110,
+        "spare_capacity": 0,
+        "marketing_spend_vnd": 245411
+      },
+      {
+        "week_start": "2026-09-04",
+        "domain": "STEM",
+        "actual_simulated": 970,
+        "capacity_after_staffing": 680,
+        "shortfall": 290,
+        "spare_capacity": 0,
+        "marketing_spend_vnd": 2000000
+      },
+      {
+        "week_start": "2026-09-04",
+        "domain": "Social Sciences",
+        "actual_simulated": 609,
+        "capacity_after_staffing": 360,
+        "shortfall": 249,
+        "spare_capacity": 0,
+        "marketing_spend_vnd": 0
+      }
+    ]
+  }
+}

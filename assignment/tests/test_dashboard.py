@@ -11,7 +11,8 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 from app import dashboard as ui
-from src.api.app import create_app,ForecastStore
+from deploy.task303 import api as demo_api, release
+from src.api.app import ForecastStore
 from src.models import intervals as it
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -19,7 +20,10 @@ ROOT=Path(__file__).resolve().parents[1]
 
 @pytest.fixture(scope="session")
 def api_client():
-    with TestClient(create_app()) as client:yield client
+    stage = ROOT / "build/task303-release-v3"
+    pin = release.sha256(stage / release.MANIFEST)
+    with TestClient(demo_api.create_app(stage, pin)) as client:
+        yield client
 
 
 @pytest.fixture(scope="session")

@@ -5,6 +5,7 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
+from shutil import copyfile
 
 import numpy as np
 import pandas as pd
@@ -29,8 +30,8 @@ TASK102_HASHES = {
 }
 
 
-@pytest.fixture(scope="session", autouse=True)
-def protected_inputs():
+@pytest.fixture(scope="session")
+def protected_inputs(private_inputs):
     text = (ROOT / "specs/data-audit.md").read_text()
     hashes = dict(re.findall(r"\| `(archive/[^`]+)` \| `([0-9a-f]{64})` \|", text))
     hashes["EdTech_Enrollment_Forecasting_Project_Announcement (1).pdf"] = re.search(
@@ -43,19 +44,31 @@ def protected_inputs():
 
 
 @pytest.fixture(scope="session")
-def observed():
+def observed(protected_inputs):
     return verify_observed(ROOT)
 
 
 @pytest.fixture(scope="session")
-def pipeline():
-    return run_pipeline(ROOT)
+def simulation_root(tmp_path_factory, protected_inputs):
+    staged = tmp_path_factory.mktemp("simulation")
+    for name in ("archive/courses.csv", "archive/studentRegistration.csv",
+                 "data/derived/observed-enrollment.parquet", "reports/source-manifest.md",
+                 "config/simulation.yaml", "src/data/simulate.py"):
+        destination = staged / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        copyfile(ROOT / name, destination)
+    return staged
 
 
 @pytest.fixture(scope="session")
-def state(pipeline):
+def pipeline(simulation_root):
+    return run_pipeline(simulation_root)
+
+
+@pytest.fixture(scope="session")
+def state(pipeline, simulation_root):
     settings = load_settings(ROOT / "config/simulation.yaml")
-    table = pq.read_table(ROOT / OUTPUT)
+    table = pq.read_table(simulation_root / OUTPUT)
     return settings, settings["frozen_calibration"]["payload"]["calibration"], table.to_pandas(), json.loads(
         table.schema.metadata[b"oulad_task103"])
 
@@ -155,7 +168,7 @@ def test_2014_mutation_cannot_change_fit(observed, state):
         calibrate(frame)
 
 
-def test_freeze_persisted_before_2014_and_no_retune(observed, state):
+def test_freeze_persisted_before_2014_and_no_retune(observed, state, simulation_root):
     frame, _ = observed
     settings, calibration, output, meta = state
     before = canonical_hash(calibration)
@@ -167,14 +180,14 @@ def test_freeze_persisted_before_2014_and_no_retune(observed, state):
     assert sum(abs(row["volume_difference_fraction"]) > 0.2 for row in rows) == 7
     assert sum(row["fallback"] for row in rows) == 2
     assert all(0 <= r["profile_total_variation"] <= 1 for r in rows)
-    report = (ROOT / "reports/oulad-2014-sensitivity.md").read_text()
+    report = (simulation_root / "reports/oulad-2014-sensitivity.md").read_text()
     timestamps = re.search(r"Freeze persisted at ([^;]+); sensitivity2014 started at ([^;]+);", report)
     assert datetime.fromisoformat(timestamps[1]) <= datetime.fromisoformat(timestamps[2])
     assert "not a blinded holdout" in report and "volume mismatch=7/13" in report
     changed = copy.deepcopy(settings)
     changed["annual_trend_rate"] = 0.1
     with pytest.raises(ContractError, match="no retune/reset"):
-        freeze(ROOT, changed, frame.loc[frame.code_presentation.str.startswith("2013")],
+        freeze(simulation_root, changed, frame.loc[frame.code_presentation.str.startswith("2013")],
                settings["frozen_calibration"]["payload"]["sources"])
 
 
@@ -255,9 +268,9 @@ def test_domain_mapping_strict_and_conserves_rows(state, failure):
         enrich_domains(frame, mapping)
 
 
-def test_metadata_hashes_and_settings_remain_frozen(state, pipeline):
+def test_metadata_hashes_and_settings_remain_frozen(state, pipeline, simulation_root):
     settings, calibration, frame, meta = state
-    assert sha256(ROOT / OUTPUT) == pipeline["sha256"]
+    assert sha256(simulation_root / OUTPUT) == pipeline["sha256"]
     assert meta["config_sha256"] == sha256(ROOT / "config/simulation.yaml")
     assert meta["generator_sha256"] == sha256(ROOT / "src/data/simulate.py")
     assert meta["frozen_calibration_sha256"] == settings["frozen_calibration"]["sha256"]

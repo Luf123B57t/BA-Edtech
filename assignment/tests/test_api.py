@@ -2,7 +2,6 @@
 from copy import deepcopy
 import json
 import math
-import os
 from pathlib import Path
 import time
 
@@ -23,7 +22,7 @@ def payload(n=28,cat="STEM",origin=955,**extra):
 
 
 @pytest.fixture(scope="session")
-def store():return api.ForecastStore.from_root(ROOT)
+def store(research_root):return api.ForecastStore.from_root(research_root)
 
 
 @pytest.fixture(scope="session")
@@ -247,14 +246,13 @@ def test_E010_actual_warm_p95_and_raw_receipt(client,tmp_path):
         start=time.perf_counter();response=client.post("/forecast",json=payloads[i%2])
         timings.append(time.perf_counter()-start);assert response.status_code==200
     p95=float(np.quantile(timings,.95));assert p95<2.
-    evidence=Path(os.environ.get("TASK301_EVIDENCE_DIR",str(tmp_path)))
-    (evidence/"warm-smoke.json").write_text(json.dumps(dict(status="PASS",requests=50,
+    (tmp_path/"warm-smoke.json").write_text(json.dumps(dict(status="PASS",requests=50,
         concurrency=1,transport="IN_PROCESS_REAL_FASTAPI_ASGI_TESTCLIENT",seconds=timings,p95_seconds=p95,
         threshold_seconds=2.,cold_start_excluded=True,production_SLA=False),indent=2)+'\n')
 
 
-def test_protected148_unchanged_and_original_context_replay_guard():
+def test_protected148_unchanged_and_original_context_replay_guard(research_root):
     pins=json.loads((ROOT/'reports/task301-checks/protected-before.json').read_text())
     assert len(pins)==148
-    it.verify_pins(ROOT,pins)
-    assert it.load_recipe(ROOT,ROOT/it.RECIPE)["selection"]["model"]==ml.MODEL
+    it.verify_pins(research_root,pins)
+    assert it.load_recipe(research_root,research_root/it.RECIPE)["selection"]["model"]==ml.MODEL

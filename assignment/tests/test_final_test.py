@@ -192,8 +192,8 @@ def test_fit_failure_no_fallback_acceptance(monkeypatch):
     with pytest.raises(ValueError,match="Fit failed"):ft.predict(toy(984),sp.Fold(28,"test",955,"STEM"))
 
 
-def test_frozen_recipe_context_and_parameters_readonly():
-    recipe=it.load_recipe(ROOT,ROOT/it.RECIPE)
+def test_frozen_recipe_context_and_parameters_readonly(research_root):
+    recipe=it.load_recipe(research_root,research_root/it.RECIPE)
     assert recipe["selection"]["model"]==ml.MODEL
     assert recipe["protocols"]["28"]["model_recipe"]==ml.recipe()
     assert json.loads((ROOT/"reports/classical-models.json").read_text())["recipe"]==ets.recipe()

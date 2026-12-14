@@ -1,0 +1,6 @@
+assignment/reports/final-report.pdf binary
+assignment/reports/final-slides.pptx binary
+assignment/reports/research-source-snapshot/*.blob binary
+assignment/reports/research-source-snapshot/decisions.md -text
+assignment/reports/backtest-source-snapshot/plan.md -text
+assignment/reports/backtest-source-snapshot/spec.md -text

@@ -2,7 +2,7 @@
 
 Dự báo số lượt đăng ký mới theo hai nhóm STEM / Social Sciences bằng Python, FastAPI và Streamlit. Repo gồm **demo chạy được với dữ liệu đóng gói** và **code nghiên cứu kèm dữ liệu tổng hợp, notebook, tests, kết quả đánh giá** trong [`assignment/`](assignment/).
 
-Đây là bản công việc hiện có, **chưa hoàn thành toàn bộ assignment**. Monitoring, khuyến nghị staffing/marketing chạy bằng code, báo cáo PDF và slides PPTX còn thiếu. Xem [đối chiếu yêu cầu](assignment/docs/repository-checklist.md). Code có hỗ trợ AI theo quyền nội bộ của chủ dự án; không có xác nhận rằng toàn bộ code do sinh viên tự viết hoặc đã được giảng viên chấp nhận.
+Xem [bộ tài liệu bàn giao](assignment/reports/delivery-checklist.md) để mở báo cáo PDF, slide PPTX, notebook monitoring, khuyến nghị và kịch bản demo. Code có hỗ trợ AI. Nhóm và giảng viên xác nhận riêng điều kiện về quyền tác giả và bài nộp.
 
 ## Chạy demo trên máy
 
@@ -51,7 +51,7 @@ curl -X POST http://127.0.0.1:8001/forecast \
 
 Ở ví dụ này forecast ngày 2026-08-14 xấp xỉ **69.0533**, bounds **6..132**, trạng thái **EXPLORATORY**. N có thể chọn 1..56; `/metadata` liệt kê các snapshot hợp lệ. Forecast dựa trên dữ liệu **synthetic**, không phải nhu cầu tuyển sinh thực tế hoặc forecast theo ngày hiện tại. Khoảng EXPLORATORY không bảo đảm coverage 90%; UNAVAILABLE có bounds null. Chế độ strict yêu cầu CALIBRATED có thể trả HTTP 409 đúng thiết kế.
 
-Nếu API chưa ready hoặc UI báo `RELEASE_MANIFEST_PIN_MISMATCH`, kiểm tra biến pin ở cả hai terminal, thư mục làm việc và nội dung các file gốc. Không tự sửa manifest để bỏ kiểm tra integrity. Cài đặt mới từ package index chưa được thực hiện trong lần rà soát này; các phiên bản được giữ theo lockfiles đã có của dự án.
+Nếu API chưa ready hoặc UI báo `RELEASE_MANIFEST_PIN_MISMATCH`, kiểm tra biến pin ở cả hai terminal, thư mục làm việc và nội dung các file gốc. Không tự sửa manifest để bỏ kiểm tra integrity. Bộ kiểm thử bản clone công khai dùng Python 3.12.6 và các phiên bản đã ghim. Hướng dẫn kiểm thử đầy đủ nằm trong README của assignment.
 
 ## Code và dữ liệu của assignment
 
@@ -77,9 +77,9 @@ Dữ liệu được biến đổi thành aggregate relative-day counts, giữ q
 
 Raw có ID sinh viên và bảng VLE lớn được giữ ngoài Git; repo đã có toàn bộ dữ liệu tổng hợp dùng cho demo và nghiên cứu. Không có virtualenv, cache, secrets hoặc browser session được đưa lên repo.
 
-## Bản demo cloud đã ghi nhận
+## Bản demo cloud
 
 - API: <https://ba-enrollment-api.onrender.com>.
-- Dashboard: <https://ba-edtech-5vyfjyfyujf5uexzc2jfya.streamlit.app>.
+- Dashboard: <https://ba-edtech-demo.streamlit.app>.
 
-Đây là URL từ evidence trước đó; lần rà soát repo này không kiểm tra lại trạng thái cloud. Free tier có thể cần chờ thức dậy. Nhánh đang được deployment theo dõi là `task303-release-v2`; việc thêm `main` không chuyển cấu hình provider. Các file của release ở thư mục gốc được giữ nguyên byte từ commit `86a89c8`.
+Kiểm tra ngày 14/12/2026 xác nhận URL hiện hành và phản hồi forecast của API. Khi Render Free đang thức dậy, API có thể mất thêm thời gian để sẵn sàng. Xem [kiểm tra triển khai](assignment/reports/m3-review.md). Cloud dùng nhánh `task303-release-v2`.

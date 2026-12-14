@@ -7,6 +7,7 @@ import pandas as pd
 from pandas.testing import assert_frame_equal
 import pytest
 
+from scripts.reproduce_backtest import stage_backtest
 from src.models import baselines as bs
 from src.evaluation import splits as sp
 from src.features import build as fe
@@ -230,8 +231,9 @@ def test_pipeline_replay_transport_and_report_bytes_integrity(tmp_path, monkeypa
         reads.append(kwargs)
         return real_read(*args, **kwargs)
     monkeypatch.setattr(sp.pq, "read_table", read_spy)
-    one = bs.run_pipeline(ROOT, tmp_path / "one")
-    two = bs.run_pipeline(ROOT, tmp_path / "two")
+    staged = stage_backtest(ROOT, tmp_path / "inputs")
+    one = bs.run_pipeline(staged, tmp_path / "one")
+    two = bs.run_pipeline(staged, tmp_path / "two")
     assert one == two  # All prediction values, schema, provenance and transport hashes.
     assert (tmp_path / "one" / bs.OUTPUT).read_bytes() == (tmp_path / "two" / bs.OUTPUT).read_bytes()
     assert bs.fingerprint(one) == bs.fingerprint(two)
@@ -242,7 +244,7 @@ def test_pipeline_replay_transport_and_report_bytes_integrity(tmp_path, monkeypa
             assert read["filters"] == [("time_index", "<=", 927)]
     assert Path(bs.__file__).resolve().is_relative_to(ROOT)
     with pytest.raises(bs.BaselineError, match="overwrite"):
-        bs.run_pipeline(ROOT, tmp_path / "one")
+        bs.run_pipeline(staged, tmp_path / "one")
 
 
 def test_source_pin_tampering_rejected_before_loading(tmp_path, monkeypatch):
@@ -250,5 +252,6 @@ def test_source_pin_tampering_rejected_before_loading(tmp_path, monkeypatch):
     def tampered(path):
         return "0" * 64 if path.name == "simulation.yaml" else real(path)
     monkeypatch.setattr(fe, "sha256", tampered)
+    staged = stage_backtest(ROOT, tmp_path / "inputs")
     with pytest.raises(bs.BaselineError, match="source SHA mismatch"):
-        bs.run_pipeline(ROOT, tmp_path)
+        bs.run_pipeline(staged, tmp_path)

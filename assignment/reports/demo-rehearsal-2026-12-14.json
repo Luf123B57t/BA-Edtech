@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-14",
+  "scope": "Fresh install and actual loopback API and Streamlit process smoke; UI rendering from focused AppTest.",
+  "python": "3.12.3",
+  "root_release_manifest_sha256": "04ea0d1645624f2d8eb29dfbc39ca413cf235eab7babc2e40715f78c7fa1c133",
+  "manifest_payloads_verified": 14,
+  "pytest": {
+    "passed": 39,
+    "files": [
+      "test_monitoring_replay.py",
+      "test_business_recommendations.py",
+      "test_task303_n1_ui.py"
+    ]
+  },
+  "fastapi_readiness": {
+    "status": "READY",
+    "service_version": "TASK301-local-artifact-v1"
+  },
+  "streamlit_health": {
+    "http": 200,
+    "body": "ok"
+  },
+  "forecasts": [
+    {
+      "group": "STEM",
+      "horizon": 1,
+      "points": 1,
+      "http": 200,
+      "point": {
+        "date": "2026-08-14",
+        "point": 69.05330468011229,
+        "lower": 6,
+        "upper": 132,
+        "interval_status": "EXPLORATORY"
+      }
+    },
+    {
+      "group": "STEM",
+      "horizon": 28,
+      "points": 28,
+      "http": 200
+    },
+    {
+      "group": "Social Sciences",
+      "horizon": 56,
+      "points": 56,
+      "http": 200
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+scenario_id: ILLUSTRATIVE_DOMAIN_QUEUES_V1
+capacity_source: Assumed staffing roster for two dedicated onboarding queues
+forecast_origin: 955
+protocol: H28
+evaluation_model: HistGradientBoostingRegressor_fixed_seed42
+signups_per_instructor_week: 40
+instructor_cost_vnd: 10000000
+weekly_budget_vnd: 2000000
+existing_instructors:
+  STEM: 17
+  Social Sciences: 8

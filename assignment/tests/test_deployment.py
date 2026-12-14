@@ -37,9 +37,9 @@ def client():
 
 
 @pytest.fixture(scope='session')
-def original():
+def original(research_root):
     from src.api.app import ForecastStore
-    return ForecastStore.from_root(ROOT)
+    return ForecastStore.from_root(research_root)
 
 
 def body(s,n=None,**kwargs):
@@ -263,3 +263,29 @@ def test_unavailable_and_invalid_config_render(monkeypatch):
     monkeypatch.setenv('TASK303_TEST_STAGE',str(STAGE));monkeypatch.setenv('TASK303_RELEASE_SHA256','0'*64)
     app=AppTest.from_function(dashboard_script,default_timeout=20).run()
     assert not app.exception and any('RELEASE_UNAVAILABLE' in e.value for e in app.error)
+
+
+def test_public_clone_release_serves_and_validates_all_packed_responses():
+    release_root = ROOT.parent
+    pin = "04ea0d1645624f2d8eb29dfbc39ca413cf235eab7babc2e40715f78c7fa1c133"
+    manifest = release.verify(release_root, pin)
+    count = 0
+    with TestClient(api.create_app(release_root, pin)) as public, ZipFile(
+        release_root / "data/responses.zip"
+    ) as archive:
+        assert public.get("/health/ready").json()["status"] == "READY"
+        metadata = public.get("/metadata").json()
+        for snapshot in metadata["snapshots"]:
+            horizon = snapshot["supported_days"]
+            for days in range(1 if horizon == 28 else 29, horizon + 1):
+                request = core.request_body(metadata, snapshot, days)
+                result = public.post("/forecast", json=request)
+                assert result.status_code == 200
+                payload = result.json()
+                core.validate_forecast(payload, request, metadata)
+                payload.pop("request_id")
+                origin = api.origin(snapshot["as_of"])
+                path = f"H{horizon}/{origin}/{snapshot['published_domain']}/{days}.json"
+                assert payload == json.loads(archive.read(path))
+                count += 1
+    assert count == manifest["response_variants"] == 1848

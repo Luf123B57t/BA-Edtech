@@ -4,6 +4,7 @@ from __future__ import annotations
 import copy
 import json
 from pathlib import Path
+from shutil import copyfile
 
 import numpy as np
 import pandas as pd
@@ -34,10 +35,21 @@ def settings():
 
 
 @pytest.fixture(scope="session")
-def completed():
-    # The only production write: two NEW cleaned Parquets + cleaning report.
-    guard_paths = list(clean.INPUTS.values()) + ["config/simulation.yaml", "docs/data-dictionary.md",
-                                                "notebooks/02_eda.ipynb", "reports/eda.md"]
+def cleaned_root(tmp_path_factory):
+    staged = tmp_path_factory.mktemp("cleaning")
+    for name in (*clean.INPUTS.values(), "config/simulation.yaml",
+                 "docs/metadata/module-domain.md", "reports/source-manifest.md"):
+        destination = staged / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        copyfile(ROOT / name, destination)
+    return staged
+
+
+@pytest.fixture(scope="session")
+def completed(cleaned_root):
+    guard_paths = [*clean.INPUTS.values(), *clean.OUTPUTS.values(), "reports/cleaning.md",
+                   "config/simulation.yaml", "docs/data-dictionary.md",
+                   "notebooks/02_eda.ipynb", "reports/eda.md"]
     before = {p: sha256(ROOT / p) for p in guard_paths}
     with pytest.MonkeyPatch.context() as patch:
         def forbidden(*args, **kwargs):
@@ -45,7 +57,7 @@ def completed():
         patch.setattr(pd, "read_csv", forbidden)
         patch.setattr("src.data.audit.load_sources", forbidden)
         patch.setattr("src.data.aggregate.run_pipeline", forbidden)
-        result = clean.run_pipeline(ROOT)
+        result = clean.run_pipeline(cleaned_root)
     assert before == {p: sha256(ROOT / p) for p in guard_paths}
     return result
 
@@ -257,18 +269,18 @@ def test_observed_policy_mismatch_fails(case,observed_fixture,mapping):
 
 
 @pytest.mark.parametrize("kind", ["observed","synthetic"])
-def test_idempotence_content_and_deterministic_bytes(kind,completed,mapping,settings):
-    saved = pq.read_table(ROOT / clean.OUTPUTS[kind])
+def test_idempotence_content_and_deterministic_bytes(kind,completed,cleaned_root,mapping,settings):
+    saved = pq.read_table(cleaned_root / clean.OUTPUTS[kind])
     again, audit = clean.clean_table(saved,kind,mapping,settings=settings)
     assert saved.equals(again,check_metadata=False)
     assert audit["exact_rows_removed"] == 0
     assert clean.parquet_bytes(saved) == clean.parquet_bytes(saved)
-    assert clean.parquet_bytes(saved) == (ROOT / clean.OUTPUTS[kind]).read_bytes()
+    assert clean.parquet_bytes(saved) == (cleaned_root / clean.OUTPUTS[kind]).read_bytes()
 
 
-def test_written_schema_lineage_original_metadata_and_no_student_export(completed,inputs):
+def test_written_schema_lineage_original_metadata_and_no_student_export(completed,cleaned_root,inputs):
     for kind,path in clean.OUTPUTS.items():
-        output = pq.read_table(ROOT / path)
+        output = pq.read_table(cleaned_root / path)
         original = inputs[kind]
         assert output.schema.remove_metadata().equals(original.schema.remove_metadata())
         assert output.equals(original,check_metadata=False)
@@ -282,7 +294,7 @@ def test_written_schema_lineage_original_metadata_and_no_student_export(complete
         assert len(meta["dq_dispositions"]) == 9 and len(meta["rules"]) == 8
         assert meta["audit"]["content_equal"]
         assert "id_student" not in output.column_names
-        assert sha256(ROOT / path) == completed["output_sha256"][kind]
+        assert sha256(cleaned_root / path) == completed["output_sha256"][kind]
 
 
 def test_before_after_per_run_course_domain_and_dates_conserved(completed):
@@ -297,7 +309,7 @@ def test_before_after_per_run_course_domain_and_dates_conserved(completed):
     assert sa["nulls"]["scenario_group"] == 7672 and sa["target_zero_rows"] == 2111
 
 
-def test_nine_dq_dispositions_and_scoped_e121_e125_report(completed):
+def test_nine_dq_dispositions_and_scoped_e121_e125_report(completed,cleaned_root):
     assert {x["id"] for x in clean.DQ} == {f"DQ-{i:03d}" for i in range(1,10)}
     assert all(set(x)=={"id","evidence","action","effect","status","limitation"} for x in clean.DQ)
     status = {x["id"]:x["status"] for x in clean.DQ}
@@ -305,7 +317,7 @@ def test_nine_dq_dispositions_and_scoped_e121_e125_report(completed):
     assert status["DQ-008"] == "DEFERRED_TASK202" and status["DQ-009"] == "REVIEW_REQUIRED"
     assert completed["evidence"] == {f"E-{i}":"PASS" for i in range(121,126)}
     assert completed["post_cleaning_eda"] == "NOT_RUN_TASK107"
-    report = (ROOT / "reports/cleaning.md").read_text()
+    report = (cleaned_root / "reports/cleaning.md").read_text()
     for text in ["FR-027", "PLANNED", "TASK-107", "45run-level", "before", "after",
                  "REVIEW_REQUIRED", "FFF/2014B", "relative_day=-22", "STOP_AFTER_TASK_106"]:
         assert text in report

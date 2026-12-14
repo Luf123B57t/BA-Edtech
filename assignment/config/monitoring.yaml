@@ -1,0 +1,27 @@
+label: SIMULATED REPLAY
+policy_version: ba-edtech-monitoring-v2
+protocol: H28
+forecast_days: 28
+origins: [955, 983]
+domains: [STEM, Social Sciences]
+validation_model: HistGradientBoostingRegressor_fixed_seed42
+validation_origins: [871, 899, 927]
+first_monitor_index: 956
+last_monitor_index: 1011
+arrival_delay_days: 1
+late_every_nth_day: 9
+extra_late_days: 3
+rolling_days: 28
+min_error_pairs: 20
+min_mape_coverage: 0.20
+reference_epsilon: 0.00000001
+relative_threshold: 1.25
+absolute_mae_threshold: 2
+absolute_mape_threshold_pct: 5
+consecutive_windows: 2
+drift_reference_first_index: 844
+drift_reference_last_index: 955
+drift_days: 112
+min_drift_samples: 100
+drift_bin_edges: [1, 20, 40, 80, 160]
+drift_psi_threshold: 0.2

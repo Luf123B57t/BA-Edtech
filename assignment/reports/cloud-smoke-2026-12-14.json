@@ -1,0 +1,118 @@
+{
+  "scope": "Public HTTP only. No provider logs or live chart inspection.",
+  "api": [
+    {
+      "request_utc": "2026-12-14T06:59:59.387933+00:00",
+      "url": "https://ba-enrollment-api.onrender.com/health/ready",
+      "http": 200,
+      "redirect_statuses": [],
+      "status": "READY",
+      "service_version": "TASK301-local-artifact-v1",
+      "response_utc": "2026-12-14T06:59:59.932228+00:00",
+      "elapsed_seconds": 0.544
+    },
+    {
+      "request_utc": "2026-12-14T06:59:59.932299+00:00",
+      "url": "https://ba-enrollment-api.onrender.com/forecast",
+      "http": 200,
+      "redirect_statuses": [],
+      "interval_status": "EXPLORATORY",
+      "horizon_days": 1,
+      "prediction": {
+        "date": "2026-08-14",
+        "point": 69.05330468011229,
+        "lower": 6,
+        "upper": 132
+      },
+      "response_utc": "2026-12-14T07:00:00.261846+00:00",
+      "elapsed_seconds": 0.33
+    }
+  ],
+  "streamlit_current": [
+    {
+      "request_utc": "2026-12-14T06:59:59.388245+00:00",
+      "url": "https://ba-edtech-demo.streamlit.app/?domain=STEM&horizon=1&as_of=2026-08-13&strict=0",
+      "http": 200,
+      "redirect_statuses": [
+        303,
+        303,
+        303
+      ],
+      "response_utc": "2026-12-14T07:00:01.725045+00:00",
+      "elapsed_seconds": 2.337
+    },
+    {
+      "request_utc": "2026-12-14T07:00:01.725141+00:00",
+      "url": "https://ba-edtech-demo.streamlit.app/_stcore/health",
+      "http": 200,
+      "redirect_statuses": [],
+      "body": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta",
+      "response_utc": "2026-12-14T07:00:02.180806+00:00",
+      "elapsed_seconds": 0.456
+    }
+  ],
+  "streamlit_old": [
+    {
+      "request_utc": "2026-12-14T06:59:59.389286+00:00",
+      "url": "https://ba-edtech-5vyfjyfyujf5uexzc2jfya.streamlit.app/?domain=STEM&horizon=1&as_of=2026-08-13&strict=0",
+      "http": 404,
+      "redirect_statuses": [
+        303,
+        303,
+        303
+      ],
+      "response_utc": "2026-12-14T07:00:02.116219+00:00",
+      "elapsed_seconds": 2.727
+    }
+  ],
+  "idle_observation": {
+    "scope": "No API traffic from this run between the preceding smoke and this observation. External traffic and provider logs are unobserved.",
+    "idle_probe_utc": "2026-12-14T07:15:16.261846+00:00",
+    "first_readiness_request_to_ready_seconds": 52.609,
+    "checks": [
+      {
+        "path": "/robots.txt",
+        "request_utc": "2026-12-14T07:15:16.262075+00:00",
+        "http": 200,
+        "body": "User-agent: *\nDisallow: /\n",
+        "response_utc": "2026-12-14T07:15:16.869358+00:00",
+        "elapsed_seconds": 0.607
+      },
+      {
+        "path": "/health/ready",
+        "request_utc": "2026-12-14T07:15:16.869429+00:00",
+        "error": "ReadTimeout",
+        "response_utc": "2026-12-14T07:15:31.885072+00:00",
+        "elapsed_seconds": 15.016
+      },
+      {
+        "path": "/health/ready",
+        "request_utc": "2026-12-14T07:15:41.885221+00:00",
+        "error": "ReadTimeout",
+        "response_utc": "2026-12-14T07:15:57.028067+00:00",
+        "elapsed_seconds": 15.143
+      },
+      {
+        "path": "/health/ready",
+        "request_utc": "2026-12-14T07:16:07.028285+00:00",
+        "http": 200,
+        "status": "READY",
+        "response_utc": "2026-12-14T07:16:09.478267+00:00",
+        "elapsed_seconds": 2.45
+      },
+      {
+        "path": "/forecast",
+        "request_utc": "2026-12-14T07:16:09.478311+00:00",
+        "http": 200,
+        "prediction": {
+          "date": "2026-08-14",
+          "point": 69.05330468011229,
+          "lower": 6,
+          "upper": 132
+        },
+        "response_utc": "2026-12-14T07:16:09.754489+00:00",
+        "elapsed_seconds": 0.276
+      }
+    ]
+  }
+}

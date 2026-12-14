@@ -4,6 +4,7 @@ import csv
 import json
 import re
 from pathlib import Path
+from shutil import copyfile
 
 import pandas as pd
 import pyarrow.parquet as pq
@@ -30,8 +31,8 @@ def toy_sources(*, undated=False):
             pd.DataFrame([["AAA", "2013J", "269"]], columns=SCHEMAS["courses"], dtype="string"))
 
 
-@pytest.fixture(scope="session", autouse=True)
-def raw_integrity_guard():
+@pytest.fixture(scope="session")
+def raw_integrity_guard(private_inputs):
     paths = [*sorted((ROOT / "archive").glob("*.csv")),
              ROOT / "EdTech_Enrollment_Forecasting_Project_Announcement (1).pdf"]
     assert len(paths) == 8
@@ -49,7 +50,7 @@ def raw_integrity_guard():
 
 
 @pytest.fixture(scope="session")
-def sources():
+def sources(raw_integrity_guard):
     return load_sources(ROOT)
 
 
@@ -59,8 +60,19 @@ def observed(sources):
 
 
 @pytest.fixture(scope="session")
-def pipeline_output():
-    return run_pipeline(ROOT)
+def aggregate_root(tmp_path_factory, raw_integrity_guard):
+    staged = tmp_path_factory.mktemp("aggregate")
+    for name in ("archive/courses.csv", "archive/studentRegistration.csv",
+                 "src/data/audit.py", "src/data/aggregate.py"):
+        destination = staged / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        copyfile(ROOT / name, destination)
+    return staged
+
+
+@pytest.fixture(scope="session")
+def pipeline_output(aggregate_root):
+    return run_pipeline(aggregate_root)
 
 
 def test_fix01_zero_complete_in_declared_window():
@@ -233,8 +245,8 @@ def test_run_without_known_dates_has_no_fabricated_window():
     assert metadata(sources)["undated_quarantine"][0]["undated_count"] == 4
 
 
-def test_parquet_roundtrip_metadata_and_no_student_export(sources, observed, pipeline_output):
-    path = ROOT / "data/derived/observed-enrollment.parquet"
+def test_parquet_roundtrip_metadata_and_no_student_export(sources, observed, pipeline_output, aggregate_root):
+    path = aggregate_root / "data/derived/observed-enrollment.parquet"
     table = pq.read_table(path)
     pd.testing.assert_frame_equal(table.to_pandas(), observed)
     contract = json.loads(table.schema.metadata[METADATA_KEY])
@@ -245,15 +257,15 @@ def test_parquet_roundtrip_metadata_and_no_student_export(sources, observed, pip
     assert "id_student" not in table.schema.names
     assert not any("date" == column or "demographic" in column for column in table.schema.names)
     assert pipeline_output["sha256"] == sha256(path)
-    report = (ROOT / "reports/source-manifest.md").read_text()
+    report = (aggregate_root / "reports/source-manifest.md").read_text()
     assert pipeline_output["sha256"] in report
     for file in ["src/data/audit.py", "src/data/aggregate.py"]:
         assert sha256(ROOT / file) in report
 
 
-def test_deterministic_pipeline_rerun(pipeline_output):
-    parquet = ROOT / "data/derived/observed-enrollment.parquet"
-    manifest = ROOT / "reports/source-manifest.md"
+def test_deterministic_pipeline_rerun(pipeline_output, aggregate_root):
+    parquet = aggregate_root / "data/derived/observed-enrollment.parquet"
+    manifest = aggregate_root / "reports/source-manifest.md"
     before = parquet.read_bytes(), manifest.read_bytes()
-    assert run_pipeline(ROOT) == pipeline_output
+    assert run_pipeline(aggregate_root) == pipeline_output
     assert (parquet.read_bytes(), manifest.read_bytes()) == before

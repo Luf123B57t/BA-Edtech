@@ -15,6 +15,7 @@ from src.models import baselines as bs
 from src.features import build as fe
 from src.evaluation import splits as sp
 from scripts import run_task205_ml as runner
+from scripts.stage_research import stage_research
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -240,16 +241,17 @@ def test_real_fold_future_category_and_row_order_invariance(real_data, horizon, 
 
 
 @pytest.fixture(scope="session")
-def user_full_runs(tmp_path_factory):
+def user_full_runs(tmp_path_factory, private_inputs):
     # USER ONLY:144real fits/two complete temporary replays, shared by full tests.
     directory = tmp_path_factory.mktemp("task205-full-user")
+    source = stage_research(ROOT, directory / "inputs", phase="ml")
     def forbidden(*args, **kwargs):
         raise AssertionError("Outcome access/test unlock forbidden")
     with pytest.MonkeyPatch.context() as patch:
         patch.setattr(sp, "outcome_labels", forbidden)
         patch.setattr(sp.AccessLedger, "unlock_final_test", forbidden)
-        first, code1 = runner.run(ROOT, runner.output_paths(ROOT, directory/"one"), ml)
-        second, code2 = runner.run(ROOT, runner.output_paths(ROOT, directory/"two"), ml)
+        first, code1 = runner.run(source, runner.output_paths(source, directory/"one"), ml)
+        second, code2 = runner.run(source, runner.output_paths(source, directory/"two"), ml)
     assert code1 == code2 == 0
     one = json.loads(Path(first["outputs"]["manifest"]).read_text())
     two = json.loads(Path(second["outputs"]["manifest"]).read_text())

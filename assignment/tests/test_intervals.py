@@ -287,10 +287,10 @@ def test_chronological_future_label_poison_changes_only_future_evidence(tmp_path
     assert [e.get('knowledge_cutoff',e.get('cutoff')) for e in events]==sorted(e.get('knowledge_cutoff',e.get('cutoff')) for e in events)
 
 @pytest.fixture(scope='session')
-def actual_chronological_replays(tmp_path_factory):
+def actual_chronological_replays(tmp_path_factory,research_root):
     folder=tmp_path_factory.mktemp('task207-actual-asof')
-    a=it.run(ROOT,ROOT/it.RECIPE,folder/'replay-1.json')
-    b=it.run(ROOT,ROOT/it.RECIPE,folder/'replay-2.json')
+    a=it.run(research_root,research_root/it.RECIPE,folder/'replay-1.json')
+    b=it.run(research_root,research_root/it.RECIPE,folder/'replay-2.json')
     assert a==b and (folder/'replay-1.json').read_bytes()==(folder/'replay-2.json').read_bytes()
     return folder,a
 

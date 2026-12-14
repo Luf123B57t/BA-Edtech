@@ -1,5 +1,9 @@
 # TASK-303 — Local release preparation và deployment runbook
 
+## Kiểm tra công khai ngày 14/12/2026
+
+Dashboard hiện hành tại [ba-edtech-demo.streamlit.app](https://ba-edtech-demo.streamlit.app/) trả HTTP 200. URL cũ trong bản README ngày 11/12 trả 404. Render trả READY và ca STEM N=1 đúng snapshot. Sau lượt kiểm tra khi dịch vụ có dấu hiệu ngủ, readiness được quan sát lại sau 52,6 giây rồi forecast trả 200. [Receipt](../reports/cloud-smoke-2026-12-14.json) ghi thời điểm và giới hạn kiểm chứng HTTP. TASK-303 còn phần đối chiếu thời điểm cold start bằng log Render. Xem [review M3](../reports/m3-review.md).
+
 ## N1 UI successor v3 — owner live visual PASS, operational evidence pending
 
 **TASK-303 IN_PROGRESS / N1_LIVE_VISUAL_PASS_COLDSTART_EVIDENCE_OPEN (2026-12-01).** UI-303-01 đã CLOSED_VISUAL_FIX_VERIFIED qua ảnh owner: điểm camN1 và verticalbounds thấy rõ, data/provenance đúng; exact69.0533/bounds6..132 kế thừa frozenJSON/dailytable/tests. Publiccommit86a89c8/2fileSHA_MATCH và23tests/19scopedhashMATCH giữ inherited, không rerun. Free/Hobby/no-card/quota/startup đãreview. Streamlit panelProcesseddependencies/serverstarted không phải Rendercoldstart; request-to-readiness/recovery correlation vẫn NOT_VERIFIED, E303PARTIAL. Không yêu cầu chụp lạiN1/nhómRender đãPASS. Không source/scientific/provider/Git/browserchanges hoặc TASK304/305. [Actual N1 observation](../reports/task303-ui-fix-2026-12-01/n1-live-owner-observation.json).

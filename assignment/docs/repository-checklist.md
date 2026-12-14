@@ -1,4 +1,10 @@
-# Đối chiếu assignment — 2026-12-11
+# Đối chiếu assignment
+
+## Cập nhật ngày 14/12/2026
+
+Bản sau audit dùng đúng mốc diagnostic cho monitoring và ghi nhận 3 cảnh báo. Đối chiếu staffing cho thấy 894 lượt mô phỏng vượt sức chứa ở 5/8 nhóm-tuần. Notebook, báo cáo, slide và kịch bản demo đã đồng bộ. Bản workspace có [checklist bàn giao 5 deliverables](../reports/delivery-checklist.md). Kiểm tra HTTP xác nhận link Streamlit thay thế và phản hồi API. Log Render, xác nhận quyền tác giả, rubric và buổi trình bày của nhóm là các điều kiện nghiệm thu còn mở.
+
+## Mốc publication ngày 11/12/2026
 
 Đối chiếu trực tiếp cả 4 trang PDF gốc `EdTech_Enrollment_Forecasting_Project_Announcement (1).pdf` tại workspace; không phát hành PDF này lên repo. Đây là kiểm tra hiện trạng, không chấm điểm hoặc chứng nhận hoàn thành assignment.
 

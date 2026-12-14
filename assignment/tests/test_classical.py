@@ -6,6 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from scripts.reproduce_backtest import stage_backtest
 from src.models import classical as cl
 from src.models import baselines as bs
 from src.evaluation import splits as sp
@@ -266,8 +267,9 @@ def test_two_temp_replays_reload_schema_provenance_integrity(tmp_path, monkeypat
     monkeypatch.setattr(sp.pq, "read_table", spy)
     guard = [fe.OUTPUT, fe.MANIFEST, sp.OUTPUTS[0], "src/models/baselines.py", "config/simulation.yaml"]
     before = {p: fe.sha256(ROOT / p) for p in guard}
-    one = cl.run_pipeline(ROOT, tmp_path / "one")
-    two = cl.run_pipeline(ROOT, tmp_path / "two")
+    staged = stage_backtest(ROOT, tmp_path / "inputs")
+    one = cl.run_pipeline(staged, tmp_path / "one")
+    two = cl.run_pipeline(staged, tmp_path / "two")
     assert cl.semantic_view(one) == cl.semantic_view(two)
     assert one["semantic_sha256"] == two["semantic_sha256"]
     assert one["semantic_sha256"] == bs.fingerprint(cl.semantic_view({k: v for k, v in one.items() if k != "semantic_sha256"}))
@@ -280,7 +282,7 @@ def test_two_temp_replays_reload_schema_provenance_integrity(tmp_path, monkeypat
     assert all(r["filters"] == [("time_index", "<=", 927)] for r in reads if fe.TARGET in r["columns"])
     assert Path(cl.__file__).resolve().is_relative_to(ROOT)
     with pytest.raises(cl.ClassicalError, match="overwrite"):
-        cl.run_pipeline(ROOT, tmp_path / "one")
+        cl.run_pipeline(staged, tmp_path / "one")
 
 
 def test_source_hash_tamper_rejected(tmp_path, monkeypatch):
@@ -288,5 +290,6 @@ def test_source_hash_tamper_rejected(tmp_path, monkeypatch):
     def tampered(path):
         return "0" * 64 if path.name == "simulation.yaml" else real(path)
     monkeypatch.setattr(fe, "sha256", tampered)
+    staged = stage_backtest(ROOT, tmp_path / "inputs")
     with pytest.raises(cl.ClassicalError, match="source SHA mismatch"):
-        cl.run_pipeline(ROOT, tmp_path)
+        cl.run_pipeline(staged, tmp_path)
