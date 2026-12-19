@@ -1,0 +1,38 @@
+{
+  "metrics": {
+    "path": "reports/task208-run/final-metrics.csv",
+    "sha256": "1e923dc72b721c473b0d89acdf362d4f309486fe4ab5cf027f7baf6f9e039779"
+  },
+  "monitoring": {
+    "path": "reports/monitoring-replay.json",
+    "sha256": "28ba593ae892950ba7e4b93e81bcd914931b8c0b408401445e4ea0e8f3e74ac5"
+  },
+  "features": {
+    "path": "reports/features-manifest.json",
+    "sha256": "9f9f7da617c769a02035460287c0182a95309cf4255d8e41fbb032a857022e88"
+  },
+  "dictionary": {
+    "path": "docs/data-dictionary.md",
+    "sha256": "46c822c388a24d883104b1c4b11522fe9cf1814beabb5ef30c5a8db4eb7bb4a6"
+  },
+  "simulation": {
+    "path": "config/simulation.yaml",
+    "sha256": "0024978d06d977e11fd540103aa68defd7f7f52609ec374509c0c3e1323c6b27"
+  },
+  "trend": {
+    "path": "reports/figures/eda/01_trend.png",
+    "sha256": "f8b7f87c3b0d27439d9d5f273464e16bfabc980267b706336d612d90089bcd89"
+  },
+  "seasonality": {
+    "path": "reports/figures/eda/02_seasonality.png",
+    "sha256": "2ff2759c1b6ae353f149ed258661945008b2f023ff6410d5c79d297040d66d15"
+  },
+  "decomposition": {
+    "path": "reports/figures/eda/04_stl.png",
+    "sha256": "d18634bf3ecfb8e8db923a8190b24d171bd2a2ce357920acc7a3fbf2c362730e"
+  },
+  "comparison": {
+    "path": "reports/figures/eda/06_groups.png",
+    "sha256": "cc25e0b64bd34364e3181c650f713df6964110917d0165353bc718616bfb0408"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-19T11:17:20.485660+00:00",
+  "scope": "LOCAL_FRONTEND_ONLY",
+  "base_commit": "4333ae5dfa6a3da4c6673f0d7d137497685aaaa1",
+  "branch": "frontend/edforecast-redesign",
+  "entrypoint": "deploy/task303/frontend.py",
+  "tests": {
+    "command": "python -m pytest -q frontend/test_regressions.py --disable-warnings",
+    "passed": 36,
+    "failed": 0,
+    "warnings": 2,
+    "duration_seconds": 3.46,
+    "snapshot_selections_checked": 178,
+    "domains": [
+      "STEM",
+      "Social Sciences"
+    ],
+    "horizons_days": [
+      1,
+      7,
+      28,
+      29,
+      56
+    ],
+    "partial_week_check_days": 8,
+    "network": "NOT_USED_BY_TESTS",
+    "backend_retrain_score_calibration": "NOT_RUN"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "streamlit": "1.67.0",
+    "altair": "6.3.0",
+    "environment": "/private/tmp/edforecast-ui-venv",
+    "project_lockfiles": "UNCHANGED",
+    "note": "Frontend tested on Python 3.12.16; pinned project Python 3.12.6 remains unchanged."
+  },
+  "protected": {
+    "git_diff_exit_code": 0,
+    "scopes": [
+      "assignment",
+      "app",
+      "data",
+      "deploy/task303/api.py",
+      "deploy/task303/dashboard.py",
+      "deploy/task303/release.py",
+      "release-manifest.json",
+      "requirements.txt",
+      ".streamlit/config.toml"
+    ],
+    "release_manifest_sha256": "04ea0d1645624f2d8eb29dfbc39ca413cf235eab7babc2e40715f78c7fa1c133",
+    "manifest_payloads_verified": 14,
+    "all_payloads_match": true
+  },
+  "browser": {
+    "surface": "Native Chrome via CUA, localhost only",
+    "desktop": "Forecast and model pages visually inspected; period no longer truncated, chart rendered",
+    "mobile_390px": "Stacked filters/cards; readable chart, notices and CSV action inspected",
+    "tablet_1024px": "Chart, metrics, controls inspected; three metric columns fit without clipping",
+    "N1_STEM_2026_08_13": {
+      "point": 69.05330468011229,
+      "lower": 6,
+      "upper": 132,
+      "marker": "VISIBLE",
+      "bounds": "VISIBLE"
+    },
+    "deployment_visual_acceptance": "NOT_RUN; local browser preview only"
+  },
+  "publication": {
+    "commit": "NOT_CREATED",
+    "push": "NOT_RUN",
+    "cloud_changes": "NONE",
+    "current_deployed_branch": "UNCHANGED"
+  },
+  "limits": [
+    "No staffing/budget calculator: descriptive selected-forecast planning and separate saved-scenario report links only.",
+    "Research panels require the allowlisted reports/figures and verify frontend/report-sources.json pins.",
+    "Instructor/authorship/submission acceptance and scientific task statuses are not changed."
+  ]
+}

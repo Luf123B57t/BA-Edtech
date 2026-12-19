@@ -31,8 +31,10 @@ source .venv/bin/activate
 export TASK303_RELEASE_SHA256=04ea0d1645624f2d8eb29dfbc39ca413cf235eab7babc2e40715f78c7fa1c133
 export TASK303_LOCAL=1
 export TASK303_API_URL=http://127.0.0.1:8001
-python -m streamlit run deploy/task303/dashboard.py --server.address=127.0.0.1 --server.port=8501 --server.headless=true --browser.gatherUsageStats=false
+python -m streamlit run deploy/task303/frontend.py --server.address=127.0.0.1 --server.port=8501 --server.headless=true --browser.gatherUsageStats=false --theme.base=light --theme.primaryColor='#2563eb'
 ```
+
+Entry `deploy/task303/frontend.py` mở giao diện **EdForecast**: điều hướng 5 trang, biểu đồ dự báo, kết quả chính, CSV và thông tin kỹ thuật trong mục mở rộng. API, dữ liệu, validators và manifest/pin hiện có được giữ nguyên. Entry cũ `deploy/task303/dashboard.py` vẫn dùng được. Xem [hướng dẫn frontend](docs/frontend-redesign.md).
 
 Mở:
 
