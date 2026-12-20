@@ -1,7 +1,5 @@
 """Read-only research views. All results come from saved, pinned artifacts."""
 from datetime import datetime, timezone
-import json
-import os
 
 import altair as alt
 import pandas as pd
@@ -17,6 +15,13 @@ MODEL_NAMES = {
     "seasonal_naive_7": "Seasonal naive (7 days)",
 }
 
+MODEL_DESCRIPTIONS = {
+    "HistGradientBoostingRegressor_fixed_seed42": "Learns patterns from calendar information and past enrollments.",
+    "ETS_ANN_SES_FIXED_ALPHA_0.2": "Smooths past counts, giving more weight to recent days.",
+    "naive": "Uses the latest daily count for every forecast day.",
+    "seasonal_naive_7": "Repeats the latest 7-day enrollment pattern.",
+}
+
 
 def report_links(*items):
     st.markdown(" · ".join(artifacts.report_link(label, path) for label, path in items))
@@ -24,25 +29,6 @@ def report_links(*items):
 
 def unavailable():
     st.info("Results are not available in this deployment.")
-
-
-def technical_details(doc, body=None, history_source=None):
-    with st.expander("Technical details & reproducibility", expanded=False):
-        st.caption("Exact identifiers are preserved below. These are source and reproducibility details, not measures of forecast accuracy.")
-        values = dict(data_version=doc["data_version"], generator_version=doc["generator_version"],
-                      mapping_version=core.MAPPING_VERSION, course_category_mapping=core.MAPPING,
-                      mapping_source=core.SOURCE, release_revision=doc["release_revision"],
-                      release_manifest_sha256=os.environ["TASK303_RELEASE_SHA256"],
-                      model_recipe_sha256=doc["model_recipe_sha256"], recipe_sha256=doc["recipe_sha256"])
-        if body is not None:
-            values.update(model_version=body["model_version"], training_cutoff=body["training_cutoff"],
-                          protocol=body["protocol"], as_of=body["as_of"], interval_status=body["interval_status"],
-                          provenance=body["provenance"], calibration_evidence=body["calibration_evidence"])
-        if history_source is not None:
-            values["history_source"] = history_source
-        st.json(values, expanded=False)
-        st.download_button("Download reproducibility details", json.dumps(values, indent=2), "forecast-provenance.json", "application/json")
-        report_links(("Model card", "reports/model-card.md"), ("Data governance", "docs/data-governance.md"))
 
 
 def data_insights(root, doc):
@@ -78,31 +64,38 @@ def data_insights(root, doc):
         with col, st.container(border=True):
             st.metric(label, value)
             st.caption(caption)
-    st.subheader("Explore the saved research")
+    st.subheader("Explore enrollment patterns")
     tabs = st.tabs(["Enrollment trends", "Weekly seasonality", "Decomposition", "Category comparison"])
     for tab, key, caption in zip(tabs, ["trend", "seasonality", "decomposition", "comparison"], [
-        "Saved EDA: observed relative-day profiles and synthetic calendar trends are shown separately.",
-        "Saved EDA: weekly patterns describe the simulation, not causal weekday effects in OULAD.",
-        "Saved EDA: trend, seasonal and residual components of the synthetic series.",
-        "Saved EDA: published-domain comparisons; categories are not individual courses."]):
+        "Top: daily simulated enrollments and their 28-day average. Bottom: historical registrations by weeks before or after course start.",
+        "Compare weekday averages on the left and weekly totals in the middle. The right panel checks for a repeating 7-day pattern in the simulated data.",
+        "From top to bottom: simulated enrollments, the long-term trend, the repeating weekly pattern, and the remaining fluctuations.",
+        "Top left: simulated enrollment trends per course. Top right: the spread of historical registrations per course run. Bottom: individual modules, with different periods for historical and simulated totals."]):
         with tab:
             try:
                 st.image(artifacts.read(root, key), caption=caption, width="stretch")
             except artifacts.ReportUnavailable:
                 unavailable()
-    report_links(("EDA report", "reports/eda.md"), ("Executed EDA notebook", "notebooks/02_eda.ipynb"))
     a, b = st.columns(2)
     with a, st.container(border=True):
         st.subheader("Cleaning & missing records")
-        st.write("Recorded zero counts and unknown source days have different meanings. Undated registrations remain quarantined; missing records are not silently filled with zero. Flagged registration spikes are retained for review.")
-        report_links(("Cleaning decisions & before/after evidence", "reports/cleaning.md"))
+        st.markdown(
+            "- Recorded zeros stay distinct from unknown days.\n"
+            "- Undated registrations are kept separately.\n"
+            "- Unknown records are not filled with zeros.\n"
+            "- Unusual spikes are retained for review."
+        )
     with b, st.container(border=True):
-        st.subheader("Features & chronological splits")
-        st.write("Calendar inputs, lags of 1, 7, 14 and 28 days, and shifted rolling means use information available at the cutoff. Transforms use training history only; multistep forecasts never read future labels.")
-        st.caption("Evaluation follows time order. The Model Performance page shows the saved final-test windows.")
-        report_links(("Feature policy & split documentation", "reports/features.md"))
+        st.subheader("Forecast inputs & testing")
+        st.markdown(
+            "- Calendar: weekdays and planned events.\n"
+            "- Past counts: 1, 7, 14 and 28 days earlier.\n"
+            "- Moving averages use past days only.\n"
+            "- Models and data preparation use training history only.\n"
+            "- Testing follows training in date order; future counts stay hidden."
+        )
     st.subheader("Data dictionary")
-    st.caption("Category-series schema used by this dashboard. The full project dictionary is linked below.")
+    st.caption("Search the fields used in this dashboard to see what each value means.")
     descriptions = {
         "scenario_id": ("Scenario", "SIM_42_MAIN", "Identifies the fixed synthetic scenario."),
         "published_domain": ("Category", "STEM / Social Sciences", "Paper Table 1 mapping; one domain per module."),
@@ -126,86 +119,126 @@ def data_insights(root, doc):
     if search:
         dictionary = dictionary.loc[dictionary.astype(str).apply(lambda column: column.str.contains(search, case=False, regex=False)).any(axis=1)]
     st.dataframe(dictionary, hide_index=True, width="stretch")
-    report_links(("Full data dictionary", "docs/data-dictionary.md"), ("Simulation assumptions", "config/simulation.yaml"))
-    technical_details(doc)
 
 
-def model_performance(root, doc, body, meta):
-    protocol, domain = body["protocol"], body["grouping"]["code"]
-    selected_model = meta.get("selected_model")
+def model_performance(root, meta):
+    forecast = st.session_state.get("_edforecast_selection", st.session_state.get("_edforecast_query", {}))
+    prior_filters = st.session_state.get("_edforecast_evaluation", {})
+    default_domain = prior_filters.get("domain", forecast.get("domain", "STEM"))
+    default_length = prior_filters.get("length", 28 if int(forecast.get("horizon", 28)) <= 28 else 56)
     with st.container(border=True):
-        st.caption("SELECTED FORECAST MODEL")
-        st.subheader(MODEL_NAMES.get(selected_model, "Saved forecasting model"))
-        st.caption(f"{domain} · Input cutoff: {body['training_cutoff']} · {body['horizon_days']}-day forecast")
+        a, b = st.columns(2)
+        with a:
+            domain = st.selectbox("Category", core.DOMAINS, index=core.DOMAINS.index(default_domain) if default_domain in core.DOMAINS else 0, key="evaluation_category")
+        with b:
+            length = st.selectbox("Test length", [28, 56], index=[28, 56].index(default_length), format_func=lambda days: f"{days} days", key="evaluation_length")
+    protocol = f"H{length}"
     try:
         comparison, origins = artifacts.metrics(root, protocol, domain)
-        selected = comparison.loc[comparison.model == selected_model]
-        if len(selected) != 1:
-            raise artifacts.ReportUnavailable("Selected model evaluation unavailable.")
+        def period_label(origin):
+            if origin is None:
+                return "All saved tests"
+            start = core.ANCHOR + pd.Timedelta(days=origin + 1)
+            end = core.ANCHOR + pd.Timedelta(days=origin + length)
+            return f"{start:%d %b %Y} – {end:%d %b %Y}"
+        period_options = [None, *origins]
+        prior_period = prior_filters.get("origin")
+        period = st.selectbox("Test period", period_options, index=period_options.index(prior_period) if prior_period in period_options else 0,
+                              format_func=period_label, key=f"evaluation_period_{protocol}")
+        st.session_state["_edforecast_evaluation"] = dict(domain=domain, length=length, origin=period)
+        st.caption("Choose a test period to update the scores. Only periods with saved evaluation results are listed.")
+        if period is not None:
+            comparison, origins = artifacts.metrics(root, protocol, domain, period)
+        options = [model for model in MODEL_NAMES if model in set(comparison.model)]
+        if not options:
+            raise artifacts.ReportUnavailable("Model evaluation unavailable.")
     except artifacts.ReportUnavailable:
         unavailable()
-        report_links(("Model card", "reports/model-card.md"))
-        technical_details(doc, body)
         return
-    length = int(protocol[1:])
+    served_model = meta.get("selected_model")
+    prior = st.session_state.get("_edforecast_review_model", served_model)
+    with st.container(border=True):
+        selected_model = st.selectbox("Model to review", options,
+                                      index=options.index(prior) if prior in options else 0,
+                                      format_func=MODEL_NAMES.get, key="review_model")
+        st.session_state["_edforecast_review_model"] = selected_model
+        st.write(MODEL_DESCRIPTIONS[selected_model])
+        st.caption(f"This selection updates the evaluation below. Forecast Overview uses {MODEL_NAMES.get(served_model, 'the saved forecast model')}.")
+    selected = comparison.loc[comparison.model == selected_model]
     start = (core.ANCHOR + pd.Timedelta(days=min(origins) + 1)).strftime("%d %b %Y")
     end = (core.ANCHOR + pd.Timedelta(days=max(origins) + length)).strftime("%d %b %Y")
-    st.subheader("Saved final-test evaluation")
-    st.caption(f"{domain} · {protocol} {'primary' if length == 28 else 'sensitivity'} protocol · {len(origins)} test origins · {start} – {end}")
-    st.info(f"These results cover full {length}-day evaluation windows and the frozen model recipe. They are not live accuracy measurements for the selected cutoff or a shorter horizon.")
+    st.subheader("Evaluation results")
+    st.caption(f"{domain} · {len(origins)} {'test' if len(origins) == 1 else 'tests'} of {length} days · {start} – {end}")
+    st.caption("Scores and model comparisons below use the selected test period.")
     row = selected.iloc[0]
     cols = st.columns(3)
     for col, label, value, help_text in [
-        (cols[0], "MAE", f"{row.mae:,.2f}", "Mean absolute error · enrollments/day"),
-        (cols[1], "RMSE", f"{row.rmse:,.2f}", "Root mean squared error · enrollments/day"),
-        (cols[2], "MAPE", f"{row.mape:,.2f}%" if pd.notna(row.mape) and row.mape_status == "VALID" else "Not available", "Mean absolute percentage error · positive observations only")]:
+        (cols[0], "MAE", f"{row.mae:,.2f}", "Average daily error · enrollments/day"),
+        (cols[1], "RMSE", f"{row.rmse:,.2f}", "Emphasizes larger daily errors · enrollments/day"),
+        (cols[2], "MAPE", f"{row.mape:,.2f}%" if pd.notna(row.mape) and row.mape_status == "VALID" else "Not available", "Average percentage error · days with enrollments")]:
         with col, st.container(border=True):
             st.metric(label, value)
             st.caption(help_text)
-    st.caption(f"{int(row.n_pairs)} forecast/observation pairs; {int(row.n_positive)} positive and {int(row.n_zero)} zero observations. MAPE support: {row.coverage:.0%}. Large percentage errors can occur on low-count days.")
+    st.caption(f"Compared with {int(row.n_pairs)} days of simulated counts. MAPE uses {int(row.n_positive)} days with enrollments; low daily counts can make percentage errors large.")
     with st.container(border=True):
         st.subheader("Compare evaluated models")
         comparison["Model"] = comparison.model.map(lambda model: MODEL_NAMES.get(model, model))
-        chart = alt.Chart(comparison).mark_bar(color=charts.BLUE, cornerRadiusEnd=3).encode(
+        chart = alt.Chart(comparison).mark_bar(cornerRadiusEnd=3).encode(
             x=alt.X("mae:Q", title="Mean absolute error (enrollments/day)"),
             y=alt.Y("Model:N", sort="x", title=None, axis=alt.Axis(labelLimit=250)),
+            color=alt.condition(alt.datum.model == selected_model, alt.value(charts.BLUE), alt.value("#cbd5e1")),
             tooltip=["Model:N", alt.Tooltip("mae:Q", title="MAE", format=".4f"), alt.Tooltip("rmse:Q", title="RMSE", format=".4f")])
         st.altair_chart(charts.finish(chart, 180), width="stretch")
         st.dataframe(comparison[["Model", "mae", "rmse", "mape", "n_pairs"]].rename(columns={"mae": "MAE", "rmse": "RMSE", "mape": "MAPE (%)", "n_pairs": "Matched pairs"}), hide_index=True, width="stretch")
-        st.caption("Lower error is better within the same evaluation setup. These few test origins do not establish robust superiority.")
-    with st.expander("Chronological evaluation windows", expanded=False):
+        st.caption("Blue highlights your selected model. Lower error is better. Only a few test periods are available.")
+    with st.expander("Test dates", expanded=False):
         rows = []
         for origin in origins:
             cutoff = core.ANCHOR + pd.Timedelta(days=origin)
-            rows.append({"Training cutoff (UTC)": cutoff.date().isoformat(), "Evaluation from": (cutoff + pd.Timedelta(days=1)).date().isoformat(),
-                         "Evaluation to": (cutoff + pd.Timedelta(days=length)).date().isoformat(), "Window (days)": length})
+            rows.append({"Data through (UTC)": cutoff.date().isoformat(), "Test from": (cutoff + pd.Timedelta(days=1)).date().isoformat(),
+                         "Test to": (cutoff + pd.Timedelta(days=length)).date().isoformat(), "Days": length})
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
-        st.caption("Expanding historical prefixes and time-ordered windows; no random shuffling. H56 is a sensitivity protocol, not a new tuning cohort.")
-    st.subheader("What the intervals tell you")
-    st.write("Residual-based exploratory bounds describe uncertainty without certifying 90% coverage. Some snapshots have no interval support. The small number of test origins does not support a reliable independent coverage interval.")
-    report_links(("Model card & coverage evidence", "reports/model-card.md"), ("Exact final-test metrics", "reports/task208-run/final-metrics.csv"))
-    technical_details(doc, body)
+        st.caption("Each test uses earlier data to predict later days. The 56-day test checks a longer forecast period.")
+    st.subheader("Understanding forecast ranges")
+    a, b = st.columns(2)
+    with a, st.container(border=True):
+        st.subheader("Reading the chart")
+        st.markdown(
+            "- **Expected count:** the model's estimate.\n"
+            "- **Range:** the lower and upper estimates around it.\n"
+            "- **Wider range:** more uncertainty."
+        )
+    with b, st.container(border=True):
+        st.subheader("Using the range")
+        st.markdown(
+            "- Allow a buffer when planning capacity.\n"
+            "- Actual counts can fall outside the range.\n"
+            "- Review forecasts as new counts arrive."
+        )
+    if selected_model != served_model:
+        st.info("This demo has evaluation scores for this model, but no forecast ranges to display.")
+    else:
+        st.info("Open Forecast Overview to see the expected counts and available ranges for a forecast date. These exploratory ranges are based on past forecast errors.")
+        from frontend.dashboard import go_to
+        st.button("Open Forecast Overview", on_click=go_to, args=("Forecast Overview",))
 
 
 def monitoring(root, doc, client, url):
     with st.container(border=True):
-        st.subheader("Forecast service")
+        st.subheader("Service status")
         try:
             with st.spinner("Checking service readiness…"):
                 health = core.api_json(client, "GET", "/health/ready")
                 core.require(health.get("status") == "READY", "Invalid readiness response.")
-            st.success("Service ready")
+            st.success("Ready · The forecast service is responding.")
         except core.DashboardError:
             st.warning("The forecast service is temporarily unavailable. Please try again.")
         checked_at = datetime.now(timezone.utc).strftime("%d %b %Y, %H:%M:%S UTC")
-        st.caption(f"Readiness checked: {checked_at}. This checks service availability, not forecast quality or data freshness.")
-        a, b, c = st.columns([1, 1, 1])
-        if a.button("Check again", width="stretch"):
+        st.caption(f"Last checked: {checked_at}. This status confirms that the service can respond.")
+        if st.button("Check again", key="check_service"):
             st.rerun()
-        b.link_button("API documentation", f"{url}/docs", width="stretch")
-        c.link_button("Health check", f"{url}/health/ready", width="stretch")
-    st.subheader("Historical simulation")
-    st.caption("Offline monitoring replay · Synthetic observations · No live student enrollment feed is connected")
+    st.subheader("Model quality")
+    st.caption("Demo replay · Forecasts compared with simulated enrollment counts. No live enrollment feed is connected.")
     try:
         report = artifacts.document(root, "monitoring")
         inputs = report["inputs"]
@@ -214,20 +247,37 @@ def monitoring(root, doc, client, url):
             raise artifacts.ReportUnavailable("Monitoring source mismatch.")
     except artifacts.ReportUnavailable:
         st.info("Monitoring results are not available in this deployment.")
-        report_links(("Monitoring report", "reports/monitoring.md"))
         return
     policy = report["policy"]
-    domain = st.selectbox("Replay category", core.DOMAINS, key="monitoring_category")
+    domain = st.selectbox("Category", core.DOMAINS, key="monitoring_category")
     windows = pd.DataFrame([row for row in report["windows"] if row["series_id"] == domain])
     last = windows.iloc[-1]
-    st.caption(f"H28 replay · Rolling {policy['rolling_days']}-day windows · Watermarks {windows.iloc[0].watermark[:10]} – {last.watermark[:10]} · Independent of the forecast filter")
+    from frontend.dashboard import date_label
+    st.caption(f"Latest period: {date_label(last.window_start)} – {date_label(last.window_end)} · Replay checked through {date_label(last.watermark)}")
     cols = st.columns(3)
-    for col, label, value in [(cols[0], "Latest-window MAE", f"{last.mae:.2f}" if pd.notna(last.mae) else "Not available"),
-                              (cols[1], "Latest-window MAPE", f"{last.mape_pct:.2f}%" if pd.notna(last.mape_pct) else "Not available"),
-                              (cols[2], "Matched days in window", str(int(last.n_pairs)))]:
+    for col, label, value, explanation in [(cols[0], "MAE", f"{last.mae:.2f}" if pd.notna(last.mae) else "Not available", "Average daily error · enrollments/day"),
+                              (cols[1], "MAPE", f"{last.mape_pct:.2f}%" if pd.notna(last.mape_pct) else "Not available", "Average percentage error · days with enrollments"),
+                              (cols[2], "Days compared", str(int(last.n_pairs)), "Days with a forecast and a simulated count")]:
         with col, st.container(border=True):
             st.metric(label, value)
-    tabs = st.tabs(["Rolling error", "Synthetic observations vs. forecast", "Alerts & drift"])
+            st.caption(explanation)
+    st.subheader("Alerts to review")
+    alerts = []
+    for alert in report["alerts"]:
+        if alert["series_id"] == domain:
+            unit = "%" if alert["metric"] == "mape" else " enrollments/day"
+            alerts.append({"Detected (UTC)": date_label(alert["watermark"]),
+                           "Alert": f"{alert['metric'].upper()} above threshold",
+                           "Recorded error": f"{alert['value']:.2f}{unit}",
+                           "Alert threshold": f"{alert['threshold']:.2f}{unit}"})
+    st.caption(f"{len(alerts)} recorded {'alert' if len(alerts) == 1 else 'alerts'} across the {domain} demo replay.")
+    if alerts:
+        st.dataframe(pd.DataFrame(alerts), hide_index=True, width="stretch")
+        st.write("**Next step:** review the affected dates and input data, then decide whether the model needs updating.")
+    else:
+        st.info("No alerts in this replay period.")
+    st.subheader("Quality over time")
+    tabs = st.tabs(["Error trend", "Forecast vs. observed"])
     with tabs[0]:
         data = windows.copy()
         data["date"] = pd.to_datetime(data.watermark, utc=True)
@@ -236,67 +286,32 @@ def monitoring(root, doc, client, url):
             with col:
                 st.subheader(label)
                 chart = alt.Chart(data).mark_line(color=charts.BLUE).encode(
-                    x=alt.X("date:T", title="Watermark (UTC)"), y=alt.Y(f"{field}:Q", title=label),
-                    tooltip=[alt.Tooltip("date:T", title="Watermark"), alt.Tooltip(f"{field}:Q", title=label, format=".3f"), alt.Tooltip("n_pairs:Q", title="Matched days")])
+                    x=alt.X("date:T", title="Review date (UTC)", scale=alt.Scale(type="utc")), y=alt.Y(f"{field}:Q", title=label),
+                    tooltip=[alt.Tooltip("watermark:N", title="Review time (UTC)"), alt.Tooltip(f"{field}:Q", title=label, format=".3f"), alt.Tooltip("n_pairs:Q", title="Days compared")])
                 st.altair_chart(charts.finish(chart, 220), width="stretch")
-        st.caption("MAE uses all arrived pairs; MAPE uses positive synthetic observations only. Empty early windows remain unavailable.")
+        st.caption(f"Lower error is better. Each review uses up to {policy['rolling_days']} recent days. Gaps mean no counts had arrived yet; MAPE uses days with enrollments only.")
     with tabs[1]:
         rows = []
         for pair in report["pairs"]:
             if pair["forecast"]["series_id"] == domain:
-                for series, value in [("Saved forecast", pair["forecast"]["predicted"]), ("Synthetic observations", pair["actual"]["actual"])]:
+                for series, value in [("Forecast", pair["forecast"]["predicted"]), ("Simulated counts", pair["actual"]["actual"])]:
                     rows.append(dict(date=pd.Timestamp(pair["forecast"]["target_date"]), series=series, enrollments=value))
         chart = alt.Chart(pd.DataFrame(rows)).mark_line(strokeWidth=2).encode(
             x=alt.X("date:T", title="Target date (UTC)"), y=alt.Y("enrollments:Q", title="Enrollments"),
-            color=alt.Color("series:N", scale=alt.Scale(domain=["Synthetic observations", "Saved forecast"], range=[charts.SLATE, charts.BLUE])),
+            color=alt.Color("series:N", scale=alt.Scale(domain=["Simulated counts", "Forecast"], range=[charts.SLATE, charts.BLUE])),
             strokeDash=alt.StrokeDash("series:N", legend=None),
             tooltip=[alt.Tooltip("date:T", title="Date"), alt.Tooltip("series:N", title="Series"), alt.Tooltip("enrollments:Q", title="Enrollments", format=".3f")])
         st.altair_chart(charts.finish(chart), width="stretch")
-        st.caption("Saved historical backtest only. Arrival timestamps and delays were simulated; this is not a live enrollment stream.")
-    with tabs[2]:
-        alerts = [{"Watermark (UTC)": row["watermark"], "Metric": row["metric"].upper(), "Value": row["value"], "Threshold": row["threshold"], "Action": "Review and consider retraining"}
-                  for row in report["alerts"] if row["series_id"] == domain]
-        if alerts:
-            st.dataframe(pd.DataFrame(alerts), hide_index=True, width="stretch")
-        else:
-            st.info("No saved alerts for this replay category.")
+        st.caption("Blue shows the forecast; gray shows simulated counts. A larger gap means a larger forecast error. Count arrival times were simulated.")
+    with st.expander("How alerts work", expanded=False):
+        st.markdown(
+            f"- Compare at least **{policy['min_error_pairs']} days** with available counts.\n"
+            f"- Flag errors above **{policy['relative_threshold']} × the category reference** for **{policy['consecutive_windows']} consecutive reviews**.\n"
+            f"- Percentage-error checks need enrollments on at least **{policy['min_mape_coverage']:.0%}** of compared days.\n"
+            "- Alerts prompt a review. Retraining requires a separate decision."
+        )
+        st.caption(f"If the reference is near zero, fixed limits apply: MAE {policy['absolute_mae_threshold']} enrollments/day or MAPE {policy['absolute_mape_threshold_pct']}%.")
         if pd.isna(last.psi):
-            st.info(f"Drift evidence unavailable: {int(last.psi_current_n)} current samples; the saved policy requires at least {policy['min_drift_samples']} in both windows.")
+            st.caption(f"Data changes (drift): not enough data to check. There are {int(last.psi_current_n)} current samples; at least {policy['min_drift_samples']} are needed in each comparison group.")
         else:
-            st.write(f"Saved population stability index (PSI): {last.psi:.3f}")
-    with st.expander("Saved alert policy & retraining criteria", expanded=False):
-        st.write(f"MAE or MAPE alerts require at least {policy['min_error_pairs']} matched pairs and {policy['consecutive_windows']} distinct consecutive windows above {policy['relative_threshold']} × the same-category diagnostic reference. MAPE also requires at least {policy['min_mape_coverage']:.0%} positive-observation coverage.")
-        st.write(f"PSI threshold: {policy['drift_psi_threshold']}; minimum {policy['min_drift_samples']} samples per comparison window. A near-zero reference uses absolute thresholds of {policy['absolute_mae_threshold']} enrollments/day for MAE or {policy['absolute_mape_threshold_pct']}% for MAPE.")
-        st.caption("Alerts prompt investigation. This interface does not trigger training or change monitoring thresholds.")
-    report_links(("Monitoring report", "reports/monitoring.md"), ("Executed notebook", "notebooks/07_monitoring.ipynb"), ("Exact replay results", "reports/monitoring-replay.json"))
-
-
-def business_planning(root, body, history):
-    from frontend.dashboard import date_label, summary_cards
-    summary_cards(body)
-    daily, weekly = core.plot_frames(history, body)
-    st.caption(f"{body['grouping']['code']} · Cutoff {date_label(body['training_cutoff'])} · Synthetic forecast; scenario assumptions require business review")
-    a, b = st.columns(2)
-    with a, st.container(border=True):
-        st.subheader("Demand timing")
-        peak = max(body["predictions"], key=lambda row: row["point"])
-        low = min(body["predictions"], key=lambda row: row["point"])
-        st.write(f"The highest point forecast is **{peak['point']:,.1f} enrollments** on **{date_label(peak['date'])}**.")
-        st.write(f"The lowest point forecast is **{low['point']:,.1f} enrollments** on **{date_label(low['date'])}**.")
-        st.caption("Descriptive timing only. Tied values show the first date; these are point estimates, not guaranteed outcomes.")
-    with b, st.container(border=True):
-        st.subheader("Capacity & staffing")
-        st.write("Compare enrollment flows with capacity for the same period and workload. Weekly onboarding capacity needs an explicit service rate and staffing roster; enrollments do not measure concurrent active students.")
-        st.caption("This view does not calculate a staffing requirement or allocate a budget. A saved, illustrative onboarding scenario is available in the recommendations report.")
-    with st.container(border=True):
-        st.subheader("Expected enrollments by week")
-        st.altair_chart(charts.weekly_chart(weekly), width="stretch")
-        from frontend.dashboard import details_table
-        st.dataframe(details_table(daily, weekly, True), hide_index=True, width="stretch")
-        st.caption("Partial weeks retain only their covered-day forecasts. No capacity is prorated and marginal bounds are never summed.")
-    with st.expander("Planning assumptions & limitations", expanded=False):
-        st.write("Forecasts use a fixed synthetic enrollment scenario and precomputed model snapshots. Exploratory intervals do not guarantee coverage. Staffing, service rates, existing capacity, cost and marketing effectiveness need separate validation.")
-        st.write("The saved report uses H28, cutoff 13 Aug 2026, and assumed dedicated onboarding teams. Its roster, costs and outcomes are not results for the currently selected forecast.")
-    st.subheader("Marketing planning context")
-    st.write("Use forecast timing to discuss campaign scheduling alongside confirmed available capacity. Campaign assumptions in the simulation do not establish causal uplift or a validated marketing budget.")
-    report_links(("Business recommendations & saved scenario", "reports/business-recommendations.md"), ("Scenario inputs", "config/onboarding-scenario.yaml"), ("Delivery checklist", "reports/delivery-checklist.md"))
+            st.caption(f"Data-change score (PSI): {last.psi:.3f}. Review threshold: {policy['drift_psi_threshold']}.")

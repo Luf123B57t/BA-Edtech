@@ -31,10 +31,16 @@ def document(root, name):
     return json.loads(read(root, name))
 
 
-def metrics(root, protocol, domain):
+def metrics(root, protocol, domain, origin=None):
     frame = pd.read_csv(io.BytesIO(read(root, "metrics")))
-    selected = frame.loc[(frame.scope == "category") & (frame.protocol == protocol) & (frame.category == domain)].copy()
     origins = sorted(frame.loc[(frame.scope == "category_origin") & (frame.protocol == protocol) & (frame.category == domain), "origin"].dropna().astype(int).unique())
+    if origin is None:
+        selected = frame.loc[(frame.scope == "category") & (frame.protocol == protocol) & (frame.category == domain)].copy()
+    else:
+        if origin not in origins:
+            raise ReportUnavailable("Evaluation period is not available.")
+        selected = frame.loc[(frame.scope == "category_origin") & (frame.protocol == protocol) & (frame.category == domain) & (frame.origin == origin)].copy()
+        origins = [origin]
     if selected.empty or not origins or selected.model.duplicated().any():
         raise ReportUnavailable("Comparable evaluation results are not available.")
     return selected, origins

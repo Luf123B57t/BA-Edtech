@@ -1,4 +1,8 @@
 {
+  "planning": {
+    "path": "reports/onboarding-recommendations.json",
+    "sha256": "8ec30bd38743cebfbc625d14edb9c41e5182afb9c5fae50a57a96f306461851b"
+  },
   "metrics": {
     "path": "reports/task208-run/final-metrics.csv",
     "sha256": "1e923dc72b721c473b0d89acdf362d4f309486fe4ab5cf027f7baf6f9e039779"

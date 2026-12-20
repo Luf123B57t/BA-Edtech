@@ -1,7 +1,6 @@
 """Business-facing UI using the existing, unchanged API and release validators."""
 from contextlib import nullcontext
 import csv
-from html import escape
 import io
 import math
 import os
@@ -21,8 +20,8 @@ PAGES = {
     "Forecast Overview": ("forecast", "Forecast enrollment demand by course category."),
     "Data & Insights": ("data", "Understand the data behind the forecast."),
     "Model Performance": ("models", "Explore evaluation results and the limits of each forecast."),
-    "Monitoring": ("monitoring", "Check service availability and review historical forecast quality."),
-    "Business Planning": ("planning", "Turn forecast patterns into informed planning conversations."),
+    "Monitoring": ("monitoring", "Check the service, review forecast errors and see alerts that need attention."),
+    "Business Planning": ("planning", "Plan weekly course registration places using an illustrative scenario."),
 }
 
 
@@ -52,7 +51,7 @@ def sidebar():
     return page
 
 
-def filters(meta):
+def filters(meta, *, simplified=False):
     initial = st.session_state["_edforecast_query"]
     prior = st.session_state.get("_edforecast_selection")
     first = prior is None
@@ -65,13 +64,13 @@ def filters(meta):
     with st.container(border=True, key="filters"):
         category_col, horizon_col, cutoff_col = st.columns([1, 1, 1.3], gap="medium")
         with category_col:
-            domain = st.selectbox("Course category", core.DOMAINS, index=core.DOMAINS.index(prior["domain"]), key="category")
+            domain = st.selectbox("Category" if simplified else "Course category", core.DOMAINS, index=core.DOMAINS.index(prior["domain"]), key="category")
         with horizon_col:
             options = [7, 14, 28, 56, "Custom"]
             preset = prior["horizon"] if prior["horizon"] in options else "Custom"
-            choice = st.selectbox("Forecast horizon", options, index=options.index(preset), key="horizon_preset",
+            choice = st.selectbox("Forecast length" if simplified else "Forecast horizon", options, index=options.index(preset), key="horizon_preset",
                                   format_func=lambda value: "Custom duration" if value == "Custom" else f"{value} days")
-            n = int(st.number_input("Custom horizon (days)", min_value=1, max_value=56, value=prior["horizon"], step=1, key="custom_horizon")) if choice == "Custom" else choice
+            n = int(st.number_input("Number of days" if simplified else "Custom horizon (days)", min_value=1, max_value=56, value=prior["horizon"], step=1, key="custom_horizon")) if choice == "Custom" else choice
         snapshots = core.eligible_snapshots(meta, domain, n)
         if not snapshots:
             raise core.DashboardError("No eligible forecast snapshot.", "NO_SNAPSHOTS")
@@ -80,12 +79,16 @@ def filters(meta):
         if first and requested is not None and requested not in dates:
             raise core.DashboardError("Cutoff date is not eligible.", "INVALID_SELECTION")
         with cutoff_col:
-            asof = st.selectbox("Data cutoff date", dates, index=dates.index(requested) if requested in dates else 0,
+            asof = st.selectbox("Data through" if simplified else "Data cutoff date", dates, index=dates.index(requested) if requested in dates else 0,
                                format_func=date_label, key=f"cutoff_{domain}_{28 if n <= 28 else 56}",
-                               help="Last date included in the forecast's historical input (UTC). Only verified snapshots are listed.")
-        with st.expander("Advanced settings", expanded=prior["strict"]):
-            strict = st.checkbox("Require calibrated intervals", value=prior["strict"], key="strict")
-            st.caption("Off by default. Requiring calibrated intervals can reject a forecast when approved calibration evidence is insufficient.")
+                               help="The last day of input data (UTC). The forecast starts on the next day. Only dates with saved forecasts are available.")
+        strict = prior["strict"]
+        if simplified:
+            st.caption("Choose a category, forecast length and last date of input data. Results update automatically.")
+        else:
+            with st.expander("Advanced settings", expanded=prior["strict"]):
+                strict = st.checkbox("Require calibrated intervals", value=prior["strict"], key="strict")
+                st.caption("Off by default. Requiring calibrated intervals can reject a forecast when approved calibration evidence is insufficient.")
     st.session_state["_edforecast_selection"] = dict(domain=domain, horizon=n, as_of=asof, strict=strict)
     st.query_params.update(domain=domain, horizon=str(n), as_of=asof, strict=str(int(strict)))
     return core.request_body(meta, next(row for row in snapshots if row["as_of"] == asof), n, strict)
@@ -139,14 +142,6 @@ def summary_cards(body):
         st.caption(str(first.year) if first.year == last.year else f"{first.year} – {last.year}")
 
 
-def interval_notice(body):
-    state = body["interval_status"]
-    text = {"EXPLORATORY": "Exploratory intervals — not calibrated to guarantee 90% coverage.",
-            "UNAVAILABLE": "Prediction intervals are not available for this forecast."}[state]
-    css = "ef-notice" + (" ef-notice-neutral" if state == "UNAVAILABLE" else "")
-    st.html(f'<div class="{css}">{escape(text)}</div>')
-
-
 def overview(body, history):
     daily, weekly = core.plot_frames(history, body)
     summary_cards(body)
@@ -159,15 +154,22 @@ def overview(body, history):
         chart = charts.weekly_chart(weekly) if is_weekly else charts.daily_chart(history, daily, body["training_cutoff"])
         st.altair_chart(chart, width="stretch")
         if is_weekly:
-            st.caption("Weeks start after the cutoff. Partial weeks include only the covered days; interval bounds are never added together.")
+            caption = f"Week 1 starts on {date_label(weekly.iloc[0]['start_date'])}. Each bar shows the total expected enrollments for that week."
+            if weekly.iloc[-1]["partial"]:
+                days = int(weekly.iloc[-1]["covered_days"])
+                caption += f" The last week includes {days} {'day' if days == 1 else 'days'}."
+            st.caption(caption)
         else:
-            st.caption("Historical simulation up to the dashed cutoff · Blue forecast from the verified API")
-        interval_notice(body)
+            st.caption("Gray shows past values; blue shows the forecast. The vertical dashed line marks the last day of input data.")
     table_col, download_col = st.columns([3, 1])
     with table_col, st.expander("Forecast details", expanded=False):
+        if body["interval_status"] == "EXPLORATORY":
+            st.caption("The shaded area and vertical range lines show exploratory estimates of possible enrollments. Actual counts may fall outside these ranges.")
+        else:
+            st.caption("An estimated range is not available for this forecast.")
         st.dataframe(details_table(daily, weekly, is_weekly), hide_index=True, width="stretch",
                      column_config={"Expected enrollments": st.column_config.NumberColumn(format="%.10f")})
-        st.caption("Rounded values are shown above. CSV preserves the original response values; missing bounds are empty fields.")
+        st.caption("The summary is rounded for readability. Download CSV for the full values; missing ranges are left blank in the file.")
     with download_col:
         st.download_button("Download CSV", forecast_csv(body, is_weekly),
                            file_name=f"enrollment-{body['grouping']['code'].lower().replace(' ', '-')}-{body['training_cutoff']}-{'weekly' if is_weekly else 'daily'}.csv",
@@ -178,10 +180,11 @@ def overview(body, history):
     b.button("View Model Performance", on_click=go_to, args=("Model Performance",), width="stretch")
 
 
-def show_error(error):
+def show_error(error, *, simplified=False):
     code = getattr(error, "code", "RELEASE_UNAVAILABLE")
     if code == "INSUFFICIENT_CALIBRATION":
-        message = "Calibrated intervals are not available for this selection. Turn off the calibrated-interval requirement in Advanced settings to view exploratory results."
+        message = ("This saved link requests a calibrated forecast range that is not available. Select Show available forecast to continue."
+                   if simplified else "Calibrated intervals are not available for this selection. Turn off the calibrated-interval requirement in Advanced settings to view exploratory results.")
     elif code == "NO_SNAPSHOTS":
         message = "No verified forecast is available for this selection. Choose another category or forecast horizon."
     elif code == "INVALID_SELECTION":
@@ -191,7 +194,13 @@ def show_error(error):
     else:
         message = "Verified forecast data could not be loaded. Please contact the project team."
     st.error(message)
-    if code != "INSUFFICIENT_CALIBRATION":
+    if code == "INSUFFICIENT_CALIBRATION" and simplified:
+        if st.button("Show available forecast", key="show_available_forecast"):
+            st.session_state["_edforecast_selection"]["strict"] = False
+            st.session_state["strict"] = False
+            st.query_params["strict"] = "0"
+            st.rerun()
+    elif code != "INSUFFICIENT_CALIBRATION":
         if st.button("Try again", key="retry_forecast"):
             st.rerun()
     with st.expander("Technical diagnostics", expanded=False):
@@ -204,15 +213,19 @@ def main(client=None, root=ROOT):
     st.set_page_config(page_title="EdForecast · Enrollment analytics", page_icon="📊", layout="wide", initial_sidebar_state="auto")
     theme.apply_theme()
     page = sidebar()
+    simplified = page in ("Forecast Overview", "Model Performance", "Business Planning")
     st.title(page)
-    st.html(f'<p class="ef-intro">{PAGES[page][1]}</p>')
-    if page == "Forecast Overview":
-        st.html('<div class="ef-context"><span class="ef-dot"></span>Synthetic enrollment data — not live demand.</div>')
+    intro = "Explore expected enrollments for your selected category and dates." if page == "Forecast Overview" else PAGES[page][1]
+    st.html(f'<p class="ef-intro">{intro}</p>')
     try:
         doc = release.verify(root)
         from frontend import pages
         if page == "Data & Insights":
             pages.data_insights(root, doc)
+            return
+        if page == "Business Planning":
+            from frontend import planning
+            planning.show(root, doc)
             return
         url = legacy.api_url(os.environ.get("TASK303_API_URL", ""),
                              os.environ.get("TASK303_ALLOWED_API_ORIGINS", "").split(","), os.environ.get("TASK303_LOCAL") == "1")
@@ -225,16 +238,14 @@ def main(client=None, root=ROOT):
             with st.spinner("Preparing the forecast service. This may take a minute."):
                 meta = core.validate_metadata(core.api_json(http, "GET", "/metadata"))
             core.require(meta["data_version"] == doc["data_version"], "API/release data version mismatch.")
-            request = filters(meta)
+            if page == "Model Performance":
+                pages.model_performance(root, meta)
+                return
+            request = filters(meta, simplified=simplified)
             with st.spinner("Loading your verified forecast…"):
                 body = core.validate_forecast(core.api_json(http, "POST", "/forecast", json=request), request, meta)
                 core.require(not body.get("provenance", {}).get("test_fixture") and body["interval_status"] in ("EXPLORATORY", "UNAVAILABLE"), "Unapproved release response.")
                 history = legacy.history(root, body)
-            if page == "Forecast Overview":
-                overview(body, history)
-            elif page == "Model Performance":
-                pages.model_performance(root, doc, body, meta)
-            else:
-                pages.business_planning(root, body, history)
+            overview(body, history)
     except (core.DashboardError, OSError, KeyError, TypeError, ValueError) as error:
-        show_error(error)
+        show_error(error, simplified=simplified)

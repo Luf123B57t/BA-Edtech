@@ -1,10 +1,10 @@
-# EdForecast — frontend local
+# EdForecast — giao diện UI-update
 
-Triển khai theo `design_spec.md` của owner ngày 19/12/2026, trên nhánh `UI-update`, từ main `4333ae5`. Bản local được kiểm tra ban đầu trên `frontend/edforecast-redesign`; receipt giữ tên nhánh tại thời điểm kiểm tra. Scope chỉ gồm presentation, tests frontend và hướng dẫn chạy. Toàn bộ UI mới dùng tiếng Anh.
+Giao diện 5 trang dùng Streamlit, trình bày bằng tiếng Anh. Bản cập nhật ngày 20/12/2026 áp dụng trên nhánh `UI-update`, tiếp nối commit `fe16b80`. Chỉ thay frontend, kiểm thử frontend và hướng dẫn; dữ liệu và backend đã ghim được giữ nguyên.
 
-## Chạy
+## Chạy local
 
-Dùng môi trường và API theo README root. Giữ pin hiện có, rồi thay entry Streamlit bằng:
+Dùng Python 3.12 và môi trường demo theo README root. Khởi động API theo README, rồi chạy giao diện mới:
 
 ```bash
 export TASK303_RELEASE_SHA256=04ea0d1645624f2d8eb29dfbc39ca413cf235eab7babc2e40715f78c7fa1c133
@@ -13,32 +13,50 @@ export TASK303_API_URL=http://127.0.0.1:8001
 python -m streamlit run deploy/task303/frontend.py --server.address=127.0.0.1 --server.port=8501 --server.headless=true --browser.gatherUsageStats=false --theme.base=light --theme.primaryColor='#2563eb'
 ```
 
-Không cần train, score, calibration, data generation hoặc đổi dependency. Không sửa `.streamlit/config.toml` đang nằm trong manifest. CSS được scope trong frontend và dùng native widgets, không dùng generated class names. Inter dùng system fallback nếu chưa có trên máy.
+Không cần train, score, calibration hoặc tạo lại dữ liệu để chạy demo.
 
-Frontend mới là entry riêng vì cả `app/dashboard.py` và `deploy/task303/dashboard.py` cũ nằm trong release manifest đã pin. Hai file này, backend `deploy/task303/api.py`, `release.py`, manifest, dữ liệu và toàn bộ assignment giữ nguyên. API-origin allowlist, timeout bounds, kiểm version, eligibility, provenance và fail-closed behavior dùng lại code cũ; không có đường bỏ qua integrity.
+## Nội dung hiện hành
 
-## Các màn hình và nguồn
-
-| Màn hình | Nội dung / nguồn |
+| Trang | Nội dung và thao tác |
 |---|---|
-| Forecast Overview | `/metadata`, `/forecast`, history window hiện có; ba KPI, daily/weekly, N=1 marker, bảng và CSV |
-| Data & Insights | Attribution, lineage, EDA figures đã lưu, feature manifest, simulation config và dictionary |
-| Model Performance | `assignment/reports/task208-run/final-metrics.csv`; lọc đúng category + protocol + final-test cohort, không trộn tuning/validation |
-| Monitoring | Readiness request thật và timestamp UTC; offline replay từ `monitoring-replay.json`, tách riêng availability với model quality |
-| Business Planning | Mô tả peak/low và weekly points của selection; link tới kịch bản onboarding đã lưu, ghi rõ scope riêng |
+| Forecast Overview | Chọn category, số ngày và ngày cuối dữ liệu; tự cập nhật KPI, biểu đồ daily/weekly, bảng và CSV. Bỏ Advanced settings và các banner kỹ thuật; nguồn synthetic giữ ở footer, giải thích khoảng dự báo nằm trong Forecast details. |
+| Data & Insights | Nguồn OULAD, quy trình dữ liệu, bốn hình EDA, bullet giải thích ngắn và dictionary có tìm kiếm. Giữ DOI/paper/license; bỏ link repo, Technical details và link Simulation assumptions. |
+| Model Performance | Chọn cả 4 mô hình, category, độ dài kiểm thử 28/56 ngày và Test period. KPI, bảng và biểu đồ cùng lọc theo kỳ kiểm thử; tô xanh mô hình đang xem. Bộ chọn này chỉ đổi kết quả đánh giá; Forecast Overview vẫn dùng mô hình phục vụ đã ghim. |
+| Monitoring | Service status kiểm tra API thật và ghi timestamp UTC; Model quality/alerts/biểu đồ dùng Demo replay có kỳ dữ liệu rõ ràng. Có Check again, hai tab Error trend/Forecast vs. observed và How alerts work thu gọn. |
+| Business Planning | Kế hoạch places giả định cho 14/08–10/09/2026, từ dự báo H28 ngày 13/08. Category và Week lọc đồng bộ places hiện có, places cần thêm, places theo kế hoạch, simulated outcomes và actions. Không có cost, staff, marketing hoặc shared budget trên trang. |
 
-Report/figure pins và exact source paths nằm trong `frontend/report-sources.json`. Research files được đọc, không sửa hoặc tạo lại. Thiếu file hoặc không khớp pin sẽ hiển thị unavailable. Nguồn report liên kết tới commit main cụ thể. Các trang research không đòi hỏi raw CSV/PDF/student IDs.
+Trên trang kế hoạch, **Places still needed** là số chỗ còn cần thêm; **Places not used** là số chỗ còn dư. Places cơ sở STEM 680 và Social Sciences 320 mỗi tuần là giả định. Ví dụ đã lưu bổ sung places theo khối 40. Khi xem cả hai nhóm và bốn tuần, kế hoạch bổ sung 120 places; đối chiếu mô phỏng có 5/8 trường hợp còn thiếu chỗ, tổng 894 places. Kết quả này mô tả kịch bản cố định, không phải kế hoạch vận hành đã xác nhận.
 
-Không thêm calculator staffing/budget hoặc giả định business mới. Business Planning dùng phương án descriptive + report được design spec cho phép. Không có live monitoring stream, real-time fitting hoặc cam kết coverage 90%. Đổi Data/Monitoring rồi quay lại vẫn giữ selection; query parameters hợp lệ được bảo toàn.
+Forecast, evaluation và planning giữ lựa chọn riêng khi điều hướng. Trang đánh giá chỉ liệt kê các kỳ có metrics đã lưu; ngày snapshot dự báo không đồng nghĩa có kết quả kiểm thử riêng. H28 có hai origin 955/983; H56 có một origin 955. Không trộn tuning/validation vào final-test metrics.
 
-## Kiểm thử
+## Nguồn và integrity
+
+- Forecast Overview dùng API hiện có và history đã đóng gói. Các request/response vẫn qua validators và kiểm data version.
+- Research reports/hình EDA được đọc theo allowlist và SHA-256 trong `frontend/report-sources.json`. Thiếu file hoặc sai pin sẽ hiển thị unavailable.
+- Model Performance đọc `assignment/reports/task208-run/final-metrics.csv`; từng kỳ dùng đúng các dòng `category_origin`.
+- Monitoring đọc `assignment/reports/monitoring-replay.json`. API Ready chỉ xác nhận dịch vụ trả lời; không chứng minh chất lượng mô hình hoặc dữ liệu mới.
+- Business Planning đọc `assignment/reports/onboarding-recommendations.json` đã pin và kiểm data version. Chỉ lọc/cộng các kết quả đã lưu; không chạy lại recommendation pipeline hoặc thay giả định.
+
+Backend `deploy/task303/api.py`, `release.py`, legacy dashboards, `app/`, `data/`, toàn bộ `assignment/`, release manifest, dependencies và `.streamlit/config.toml` không đổi. Frontend mới là entry riêng vì legacy dashboards nằm trong manifest đã ghim. Không có đường bỏ qua integrity hoặc fallback tạo số liệu thay thế.
+
+Link cũ có `strict=1` trên Forecast Overview vẫn giữ yêu cầu calibrated và có nút phục hồi rõ ràng khi không có calibration; không âm thầm hạ yêu cầu.
+
+## Kiểm thử và giới hạn
 
 ```bash
 python -m pytest -q frontend/test_regressions.py
 ```
 
-Tests dùng API TestClient và saved snapshots, không network/cloud, fit/predict/score hoặc replay pipeline. Bao phủ hai category, N=1/7/28/29/56 và mọi eligible date; so sánh nguyên payload API và CSV với ZIP gốc, kiểm strict rejection, invalid query, metadata drift, release corruption, research unavailable và điều hướng 5 trang. UI layout cần kiểm bằng browser local; không coi AppTest là bằng chứng visual/responsive.
+Kiểm tra trước publication ngày 20/12/2026: **51 PASS**, 2 deprecation warnings, 6.89 giây; Python 3.12.16, Streamlit 1.67.0 và Altair 6.3.0. Python 3.12.6 đã ghim của dự án không bị thay đổi.
 
-Kết quả thực chạy: **36 PASS**, 178 selection/snapshot checks theo metadata; tuần lẻ N=8 kiểm riêng. Browser local đã review desktop, mobile 390px, tablet 1024px và N=1 marker/bounds. Git diff của backend/data/assignment và 14 payload trong manifest đều không đổi. [Receipt](frontend-verification.json) ghi runtime, scope và giới hạn. Môi trường kiểm tra tạm dùng Python 3.12.16; không thay pin Python 3.12.6 của project. Chưa xác minh responsive trong cloud deployment.
+Kiểm thử dùng TestClient/AppTest và artifacts đã lưu: selection/snapshot/CSV, N=1 và bounds unavailable, strict-link recovery, điều hướng, bộ chọn 4 mô hình, từng kỳ đánh giá, API lỗi, report/release integrity, 3 category selections × 5 week selections của planning. Không network cloud, fit/predict/score, calibration hoặc chạy lại replay.
 
-Cloud hiện hành và nhánh `task303-release-v2` không bị thay đổi. Owner yêu cầu đưa thay đổi lên nhánh riêng `UI-update`; receipt ghi trạng thái kiểm tra local trước commit/push. Triển khai cloud sau này cần dùng entry mới và có đủ `frontend/` cùng các reports cần hiển thị; không tự sửa pin để đổi frontend cũ. Không nâng trạng thái scientific task hoặc instructor/submission acceptance từ kết quả UI này.
+Chrome local đã xem bố cục các trang trong quá trình chỉnh sửa; bản places-only cuối đã được tải lại trực tiếp trên tab đang mở và xác nhận không còn nội dung tiền/marketing/Shortfall. Chưa kiểm lại responsive ở các kích thước khác hoặc visual trên cloud. [Receipt ban đầu](frontend-verification.json) ghi 36 tests của phiên bản trước, không thay thế kết quả kiểm thử bản cập nhật này.
+
+Dữ liệu dự báo và kết quả đối chiếu là synthetic. Khoảng dự báo là exploratory/unavailable, không bảo đảm coverage 90%. Monitoring chưa có live enrollment feed và không tự retrain. Kế hoạch places dùng giả định cần xác nhận nghiệp vụ. Kết quả UI không nâng trạng thái scientific task hoặc instructor/submission acceptance.
+
+## Chuẩn bị cloud
+
+Entry mới là `deploy/task303/frontend.py`. Deployment cần có đầy đủ `frontend/`, release artifacts và các reports/config/figures trong allowlist. Giữ pin release hiện có; đặt API URL theo môi trường deployment, không dùng địa chỉ localhost trên cloud.
+
+Lần publication này chỉ cập nhật nhánh GitHub `UI-update`. Không thay nhánh deployment hiện hành `task303-release-v2` hoặc cấu hình Render/Streamlit.

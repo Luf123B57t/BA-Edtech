@@ -16,7 +16,7 @@ from streamlit.testing.v1 import AppTest
 
 from app import dashboard as core
 from deploy.task303 import api, dashboard as legacy, release
-from frontend import artifacts, charts, dashboard as ui
+from frontend import artifacts, charts, dashboard as ui, pages
 
 ROOT = Path(__file__).resolve().parents[1]
 PIN = "04ea0d1645624f2d8eb29dfbc39ca413cf235eab7babc2e40715f78c7fa1c133"
@@ -91,8 +91,8 @@ def test_overview_renders_business_metrics_and_exact_selected_forecast(client, d
     assert app.metric[1].value == f"{total/n:,.1f}"
     assert len(app.get("vega_lite_chart")) == 1
     assert app.selectbox(key="category").value == domain
-    assert app.checkbox(key="strict").value is False
-    assert any(panel.label == "Advanced settings" and not panel.proto.expanded for panel in app.expander)
+    assert not app.checkbox
+    assert not any(panel.label == "Advanced settings" for panel in app.expander)
     assert not any("Data version:" in item.value or "Model version:" in item.value for item in app.caption)
 
 
@@ -118,14 +118,68 @@ def test_N1_point_bounds_and_unavailable_state_are_faithful(client, domain, cuto
 
 
 def test_strict_rejection_clears_results_and_recovers(client):
-    app = render(client, as_of="2026-08-13", horizon="28")
-    expected = app.metric[0].value
-    app.checkbox(key="strict").check().run()
+    app = render(client, page="forecast", as_of="2026-08-13", horizon="28", strict="1")
     assert not app.exception and len(app.error) == 1
-    assert "Calibrated intervals are not available" in app.error[0].value
-    assert not app.metric and not app.get("vega_lite_chart")
-    app.checkbox(key="strict").uncheck().run()
-    assert not app.exception and not app.error and app.metric[0].value == expected
+    assert "calibrated forecast range that is not available" in app.error[0].value
+    assert not app.metric and not app.get("vega_lite_chart") and not app.checkbox
+    assert app.query_params["strict"] == "1"
+    app.button(key="show_available_forecast").click().run()
+    body = response(client)
+    assert not app.exception and not app.error
+    assert app.metric[0].value == f"{sum(row['point'] for row in body['predictions']):,.0f}"
+    assert app.query_params["strict"] == "0"
+
+
+@pytest.mark.parametrize("domain", core.DOMAINS)
+@pytest.mark.parametrize("n,cutoff", [(1, "2025-03-25"), (28, "2026-08-13"), (56, "2026-08-13")])
+def test_model_review_switches_saved_scores_and_keeps_forecast_model(client, domain, n, cutoff):
+    app = render(client, page="models", domain=domain, horizon=str(n), as_of=cutoff)
+    body = response(client, n, domain, cutoff)
+    comparison, _ = artifacts.metrics(ROOT, body["protocol"], domain)
+    assert app.selectbox(key="review_model").options == list(pages.MODEL_NAMES.values())
+    for model in pages.MODEL_NAMES:
+        app.selectbox(key="review_model").select(model).run()
+        assert not app.exception and not app.error
+        row = comparison.loc[comparison.model == model].iloc[0]
+        assert [metric.value for metric in app.metric] == [f"{row.mae:,.2f}", f"{row.rmse:,.2f}", f"{row.mape:,.2f}%"]
+        assert len(app.dataframe[0].value) == 4
+        assert not app.checkbox
+        assert not any(panel.label in ("Advanced settings", "Technical details & reproducibility") for panel in app.expander)
+        if model == "HistGradientBoostingRegressor_fixed_seed42":
+            assert any("Open Forecast Overview" in item.value for item in app.info)
+        else:
+            assert [item.value for item in app.info] == ["This demo has evaluation scores for this model, but no forecast ranges to display."]
+    app.radio(key="page").set_value("Forecast Overview").run()
+    assert not app.exception and not app.error
+    assert app.metric[0].value == f"{sum(row['point'] for row in body['predictions']):,.0f}"
+    app.radio(key="page").set_value("Model Performance").run()
+    assert not app.exception and not app.error
+    assert app.selectbox(key="review_model").value == "seasonal_naive_7"
+
+
+@pytest.mark.parametrize("domain", core.DOMAINS)
+@pytest.mark.parametrize("length", [28, 56])
+def test_evaluation_period_filters_all_model_scores_and_comparisons(client, domain, length):
+    app = render(client, page="models", domain=domain, horizon=str(length), as_of="2025-03-25")
+    assert not app.exception and not app.error
+    assert {item.label for item in app.selectbox} == {"Category", "Test length", "Test period", "Model to review"}
+    _, origins = artifacts.metrics(ROOT, f"H{length}", domain)
+    assert not any("2025" in option for option in app.selectbox(key=f"evaluation_period_H{length}").options)
+    scores = []
+    for origin in origins:
+        app.selectbox(key=f"evaluation_period_H{length}").select(origin).run()
+        saved, _ = artifacts.metrics(ROOT, f"H{length}", domain, origin)
+        for model in pages.MODEL_NAMES:
+            app.selectbox(key="review_model").select(model).run()
+            row = saved.loc[saved.model == model].iloc[0]
+            assert not app.exception and not app.error
+            assert [metric.value for metric in app.metric] == [f"{row.mae:,.2f}", f"{row.rmse:,.2f}", f"{row.mape:,.2f}%"]
+            assert app.dataframe[0].value["MAE"].tolist() == saved.mae.tolist()
+        scores.append(app.metric[0].value)
+    if length == 28:
+        assert len(set(scores)) == 2
+    app.selectbox(key="evaluation_length").select(56 if length == 28 else 28).run()
+    assert not app.exception and not app.error
 
 
 def test_weekly_switch_uses_approved_aggregate_bounds_and_partial_week(client):
@@ -137,6 +191,7 @@ def test_weekly_switch_uses_approved_aggregate_bounds_and_partial_week(client):
     assert table["Covered days"].tolist() == [7, 1]
     assert table["Expected enrollments"].tolist() == [row["point_sum"] for row in body["weekly_predictions"]]
     assert table["Lower bound"].tolist()[-1] == "Not available"
+    assert any("Week 1 starts on 14 Aug 2026." in item.value and "The last week includes 1 day." in item.value for item in app.caption)
     spec = charts.weekly_chart(pd.DataFrame(body["weekly_predictions"])).to_dict()
     bounds = spec["datasets"][spec["layer"][1]["data"]["name"]]
     assert len(bounds) == 1 and bounds[0]["lower"] == body["weekly_predictions"][0]["lower"]
@@ -177,6 +232,39 @@ class BrokenClient:
         raise httpx.ConnectError("Private diagnostic must not appear in the interface")
 
 
+@pytest.mark.parametrize("category", ["All categories", *core.DOMAINS])
+def test_illustrative_plan_filters_saved_places_and_outcomes(category):
+    report = artifacts.document(ROOT, "planning")
+    app = render(BrokenClient(), page="planning", domain="Social Sciences", horizon="29", as_of="2026-09-10", strict="1")
+    app.selectbox(key="planning_category").select(category).run()
+    domains = core.DOMAINS if category == "All categories" else [category]
+    assert {item.label for item in app.selectbox} == {"Category", "Week"}
+    assert "Illustrative plan" in app.info[0].value
+    for start in ["All weeks", *[week["start_date"] for week in report["weeks"]]]:
+        app.selectbox(key="planning_week").select(start).run()
+        weeks = [week for week in report["weeks"] if start == "All weeks" or week["start_date"] == start]
+        selected = [(week, domain, week["teams"][domain]) for week in weeks for domain in domains]
+        actual = [row for row in report["retrospective_capacity"]["rows"] if row["domain"] in domains and row["week_start"] in {week["start_date"] for week in weeks}]
+        assert not app.exception and not app.error and not app.checkbox
+        assert [metric.value for metric in app.metric] == [
+            f"{len({week['start_date'] for week, _, team in selected if team['additional_instructors']})} / {len(weeks)}",
+            f"{sum(team['capacity_after_staffing'] - team['existing_capacity'] for _, _, team in selected):,}",
+            f"{sum(row['shortfall'] > 0 for row in actual)} / {len(actual)}",
+            f"{sum(row['shortfall'] for row in actual):,}"]
+        assert app.dataframe[0].value["Expected registrations"].tolist() == [float(team["point"]) for _, _, team in selected]
+        assert app.dataframe[1].value["Extra places"].tolist() == [team["capacity_after_staffing"] - team["existing_capacity"] for _, _, team in selected]
+        assert app.dataframe[1].value["Planned places"].tolist() == [team["capacity_after_staffing"] for _, _, team in selected]
+        assert app.dataframe[0].value["Places still needed"].tolist() == [float(team["existing_deficit"]) for _, _, team in selected]
+        assert app.dataframe[2].value["Places still needed"].tolist() == [row["shortfall"] for row in actual]
+        displayed = " ".join([item.value for item in [*app.markdown, *app.caption, *app.info, *app.warning]] + [metric.label for metric in app.metric] + [str(col) for table in app.dataframe for col in table.value.columns]).lower()
+        assert not any(word in displayed for word in ["cost", "budget", "marketing", "vnd", "staff", "shortfall"])
+    app.radio(key="page").set_value("Data & Insights").run()
+    app.radio(key="page").set_value("Business Planning").run()
+    assert not app.exception and not app.error
+    assert app.selectbox(key="planning_category").value == category
+    assert app.selectbox(key="planning_week").value == "2026-09-04"
+
+
 def test_api_failure_and_invalid_query_never_show_stale_or_fabricated_values(client):
     app = render(BrokenClient())
     assert not app.exception and "temporarily unavailable" in app.error[0].value
@@ -203,7 +291,30 @@ def test_readiness_failure_does_not_label_model_quality_as_healthy():
     app = render(BrokenClient(), page="monitoring")
     assert not app.exception and not app.error and not app.success
     assert any("temporarily unavailable" in row.value for row in app.warning)
-    assert any("Offline monitoring replay" in row.value for row in app.caption)
+    assert any("Demo replay" in row.value for row in app.caption)
+
+
+@pytest.mark.parametrize("domain", core.DOMAINS)
+def test_monitoring_quality_and_alerts_match_saved_replay(client, domain):
+    app = render(client, page="monitoring")
+    app.selectbox(key="monitoring_category").select(domain).run()
+    report = artifacts.document(ROOT, "monitoring")
+    last = [row for row in report["windows"] if row["series_id"] == domain][-1]
+    alerts = [row for row in report["alerts"] if row["series_id"] == domain]
+    assert not app.exception and not app.error
+    assert [item.value for item in app.metric] == [f"{last['mae']:.2f}", f"{last['mape_pct']:.2f}%", str(last["n_pairs"])]
+    assert app.success and "service is responding" in app.success[0].value
+    table = app.dataframe[0].value
+    assert len(table) == len(alerts)
+    assert table["Recorded error"].tolist() == [f"{row['value']:.2f}" + ("%" if row["metric"] == "mape" else " enrollments/day") for row in alerts]
+    assert table["Alert threshold"].tolist() == [f"{row['threshold']:.2f}" + ("%" if row["metric"] == "mape" else " enrollments/day") for row in alerts]
+    assert any("11 Sep 2026 – 08 Oct 2026" in item.value for item in app.caption)
+    assert any("56 current samples" in item.value and "at least 100" in item.value for item in app.caption)
+    assert [tab.label for tab in app.tabs] == ["Error trend", "Forecast vs. observed"]
+    assert any(panel.label == "How alerts work" and not panel.proto.expanded for panel in app.expander)
+    app.button(key="check_service").click().run()
+    assert not app.exception and app.success
+    assert len(app.dataframe[0].value) == len(alerts)
 
 
 def serving_copy(tmp_path):
@@ -231,6 +342,9 @@ def test_missing_research_reports_keep_forecast_working_and_show_honest_empty_st
     app.radio(key="page").set_value("Data & Insights").run()
     assert not app.exception and not app.error
     assert any("Results are not available" in item.value for item in app.info)
+    app.radio(key="page").set_value("Business Planning").run()
+    assert not app.exception and not app.error and not app.metric
+    assert any("illustrative plan is not available" in item.value for item in app.info)
     app.radio(key="page").set_value("Model Performance").run()
     assert not app.exception and not app.error
     assert any("Results are not available" in item.value for item in app.info)
