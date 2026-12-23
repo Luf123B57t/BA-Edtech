@@ -21,7 +21,7 @@ PAGES = {
     "Data & Insights": ("data", "Understand the data behind the forecast."),
     "Model Performance": ("models", "Explore evaluation results and the limits of each forecast."),
     "Monitoring": ("monitoring", "Check the service, review forecast errors and see alerts that need attention."),
-    "Business Planning": ("planning", "Plan weekly course registration places using an illustrative scenario."),
+    "Business Planning": ("planning", "Translate enrollment forecasts into staffing, capacity, and marketing decisions."),
 }
 
 

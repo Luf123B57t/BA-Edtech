@@ -82,6 +82,6 @@ Raw có ID sinh viên và bảng VLE lớn được giữ ngoài Git; repo đã 
 ## Bản demo cloud
 
 - API: <https://ba-enrollment-api.onrender.com>.
-- Dashboard: <https://ba-edtech-demo.streamlit.app>.
+- Dashboard: <https://ba-edtech-group5.streamlit.app>.
 
-Kiểm tra ngày 14/12/2026 xác nhận URL hiện hành và phản hồi forecast của API. Khi Render Free đang thức dậy, API có thể mất thêm thời gian để sẵn sàng. Xem [kiểm tra triển khai](assignment/reports/m3-review.md). Cloud dùng nhánh `task303-release-v2`.
+Kiểm tra ngày 14/12/2026 xác nhận URL hiện hành và phản hồi forecast của API. Khi Render Free đang thức dậy, API có thể mất thêm thời gian để sẵn sàng. Xem [kiểm tra triển khai](assignment/reports/m3-review.md). Frontend hiện hành đã xác minh qua nút Source ngày 23/12/2026: nhánh `UI-update`, entry `deploy/task303/frontend.py`. API Render giữ deployment riêng. [Business Planning](docs/business-planning.md) hỗ trợ staffing, capacity, marketing và what-if với forecast cố định.

@@ -1,96 +1,186 @@
-"""Present the pinned illustrative plan; never rerun business or model analysis."""
+"""Staffing, capacity and marketing views over immutable saved forecasts."""
+from dataclasses import asdict
+from decimal import Decimal
+
+import altair as alt
 import pandas as pd
 import streamlit as st
 
-from frontend import artifacts
+from frontend import artifacts, charts
+from frontend import planning_model as model
+
+COLORS = ["#2563eb", "#b5632b"]
+FIELDS = {
+    "week_start": "Week from", "week_end": "Week through", "category": "Category",
+    "expected_registrations": "Expected registrations", "baseline_staff": "Baseline staff",
+    "required_staff": "Required staff", "additional_staff": "Additional staff-weeks",
+    "current_capacity": "Baseline capacity", "additional_capacity": "Additional capacity",
+    "planned_capacity": "Planned capacity", "forecast_shortage": "Forecast shortage",
+    "baseline_spare_capacity": "Baseline spare capacity",
+    "additional_staffing_cost_vnd": "Additional staffing cost (VND)",
+    "marketing_allocated_vnd": "Marketing allocation (VND)", "marketing_share_pct": "Share of weekly budget (%)",
+    "weekly_shared_budget_vnd": "Shared weekly budget (VND)", "weekly_retained_vnd": "Shared retained balance (VND)",
+    "simulated_registrations": "Simulated registrations", "remaining_shortage": "Remaining shortage",
+    "unused_capacity": "Unused capacity",
+}
+
+
+def frame(rows):
+    return pd.DataFrame([{k: float(v) if isinstance(v, Decimal) else v for k, v in r.items()} for r in rows])
+
+
+def table(rows, fields):
+    df = frame(rows)[fields].rename(columns=FIELDS)
+    config = {FIELDS[k]: st.column_config.NumberColumn(format="%.2f") for k in fields
+              if k in ["expected_registrations", "forecast_shortage", "baseline_spare_capacity", "marketing_share_pct"]}
+    st.dataframe(df, hide_index=True, width="stretch", column_config=config)
+
+
+def capacity_chart(rows, outcome=False):
+    fields = ["planned_capacity", "simulated_registrations"] if outcome else ["expected_registrations", "current_capacity", "planned_capacity"]
+    df = frame(rows).melt(id_vars=["week_start", "category"], value_vars=fields, var_name="series", value_name="registrations")
+    df["series"] = df.series.map(FIELDS)
+    chart = alt.Chart(df).mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3).encode(
+        x=alt.X("week_start:N", title="Week from (2026)", axis=alt.Axis(labelAngle=0, labelExpr="slice(datum.label, 5)")),
+        xOffset=alt.XOffset("series:N", sort=[FIELDS[k] for k in fields]),
+        y=alt.Y("registrations:Q", title="Registrations / week"),
+        color=alt.Color("series:N", scale=alt.Scale(domain=[FIELDS[k] for k in fields], range=["#2563eb", "#94a3b8", "#14243d"][:len(fields)])),
+        tooltip=["week_start:N", "category:N", "series:N", alt.Tooltip("registrations:Q", format=",.2f")])
+    return charts.finish(chart)
+
+
+def marketing_chart(rows):
+    chart = alt.Chart(frame(rows)).mark_bar(cornerRadiusTopLeft=3, cornerRadiusTopRight=3).encode(
+        x=alt.X("week_start:N", title="Week from (2026)", axis=alt.Axis(labelAngle=0, labelExpr="slice(datum.label, 5)")),
+        y=alt.Y("marketing_allocated_vnd:Q", title="Marketing allocation (VND / week)", axis=alt.Axis(format="~s")),
+        color=alt.Color("category:N", scale=alt.Scale(domain=list(model.DOMAINS), range=COLORS)),
+        tooltip=["week_start:N", "category:N", alt.Tooltip("marketing_allocated_vnd:Q", format=","),
+                 alt.Tooltip("marketing_share_pct:Q", format=".2f")])
+    return charts.finish(chart)
+
+
+def reset():
+    st.session_state["planning_mode"] = "Saved default scenario"
+    st.session_state["_planning_mode"] = "Saved default scenario"
+    st.session_state["_planning_assumptions"] = asdict(model.DEFAULT)
+    for name in asdict(model.DEFAULT):
+        st.session_state.pop(f"plan_{name}", None)
+
+
+def controls():
+    st.session_state.setdefault("_planning_assumptions", asdict(model.DEFAULT))
+    a, b = st.columns([3, 1])
+    with a:
+        modes = ["Saved default scenario", "Custom what-if scenario"]
+        mode = st.radio("Scenario mode", modes, index=modes.index(st.session_state.get("_planning_mode", modes[0])), horizontal=True, key="planning_mode")
+        st.session_state["_planning_mode"] = mode
+    with b:
+        st.button("Reset to default", key="planning_reset", on_click=reset, width="stretch")
+    if mode == "Saved default scenario":
+        return model.DEFAULT, mode
+    st.info("Custom what-if scenario · Only business assumptions change. The saved demand forecast remains fixed and is not newly validated.")
+    with st.expander("Edit business assumptions", expanded=True):
+        labels = ["Baseline STEM staff", "Baseline Social Sciences staff", "Registrations per staff-week", "Additional cost per staff-week (VND)", "Shared weekly marketing budget (VND)"]
+        values = {}
+        cols = st.columns(3)
+        for i, (name, prior) in enumerate(st.session_state["_planning_assumptions"].items()):
+            with cols[i % 3]:
+                values[name] = st.number_input(labels[i], min_value=1 if name == "productivity" else 0,
+                    max_value=1_000_000 if i < 3 else 1_000_000_000_000, value=prior,
+                    step=1 if i < 3 else 100_000, key=f"plan_{name}")
+        st.session_state["_planning_assumptions"] = values
+    return model.Assumptions(**values), mode
+
+
+def export_rows(rows, outcomes, assumptions, mode, metadata):
+    actuals = {(r["week_start"], r["category"]): r for r in outcomes}
+    return [{**r, **{f"saved_default_{k}": v for k, v in actuals[r["week_start"], r["category"]].items() if k not in ("week_start", "category")},
+             **{f"assumption_{k}": v for k, v in asdict(assumptions).items()}, "scenario_mode": mode,
+             "planning_version": model.VERSION, "forecast_cutoff": model.AS_OF,
+             "forecast_source": model.SOURCE.format(category=r["category"]), "data_version": metadata["forecast_data_version"],
+             "model_version": metadata["forecast_model_versions"][r["category"]]} for r in rows]
 
 
 def show(root, doc):
     from frontend.dashboard import date_label
-    st.info("Illustrative plan · Assumed weekly places · Simulated registrations")
+    st.info("Illustrative planning scenario. Forecasts use synthetic enrollment data, and business costs are assumed.")
     try:
-        report = artifacts.document(root, "planning")
-        if report["forecast_data_version"] != doc["data_version"]:
-            raise artifacts.ReportUnavailable("Planning data version mismatch.")
-    except artifacts.ReportUnavailable:
+        weekly, _, actuals, metadata = model.load_inputs(root, doc["data_version"])
+    except (artifacts.ReportUnavailable, ValueError, OSError, KeyError):
         st.info("The illustrative plan is not available in this deployment.")
         return
-    scenario, weeks = report["scenario"], report["weeks"]
-    st.subheader("Planning scenario")
-    st.write(f"**{date_label(weeks[0]['start_date'])} – {date_label(weeks[-1]['end_date'])}** · Four weekly plans based on the forecast dated {date_label(report['forecast_as_of'])}.")
-    st.caption("This example plans how many new course registrations can be accepted each week. Choose a category and week to update the plan below.")
-    categories = ["All categories", *scenario["existing_instructors"]]
-    week_options = ["All weeks", *(week["start_date"] for week in weeks)]
-    labels = {week["start_date"]: f"Week {i + 1}: {date_label(week['start_date'])} – {date_label(week['end_date'])}" for i, week in enumerate(weeks)}
+    st.write("**Forecast cutoff: 13 Aug 2026 · Forecast period: 14 Aug–10 Sep 2026 · H28**")
+    st.caption("Four complete seven-day weeks. This fixed saved scenario is independent of the Data through selector on Forecast Overview.")
     prior = st.session_state.get("_edforecast_plan_selection", {})
+    weeks = list(dict.fromkeys(r["week_start"] for r in weekly))
+    categories, week_options = ["All categories", *model.DOMAINS], ["All weeks", *weeks]
     with st.container(border=True):
         a, b = st.columns(2)
         with a:
             category = st.selectbox("Category", categories, index=categories.index(prior.get("category", "All categories")), key="planning_category")
         with b:
-            selected_week = st.selectbox("Week", week_options, index=week_options.index(prior.get("week", "All weeks")),
-                                         format_func=lambda value: labels.get(value, value), key="planning_week")
-    st.session_state["_edforecast_plan_selection"] = dict(category=category, week=selected_week)
-    selected_weeks = [week for week in weeks if selected_week == "All weeks" or week["start_date"] == selected_week]
-    selected_domains = list(scenario["existing_instructors"]) if category == "All categories" else [category]
-    selected = [(week, domain, week["teams"][domain]) for week in selected_weeks for domain in selected_domains]
-    outcomes = [row for row in report["retrospective_capacity"]["rows"]
-                if row["domain"] in selected_domains and any(row["week_start"] == week["start_date"] for week in selected_weeks)]
-    st.caption(f"Showing: {category} · {labels.get(selected_week, 'All four weeks')}. These filters are separate from Forecast Overview.")
-    additions = [(week, domain, team) for week, domain, team in selected if team["capacity_after_staffing"] > team["existing_capacity"]]
-    extra_places = sum(team["capacity_after_staffing"] - team["existing_capacity"] for _, _, team in selected)
-    a, b = st.columns(2)
-    a.metric("Weeks needing more places", f"{len({week['start_date'] for week, _, _ in additions})} / {len(selected_weeks)}")
-    b.metric("Extra places planned", f"{extra_places:,}")
-    st.caption("One place means capacity to accept one new registration during the week. Totals add places across the selected categories and weeks.")
-
-    st.subheader("Weekly places plan")
-    st.write("Compare expected registrations with available places, then review how many extra places the plan adds.")
-    capacity, planned = [], []
-    for week, domain, team in selected:
-        base = {"Week from": week["start_date"], "Category": domain}
-        capacity.append({**base, "Expected registrations": float(team["point"]), "Current places": team["existing_capacity"],
-                         "Places still needed": float(team["existing_deficit"]), "Places not used": float(team["existing_slack"])})
-        planned.append({**base, "Current places": team["existing_capacity"],
-                        "Extra places": team["capacity_after_staffing"] - team["existing_capacity"], "Planned places": team["capacity_after_staffing"]})
-    tabs = st.tabs(["Demand & available places", "Planned places"])
-    with tabs[0]:
-        st.dataframe(pd.DataFrame(capacity), hide_index=True, width="stretch", column_config={name: st.column_config.NumberColumn(format="%.2f") for name in ["Expected registrations", "Places still needed", "Places not used"]})
-        st.caption("Places still needed = expected registrations above the current places. Zero means the current places are enough for the forecast. Forecast estimates may include decimals.")
-    with tabs[1]:
-        st.dataframe(pd.DataFrame(planned), hide_index=True, width="stretch")
-        st.caption("Planned places = current places + extra places. Each week starts from the assumed current capacity; additions are not carried into later weeks.")
-        st.caption(f"This example adds places in blocks of {scenario['signups_per_instructor_week']}. The planned addition may therefore be larger than the forecast's missing places.")
-
-    st.subheader("Plan vs. simulated outcomes")
-    st.caption("Compare planned places with the simulated counts recorded later. These are simulated outcomes, not real enrollment results.")
-    failures = sum(row["shortfall"] > 0 for row in outcomes)
-    shortfall = sum(row["shortfall"] for row in outcomes)
-    a, b = st.columns(2)
-    a.metric("Cases needing more places", f"{failures} / {len(outcomes)}")
-    b.metric("Extra places needed in simulation", f"{shortfall:,}")
-    st.caption("One case means one category in one week. Results follow the filters above.")
-    outcome_table = [{"Week from": row["week_start"], "Category": row["domain"], "Simulated registrations": row["actual_simulated"],
-                      "Planned places": row["capacity_after_staffing"], "Places still needed": row["shortfall"], "Places not used": row["spare_capacity"]} for row in outcomes]
-    st.dataframe(pd.DataFrame(outcome_table), hide_index=True, width="stretch")
-    if failures:
-        st.warning(f"More places were needed in {failures} of {len(outcomes)} selected cases. Simulated registrations were higher than planned places.")
-    else:
-        st.info("Planned places were enough for the simulated registrations in this selection.")
-
-    st.subheader("Actions to review")
-    actions = [f"**{date_label(week['start_date'])} · {domain}:** confirm {team['capacity_after_staffing'] - team['existing_capacity']} extra places, bringing weekly capacity to {team['capacity_after_staffing']}." for week, domain, team in additions]
-    if not actions:
-        actions.append("No extra places are proposed for this selection; confirm the current places are available.")
-    actions.append("Confirm that the planned places can actually be made available.")
-    if failures:
-        actions.append(f"Review the {failures} cases that needed more places before using a similar plan.")
-    st.markdown("\n".join(f"- {action}" for action in actions))
-    with st.expander("Planning assumptions", expanded=False):
-        st.markdown(
-            f"- **Current weekly places:** STEM {weeks[0]['teams']['STEM']['existing_capacity']}; Social Sciences {weeks[0]['teams']['Social Sciences']['existing_capacity']}.\n"
-            "- Places belong to their own categories and are not shared.\n"
-            f"- Extra places are added in blocks of {scenario['signups_per_instructor_week']} in this example.\n"
-            "- Actual registrations may be higher or lower than the forecast.\n"
-            "- Available places are assumed and need confirmation."
-        )
+            week = st.selectbox("Week", week_options, index=week_options.index(prior.get("week", "All weeks")),
+                format_func=lambda x: "All weeks" if x == "All weeks" else f"Week {weeks.index(x)+1}: {date_label(x)}", key="planning_week")
+    st.session_state["_edforecast_plan_selection"] = dict(category=category, week=week)
+    assumptions, mode = controls()
+    all_rows = model.calculate(weekly, assumptions)
+    rows = model.select(all_rows, category, week)
+    selected_all_categories = model.select(all_rows, week=week)
+    totals = model.summary(rows)
+    shared = model.summary(selected_all_categories)
+    reserved_scope = category == "All categories"
+    marketing = totals["marketing_reserved_vnd"] if reserved_scope else totals["marketing_allocated_vnd"]
+    combined = totals["additional_staffing_cost_vnd"] + marketing
+    st.caption(f"Showing: {category} · {date_label(week) if week != 'All weeks' else 'All four weeks'} · {mode}.")
+    for values in [
+        [("Expected registrations", f"{totals['expected_registrations']:,.2f}"), ("Additional staff-weeks", f"{totals['additional_staff']:,}"), ("Additional capacity", f"{totals['additional_capacity']:,}")],
+        [("Additional staffing cost", f"{totals['additional_staffing_cost_vnd']/1e6:,.2f}M VND"), ("Marketing budget", f"{marketing/1e6:,.2f}M VND"), ("Combined planning budget", f"{combined/1e6:,.2f}M VND")]]:
+        for col, (label, value) in zip(st.columns(3), values):
+            with col, st.container(border=True):
+                st.metric(label, value)
+    st.caption("Capacity totals add registration places across selected weeks. Staff-weeks are temporary weekly additions; existing baseline payroll is excluded. M VND = million Vietnamese dong.")
+    st.caption("Marketing and combined cards include the shared reserved budget once per selected week." if reserved_scope else
+               "Marketing and combined cards include this category's allocated share. Shared weekly allocations are calculated across both categories before filtering and are never renormalized.")
+    frozen_rows = model.calculate(weekly)
+    outcomes = model.select(model.compare_outcomes(frozen_rows, actuals), category, week)
+    exported = export_rows(rows, outcomes, assumptions, mode, metadata)
+    st.download_button("Download displayed plan CSV", model.csv_bytes(exported), file_name=f"business-plan-{model.VERSION}-{'saved' if mode == 'Saved default scenario' else 'custom'}-{category.lower().replace(' ', '-')}.csv", mime="text/csv", key="planning_csv")
+    staffing, marketing_tab, retrospective = st.tabs(["Staffing & Capacity", "Marketing Budget", "Plan vs. Outcomes"])
+    with staffing:
+        for c in dict.fromkeys(r["category"] for r in rows):
+            st.subheader(c)
+            st.altair_chart(capacity_chart([r for r in rows if r["category"] == c]), width="stretch")
+        table(rows, ["week_start", "category", "expected_registrations", "current_capacity", "forecast_shortage", "baseline_spare_capacity", "additional_capacity", "planned_capacity"])
+        st.subheader("Weekly staffing requirements")
+        table(rows, ["week_start", "category", "required_staff", "baseline_staff", "additional_staff", "additional_staffing_cost_vnd"])
+        st.subheader("Operational actions")
+        actions = [f"**{date_label(r['week_start'])} · {r['category']}:** confirm {r['additional_staff']} temporary staff for this week, adding {r['additional_capacity']} registration places at an additional cost of {r['additional_staffing_cost_vnd']:,} VND." for r in rows if r["additional_staff"]]
+        st.markdown("\n".join(f"- {a}" for a in actions) if actions else "No additional staff are proposed for this selection; confirm baseline staff availability.")
+        st.caption("Required staff = ceiling(expected registrations ÷ productivity). Capacity is category-specific. Each week restarts from baseline; additions do not carry forward.")
+    with marketing_tab:
+        st.altair_chart(marketing_chart(rows), width="stretch")
+        category_totals = [{"Category": c, "Allocated budget (VND)": sum(r["marketing_allocated_vnd"] for r in rows if r["category"] == c)} for c in dict.fromkeys(r["category"] for r in rows)]
+        st.dataframe(pd.DataFrame(category_totals), hide_index=True, width="stretch")
+        table(rows, ["week_start", "category", "baseline_spare_capacity", "marketing_allocated_vnd", "marketing_share_pct"])
+        balances = [next(r for r in selected_all_categories if r["week_start"] == w) for w in dict.fromkeys(r["week_start"] for r in rows)]
+        table(balances, ["week_start", "weekly_shared_budget_vnd", "weekly_retained_vnd"])
+        st.write(f"**Shared budget across selected weeks:** {shared['marketing_reserved_vnd']:,} VND reserved · {shared['marketing_allocated_vnd']:,} VND allocated · {shared['marketing_retained_vnd']:,} VND retained.")
+        st.caption("Illustrative capacity-based allocation heuristic: allocate each category floor(shared weekly budget × its baseline spare capacity ÷ total baseline spare capacity). Expansion capacity is excluded. If both categories have zero spare capacity, retain the whole budget. Integer rounding balances are retained.")
+        st.caption("This rule does not estimate marketing ROI, conversion, revenue, profit, acquisition cost or causal campaign effects.")
+    with retrospective:
+        st.caption("Frozen saved default plan compared with subsequent synthetic registrations. This comparison keeps the original 17/8 staff and 40 registrations per staff-week, including while Custom what-if mode is selected.")
+        failures = sum(r["remaining_shortage"] > 0 for r in outcomes)
+        shortage = sum(r["remaining_shortage"] for r in outcomes)
+        a, b = st.columns(2)
+        a.metric("Cases with remaining shortage", f"{failures} / {len(outcomes)}")
+        b.metric("Registrations above planned capacity", f"{shortage:,}")
+        for c in dict.fromkeys(r["category"] for r in outcomes):
+            st.subheader(c)
+            st.altair_chart(capacity_chart([r for r in outcomes if r["category"] == c], outcome=True), width="stretch")
+        table(outcomes, ["week_start", "category", "planned_capacity", "simulated_registrations", "remaining_shortage", "unused_capacity"])
+        st.warning("A point forecast does not guarantee sufficient capacity. Review weeks with remaining shortages before operational use.")
+        st.caption("One case is one category-week. These are synthetic outcomes, not observed unmet real demand or observed counterfactual marketing outcomes. Outcomes are never used to calculate recommendations.")
+    with st.expander("Planning assumptions & data sources", expanded=False):
+        st.write(f"**Scenario:** {mode} · Planning method version {model.VERSION}")
+        st.json({**metadata, "business_assumptions": asdict(assumptions)})
+        st.markdown("- Baseline staff, productivity, costs and budgets are illustrative assumptions; none are observed OULAD values.\n- Dedicated category staffing; capacity cannot transfer. Only complete weeks receive recommendations.\n- Additional cost excludes baseline payroll. Each staff addition is temporary for that week.\n- Demand is the sum of unrounded saved daily point forecasts; rounding is for display only.\n- The original saved recommendation rule uses baseline spare capacity for shared marketing.\n- Synthetic targets, limited forecast validation and exploratory intervals restrict operational interpretation. No capacity buffer or campaign response model is validated.\n- Custom scenarios recalculate only planning decisions; they do not change forecast/data/model versions or retrain models.")

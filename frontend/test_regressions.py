@@ -233,31 +233,27 @@ class BrokenClient:
 
 
 @pytest.mark.parametrize("category", ["All categories", *core.DOMAINS])
-def test_illustrative_plan_filters_saved_places_and_outcomes(category):
+def test_illustrative_plan_filters_saved_staffing_marketing_and_outcomes(category):
+    from frontend import planning_model as pm
     report = artifacts.document(ROOT, "planning")
+    weekly, _, actuals, metadata = pm.load_inputs(ROOT, report["forecast_data_version"])
     app = render(BrokenClient(), page="planning", domain="Social Sciences", horizon="29", as_of="2026-09-10", strict="1")
     app.selectbox(key="planning_category").select(category).run()
-    domains = core.DOMAINS if category == "All categories" else [category]
-    assert {item.label for item in app.selectbox} == {"Category", "Week"}
-    assert "Illustrative plan" in app.info[0].value
-    for start in ["All weeks", *[week["start_date"] for week in report["weeks"]]]:
+    assert "Illustrative planning scenario" in app.info[0].value
+    for start in ["All weeks", *[w["start_date"] for w in report["weeks"]]]:
         app.selectbox(key="planning_week").select(start).run()
-        weeks = [week for week in report["weeks"] if start == "All weeks" or week["start_date"] == start]
-        selected = [(week, domain, week["teams"][domain]) for week in weeks for domain in domains]
-        actual = [row for row in report["retrospective_capacity"]["rows"] if row["domain"] in domains and row["week_start"] in {week["start_date"] for week in weeks}]
-        assert not app.exception and not app.error and not app.checkbox
-        assert [metric.value for metric in app.metric] == [
-            f"{len({week['start_date'] for week, _, team in selected if team['additional_instructors']})} / {len(weeks)}",
-            f"{sum(team['capacity_after_staffing'] - team['existing_capacity'] for _, _, team in selected):,}",
-            f"{sum(row['shortfall'] > 0 for row in actual)} / {len(actual)}",
-            f"{sum(row['shortfall'] for row in actual):,}"]
-        assert app.dataframe[0].value["Expected registrations"].tolist() == [float(team["point"]) for _, _, team in selected]
-        assert app.dataframe[1].value["Extra places"].tolist() == [team["capacity_after_staffing"] - team["existing_capacity"] for _, _, team in selected]
-        assert app.dataframe[1].value["Planned places"].tolist() == [team["capacity_after_staffing"] for _, _, team in selected]
-        assert app.dataframe[0].value["Places still needed"].tolist() == [float(team["existing_deficit"]) for _, _, team in selected]
-        assert app.dataframe[2].value["Places still needed"].tolist() == [row["shortfall"] for row in actual]
-        displayed = " ".join([item.value for item in [*app.markdown, *app.caption, *app.info, *app.warning]] + [metric.label for metric in app.metric] + [str(col) for table in app.dataframe for col in table.value.columns]).lower()
-        assert not any(word in displayed for word in ["cost", "budget", "marketing", "vnd", "staff", "shortfall"])
+        rows = pm.select(pm.calculate(weekly), category, start)
+        totals = pm.summary(rows)
+        assert not app.exception and not app.error
+        assert [tab.label for tab in app.tabs] == ["Staffing & Capacity", "Marketing Budget", "Plan vs. Outcomes"]
+        assert app.metric[0].value == f"{totals['expected_registrations']:,.2f}"
+        assert app.metric[1].value == str(totals["additional_staff"])
+        assert app.metric[2].value == str(totals["additional_capacity"])
+        assert app.dataframe[0].value["Expected registrations"].tolist() == [float(r["expected_registrations"]) for r in rows]
+        assert app.dataframe[1].value["Additional staff-weeks"].tolist() == [r["additional_staff"] for r in rows]
+        assert app.dataframe[3].value["Marketing allocation (VND)"].tolist() == [r["marketing_allocated_vnd"] for r in rows]
+        outcomes = pm.compare_outcomes(rows, actuals)
+        assert app.dataframe[5].value["Remaining shortage"].tolist() == [r["remaining_shortage"] for r in outcomes]
     app.radio(key="page").set_value("Data & Insights").run()
     app.radio(key="page").set_value("Business Planning").run()
     assert not app.exception and not app.error

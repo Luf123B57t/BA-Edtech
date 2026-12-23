@@ -1,5 +1,9 @@
 # EdForecast — giao diện UI-update
 
+**Cập nhật 23/12/2026:** Business Planning đã mở lại staffing, marketing và what-if theo [contract mới](business-planning.md). Default dùng lại logic và forecast cũ; bốn trang còn lại giữ nguyên. Nút Source của app public xác nhận `UI-update` và `deploy/task303/frontend.py`. Những mô tả places-only bên dưới là lịch sử bản 20/12, được contract mới supersede riêng trang planning.
+
+Kiểm thử bản 23/12: 83 frontend/planning PASS; 92 business/deployment/N1 regression PASS, 66 private-source checks SKIP. Không train/score hoặc sửa research artifacts.
+
 Giao diện 5 trang dùng Streamlit, trình bày bằng tiếng Anh. Bản cập nhật ngày 20/12/2026 áp dụng trên nhánh `UI-update`, tiếp nối commit `fe16b80`. Chỉ thay frontend, kiểm thử frontend và hướng dẫn; dữ liệu và backend đã ghim được giữ nguyên.
 
 ## Chạy local
