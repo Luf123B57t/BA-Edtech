@@ -10,6 +10,7 @@ from frontend import artifacts, charts
 from frontend import planning_model as model
 
 COLORS = ["#2563eb", "#b5632b"]
+MODE_LABELS = {"Saved default scenario": "Use default settings", "Custom what-if scenario": "Adjust staffing & budget"}
 FIELDS = {
     "week_start": "Week from", "week_end": "Week through", "category": "Category",
     "expected_registrations": "Expected registrations", "baseline_staff": "Baseline staff",
@@ -72,15 +73,15 @@ def controls():
     a, b = st.columns([3, 1])
     with a:
         modes = ["Saved default scenario", "Custom what-if scenario"]
-        mode = st.radio("Scenario mode", modes, index=modes.index(st.session_state.get("_planning_mode", modes[0])), horizontal=True, key="planning_mode")
+        mode = st.radio("Plan settings", modes, format_func=MODE_LABELS.get, index=modes.index(st.session_state.get("_planning_mode", modes[0])), horizontal=True, key="planning_mode")
         st.session_state["_planning_mode"] = mode
     with b:
         st.button("Reset to default", key="planning_reset", on_click=reset, width="stretch")
     if mode == "Saved default scenario":
         return model.DEFAULT, mode
-    st.info("Custom what-if scenario · Only business assumptions change. The saved demand forecast remains fixed and is not newly validated.")
-    with st.expander("Edit business assumptions", expanded=True):
-        labels = ["Baseline STEM staff", "Baseline Social Sciences staff", "Registrations per staff-week", "Additional cost per staff-week (VND)", "Shared weekly marketing budget (VND)"]
+    st.info("Adjust the staff numbers, weekly workload and budgets below to see how your plan changes.")
+    with st.expander("Your planning settings", expanded=True):
+        labels = ["Current STEM staff", "Current Social Sciences staff", "Registrations handled per staff each week", "Cost per extra staff member per week (VND)", "Weekly marketing budget (VND)"]
         values = {}
         cols = st.columns(3)
         for i, (name, prior) in enumerate(st.session_state["_planning_assumptions"].items()):
@@ -131,7 +132,7 @@ def show(root, doc):
     reserved_scope = category == "All categories"
     marketing = totals["marketing_reserved_vnd"] if reserved_scope else totals["marketing_allocated_vnd"]
     combined = totals["additional_staffing_cost_vnd"] + marketing
-    st.caption(f"Showing: {category} · {date_label(week) if week != 'All weeks' else 'All four weeks'} · {mode}.")
+    st.caption(f"Showing: {category} · {date_label(week) if week != 'All weeks' else 'All four weeks'} · {'Default settings' if mode == 'Saved default scenario' else 'Your settings'}.")
     for values in [
         [("Expected registrations", f"{totals['expected_registrations']:,.2f}"), ("Additional staff-weeks", f"{totals['additional_staff']:,}"), ("Additional capacity", f"{totals['additional_capacity']:,}")],
         [("Additional staffing cost", f"{totals['additional_staffing_cost_vnd']/1e6:,.2f}M VND"), ("Marketing budget", f"{marketing/1e6:,.2f}M VND"), ("Combined planning budget", f"{combined/1e6:,.2f}M VND")]]:
@@ -168,7 +169,7 @@ def show(root, doc):
         st.caption("Illustrative capacity-based allocation heuristic: allocate each category floor(shared weekly budget × its baseline spare capacity ÷ total baseline spare capacity). Expansion capacity is excluded. If both categories have zero spare capacity, retain the whole budget. Integer rounding balances are retained.")
         st.caption("This rule does not estimate marketing ROI, conversion, revenue, profit, acquisition cost or causal campaign effects.")
     with retrospective:
-        st.caption("Frozen saved default plan compared with subsequent synthetic registrations. This comparison keeps the original 17/8 staff and 40 registrations per staff-week, including while Custom what-if mode is selected.")
+        st.caption("Frozen saved default plan compared with subsequent synthetic registrations. This comparison keeps the original 17/8 staff and 40 registrations per staff-week, even when you adjust the planning settings.")
         failures = sum(r["remaining_shortage"] > 0 for r in outcomes)
         shortage = sum(r["remaining_shortage"] for r in outcomes)
         a, b = st.columns(2)
@@ -181,6 +182,41 @@ def show(root, doc):
         st.warning("A point forecast does not guarantee sufficient capacity. Review weeks with remaining shortages before operational use.")
         st.caption("One case is one category-week. These are synthetic outcomes, not observed unmet real demand or observed counterfactual marketing outcomes. Outcomes are never used to calculate recommendations.")
     with st.expander("Planning assumptions & data sources", expanded=False):
-        st.write(f"**Scenario:** {mode} · Planning method version {model.VERSION}")
-        st.json({**metadata, "business_assumptions": asdict(assumptions)})
-        st.markdown("- Baseline staff, productivity, costs and budgets are illustrative assumptions; none are observed OULAD values.\n- Dedicated category staffing; capacity cannot transfer. Only complete weeks receive recommendations.\n- Additional cost excludes baseline payroll. Each staff addition is temporary for that week.\n- Demand is the sum of unrounded saved daily point forecasts; rounding is for display only.\n- The original saved recommendation rule uses baseline spare capacity for shared marketing.\n- Synthetic targets, limited forecast validation and exploratory intervals restrict operational interpretation. No capacity buffer or campaign response model is validated.\n- Custom scenarios recalculate only planning decisions; they do not change forecast/data/model versions or retrain models.")
+        st.caption("These are the settings used for the plan shown above." )
+        staffing_info, cost_info = st.columns(2)
+        with staffing_info:
+            st.subheader("Staffing & workload")
+            st.markdown(
+                f"**STEM:** {assumptions.stem_staff:,} current staff per week  \n"
+                f"**Social Sciences:** {assumptions.social_staff:,} current staff per week  \n"
+                f"**Weekly workload:** {assumptions.productivity:,} registrations per staff member"
+            )
+        with cost_info:
+            st.subheader("Costs & marketing")
+            st.markdown(
+                f"**Extra staff:** {assumptions.staff_cost_vnd:,} VND per person per week  \n"
+                f"**Marketing:** {assumptions.weekly_budget_vnd:,} VND per week, shared across both categories"
+            )
+            st.caption("Staffing costs cover extra staff only; existing payroll is excluded.")
+        st.divider()
+        st.subheader("Where the forecast comes from")
+        st.markdown(
+            f"**Data through:** {date_label(metadata['forecast_as_of'])}  \n"
+            f"**Forecast period:** {date_label(metadata['forecast_start'])} – {date_label(metadata['forecast_end'])} ({metadata['horizon_days']} days)  \n"
+            "**Model:** Histogram Gradient Boosting  \n"
+            "**Data:** OULAD-informed synthetic registrations, grouped into STEM and Social Sciences."
+        )
+        st.caption("Adjusting these settings recalculates the plan using the same saved forecast. The forecast does not change.")
+        st.markdown(
+            "[View saved forecast source](https://github.com/Luf123B57t/BA-Edtech/blob/4d67525303892dbf4f735ebd15b3061ede1c7d31/data/responses.zip) · "
+            "[View original planning results](https://github.com/Luf123B57t/BA-Edtech/blob/4d67525303892dbf4f735ebd15b3061ede1c7d31/assignment/reports/onboarding-recommendations.json)"
+        )
+        st.subheader("How the plan works")
+        st.markdown(
+            "- Each week starts with the current staff numbers; extra staff are added for that week only.\n"
+            "- Staff and capacity stay within their own category.\n"
+            "- Marketing goes to categories with spare capacity before extra staff are added; any unallocated money is retained.\n"
+            "- Plan vs. Outcomes always reviews the original default plan against later simulated registrations."
+        )
+        st.caption("Staffing, workload, costs and budgets are illustrative assumptions, not observed OULAD values. Synthetic forecasts cannot guarantee sufficient capacity or marketing returns.")
+        st.caption("The plan CSV includes source references and forecast, data and model versions.")
