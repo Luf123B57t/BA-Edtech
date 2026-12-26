@@ -193,10 +193,3 @@ def render(root, doc, client, url):
             st.markdown(f"- Error alerts need at least **{policy['min_error_pairs']} pairs**, above **{policy['relative_threshold']} × validation reference**, for **{policy['consecutive_windows']} consecutive distinct window ends**.\n"
                         f"- MAPE uses positive counts and requires **{policy['min_mape_coverage']:.0%} coverage**. Near-zero reference limits: MAE **{policy['absolute_mae_threshold']}** or MAPE **{policy['absolute_mape_threshold_pct']}%**.\n"
                         "- One eligible PSI value **> 0.2** records a data-drift alert. Repeated unchanged windows do not create new alerts.")
-        with st.expander("Replay assumptions and source versions", expanded=False):
-            st.caption("Counts arrive next day at 09:00 UTC; every ninth target is delayed three extra days. Review watermarks are 23:59 UTC. The last target is 3 December; its observation arrives on 4 December.")
-            st.caption("The first two H28 forecasts are unchanged published snapshots. The last two are saved monitoring-only forecasts, outside the original final-test evaluation and API. Viewing this page never fits a model.")
-            st.caption("Forecast fits assume source history is available through origin end-of-day. Monitoring delivery is a separate simulated channel; training under that same delayed stream has not been validated.")
-            st.write(f"Policy: {policy['policy_version']} · Extension: {report['extension_version']}")
-            st.write(f"Source data SHA-256: {doc['data_version']}")
-            st.caption("Model versions: " + "; ".join(last.model_versions))
