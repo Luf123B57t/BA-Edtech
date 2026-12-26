@@ -1,0 +1,261 @@
+[
+  {
+    "scenario_id": "SIM_42_MAIN",
+    "series_id": "STEM",
+    "protocol": "H28",
+    "metric": "mae",
+    "value": 47.62822830879403,
+    "threshold": 14.263504883825142,
+    "threshold_mode": "RELATIVE_TO_VALIDATION",
+    "window_ends": [
+      "2026-09-03",
+      "2026-09-04"
+    ],
+    "watermark": "2026-09-05 23:59:00+00:00",
+    "model_versions": [
+      "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o955:0c375e0d00d9"
+    ],
+    "data_versions": [
+      "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+    ],
+    "monitoring_policy_version": "ba-edtech-monitoring-v2",
+    "action": "REVIEW_AND_CONSIDER_RETRAIN",
+    "alert_type": "FORECAST_PERFORMANCE",
+    "recommended_review": "Review matched forecasts, counts and affected dates; consider retraining only after a separate review decision.",
+    "automatic_retraining": false
+  },
+  {
+    "scenario_id": "SIM_42_MAIN",
+    "series_id": "Social Sciences",
+    "protocol": "H28",
+    "metric": "mae",
+    "value": 12.87420778923754,
+    "threshold": 7.887539862796463,
+    "threshold_mode": "RELATIVE_TO_VALIDATION",
+    "window_ends": [
+      "2026-09-03",
+      "2026-09-04"
+    ],
+    "watermark": "2026-09-05 23:59:00+00:00",
+    "model_versions": [
+      "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o955:c6f73fca56eb"
+    ],
+    "data_versions": [
+      "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+    ],
+    "monitoring_policy_version": "ba-edtech-monitoring-v2",
+    "action": "REVIEW_AND_CONSIDER_RETRAIN",
+    "alert_type": "FORECAST_PERFORMANCE",
+    "recommended_review": "Review matched forecasts, counts and affected dates; consider retraining only after a separate review decision.",
+    "automatic_retraining": false
+  },
+  {
+    "scenario_id": "SIM_42_MAIN",
+    "series_id": "Social Sciences",
+    "protocol": "H28",
+    "metric": "mape",
+    "value": 100.87890415104303,
+    "threshold": 74.65998460348727,
+    "threshold_mode": "RELATIVE_TO_VALIDATION",
+    "window_ends": [
+      "2026-09-28",
+      "2026-09-29"
+    ],
+    "watermark": "2026-09-30 23:59:00+00:00",
+    "model_versions": [
+      "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o955:c6f73fca56eb",
+      "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o983:76e8ea6eceef"
+    ],
+    "data_versions": [
+      "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+    ],
+    "monitoring_policy_version": "ba-edtech-monitoring-v2",
+    "action": "REVIEW_AND_CONSIDER_RETRAIN",
+    "alert_type": "FORECAST_PERFORMANCE",
+    "recommended_review": "Review matched forecasts, counts and affected dates; consider retraining only after a separate review decision.",
+    "automatic_retraining": false
+  },
+  {
+    "scenario_id": "SIM_42_MAIN",
+    "series_id": "STEM",
+    "protocol": "H28",
+    "metric": "mape",
+    "value": 136.69355374845105,
+    "threshold": 102.04893345195124,
+    "threshold_mode": "RELATIVE_TO_VALIDATION",
+    "window_ends": [
+      "2026-10-12",
+      "2026-10-13"
+    ],
+    "watermark": "2026-10-14 23:59:00+00:00",
+    "model_versions": [
+      "MONITORING_ONLY:TASK205-category-HistGB-v1:acc0c6354dfd:H28:o1011:cc0355dcd23a",
+      "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o983:dcfe4c4c2c6f"
+    ],
+    "data_versions": [
+      "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+    ],
+    "monitoring_policy_version": "ba-edtech-monitoring-v2",
+    "action": "REVIEW_AND_CONSIDER_RETRAIN",
+    "alert_type": "FORECAST_PERFORMANCE",
+    "recommended_review": "Review matched forecasts, counts and affected dates; consider retraining only after a separate review decision.",
+    "automatic_retraining": false
+  },
+  {
+    "scenario_id": "SIM_42_MAIN",
+    "series_id": "STEM",
+    "protocol": "H28",
+    "metric": "mae",
+    "value": 14.494559078891541,
+    "threshold": 14.263504883825142,
+    "threshold_mode": "RELATIVE_TO_VALIDATION",
+    "window_ends": [
+      "2026-10-22",
+      "2026-10-23"
+    ],
+    "watermark": "2026-10-24 23:59:00+00:00",
+    "model_versions": [
+      "MONITORING_ONLY:TASK205-category-HistGB-v1:acc0c6354dfd:H28:o1011:cc0355dcd23a",
+      "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o983:dcfe4c4c2c6f"
+    ],
+    "data_versions": [
+      "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+    ],
+    "monitoring_policy_version": "ba-edtech-monitoring-v2",
+    "action": "REVIEW_AND_CONSIDER_RETRAIN",
+    "alert_type": "FORECAST_PERFORMANCE",
+    "recommended_review": "Review matched forecasts, counts and affected dates; consider retraining only after a separate review decision.",
+    "automatic_retraining": false
+  },
+  {
+    "scenario_id": "SIM_42_MAIN",
+    "series_id": "STEM",
+    "protocol": "H28",
+    "metric": "mae",
+    "value": 14.273713536045845,
+    "threshold": 14.263504883825142,
+    "threshold_mode": "RELATIVE_TO_VALIDATION",
+    "window_ends": [
+      "2026-10-29",
+      "2026-10-30"
+    ],
+    "watermark": "2026-10-31 23:59:00+00:00",
+    "model_versions": [
+      "MONITORING_ONLY:TASK205-category-HistGB-v1:acc0c6354dfd:H28:o1011:cc0355dcd23a",
+      "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o983:dcfe4c4c2c6f"
+    ],
+    "data_versions": [
+      "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+    ],
+    "monitoring_policy_version": "ba-edtech-monitoring-v2",
+    "action": "REVIEW_AND_CONSIDER_RETRAIN",
+    "alert_type": "FORECAST_PERFORMANCE",
+    "recommended_review": "Review matched forecasts, counts and affected dates; consider retraining only after a separate review decision.",
+    "automatic_retraining": false
+  },
+  {
+    "scenario_id": "SIM_42_MAIN",
+    "series_id": "Social Sciences",
+    "protocol": "H28",
+    "metric": "mae",
+    "value": 8.65730384632164,
+    "threshold": 7.887539862796463,
+    "threshold_mode": "RELATIVE_TO_VALIDATION",
+    "window_ends": [
+      "2026-11-19",
+      "2026-11-21"
+    ],
+    "watermark": "2026-11-22 23:59:00+00:00",
+    "model_versions": [
+      "MONITORING_ONLY:TASK205-category-HistGB-v1:acc0c6354dfd:H28:o1011:5b839a52eace",
+      "MONITORING_ONLY:TASK205-category-HistGB-v1:acc0c6354dfd:H28:o1039:e759a1998195"
+    ],
+    "data_versions": [
+      "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+    ],
+    "monitoring_policy_version": "ba-edtech-monitoring-v2",
+    "action": "REVIEW_AND_CONSIDER_RETRAIN",
+    "alert_type": "FORECAST_PERFORMANCE",
+    "recommended_review": "Review matched forecasts, counts and affected dates; consider retraining only after a separate review decision.",
+    "automatic_retraining": false
+  },
+  {
+    "scenario_id": "SIM_42_MAIN",
+    "series_id": "STEM",
+    "protocol": "H28",
+    "metric": "psi",
+    "value": 0.2296137797473083,
+    "threshold": 0.2,
+    "threshold_mode": "PSI_LIMIT",
+    "window_ends": [
+      "2026-11-22"
+    ],
+    "watermark": "2026-11-23 23:59:00+00:00",
+    "model_versions": [
+      "MONITORING_ONLY:TASK205-category-HistGB-v1:acc0c6354dfd:H28:o1011:cc0355dcd23a",
+      "MONITORING_ONLY:TASK205-category-HistGB-v1:acc0c6354dfd:H28:o1039:39ca2eb088c2",
+      "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o955:0c375e0d00d9",
+      "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o983:dcfe4c4c2c6f"
+    ],
+    "data_versions": [
+      "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+    ],
+    "monitoring_policy_version": "ba-edtech-monitoring-v2",
+    "action": "REVIEW_DATA_DRIFT_NO_AUTOMATIC_RETRAIN",
+    "alert_type": "DATA_DRIFT",
+    "recommended_review": "Review arrival completeness, input quality, seasonality and enrollment distribution; PSI alone does not authorize retraining.",
+    "automatic_retraining": false
+  },
+  {
+    "scenario_id": "SIM_42_MAIN",
+    "series_id": "Social Sciences",
+    "protocol": "H28",
+    "metric": "psi",
+    "value": 0.4959496367357011,
+    "threshold": 0.2,
+    "threshold_mode": "PSI_LIMIT",
+    "window_ends": [
+      "2026-11-22"
+    ],
+    "watermark": "2026-11-23 23:59:00+00:00",
+    "model_versions": [
+      "MONITORING_ONLY:TASK205-category-HistGB-v1:acc0c6354dfd:H28:o1011:5b839a52eace",
+      "MONITORING_ONLY:TASK205-category-HistGB-v1:acc0c6354dfd:H28:o1039:e759a1998195",
+      "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o955:c6f73fca56eb",
+      "TASK205-category-HistGB-v1:acc0c6354dfd:H28:o983:76e8ea6eceef"
+    ],
+    "data_versions": [
+      "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+    ],
+    "monitoring_policy_version": "ba-edtech-monitoring-v2",
+    "action": "REVIEW_DATA_DRIFT_NO_AUTOMATIC_RETRAIN",
+    "alert_type": "DATA_DRIFT",
+    "recommended_review": "Review arrival completeness, input quality, seasonality and enrollment distribution; PSI alone does not authorize retraining.",
+    "automatic_retraining": false
+  },
+  {
+    "scenario_id": "SIM_42_MAIN",
+    "series_id": "STEM",
+    "protocol": "H28",
+    "metric": "mae",
+    "value": 15.052536176346946,
+    "threshold": 14.263504883825142,
+    "threshold_mode": "RELATIVE_TO_VALIDATION",
+    "window_ends": [
+      "2026-12-02",
+      "2026-12-03"
+    ],
+    "watermark": "2026-12-04 23:59:00+00:00",
+    "model_versions": [
+      "MONITORING_ONLY:TASK205-category-HistGB-v1:acc0c6354dfd:H28:o1039:39ca2eb088c2"
+    ],
+    "data_versions": [
+      "464d1ff32a77dc72eda380112f2f68eea478aab0ea07a0cfd773f9e5705d53ab"
+    ],
+    "monitoring_policy_version": "ba-edtech-monitoring-v2",
+    "action": "REVIEW_AND_CONSIDER_RETRAIN",
+    "alert_type": "FORECAST_PERFORMANCE",
+    "recommended_review": "Review matched forecasts, counts and affected dates; consider retraining only after a separate review decision.",
+    "automatic_retraining": false
+  }
+]

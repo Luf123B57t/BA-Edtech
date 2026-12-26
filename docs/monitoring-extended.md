@@ -1,0 +1,13 @@
+# Extended model monitoring
+
+Owner-authorized finalization, 26 December 2026: simplify the Monitoring page, commit/push to UI-update, update the existing cloud app and revise the current report. No new fits or data generation are part of finalization.
+
+Synthetic offline replay covers four consecutive H28 windows: 14 Aug–10 Sep, 11 Sep–8 Oct, 9 Oct–5 Nov, 6 Nov–3 Dec 2026. Published origins 955/983 remain immutable. Only origins 1011/1039 are newly fitted with the frozen HistGB recipe and expanding chronological history. New predictions and monitoring outputs stay in `assignment/reports/monitoring-extended/`, outside the original evaluation and serving archive.
+
+The original monitoring engine and policy remain unchanged: trailing 28 target-day errors, diagnostic validation references, 1.25× thresholds, minimum20 pairs, positive-actual MAPE with minimum20% coverage, two distinct consecutive window ends; PSI uses trailing112 target-days, reference24 Apr–13 Aug, minimum100 observations per distribution, fixed edges1/20/40/80/160, half-count smoothing and strict threshold>0.2. Missing PSI remains null. Monitoring arrivals are next-day09:00 UTC, every ninth target delayed three extra days; watermarks are daily23:59 UTC. The final drain is separate from target coverage.
+
+Forecast training follows the existing source-history availability assumption at origin end-of-day. Monitoring delivery timestamps are a separate simulated channel. This replay does not establish training feasibility if production training must use that same delayed channel. Future targets are absent from model input; future calendar flags must already be known at the original origin. Four scheduled fits are not alert-triggered retraining.
+
+Drift and performance alerts are distinct. PSI prompts input-data/distribution review, never automatic retraining. Performance alerts retain the existing review-and-consider-retraining policy. All results describe one synthetic scenario and are not production validation.
+
+Acceptance requires archived prediction equality, chronological fit receipts, arrival-gated counts, independent PSI recomputation, rolling metric and alert checks, Monitoring-only AppTest and original-artifact SHA256 equality. The finalization reuses the saved evidence and all numerical artifacts unchanged. The page has three KPI cards and Forecast Performance, Data Drift and Alerts & Actions tabs; technical details sit in expanders. Only targeted Monitoring UI tests and quick navigation checks run. No screenshots or API changes. Actual remote/deployment observations are recorded separately, including verification limits.

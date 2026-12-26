@@ -287,7 +287,7 @@ def test_readiness_failure_does_not_label_model_quality_as_healthy():
     app = render(BrokenClient(), page="monitoring")
     assert not app.exception and not app.error and not app.success
     assert any("temporarily unavailable" in row.value for row in app.warning)
-    assert any("Demo replay" in row.value for row in app.caption)
+    assert any("Synthetic offline replay" in row.value for row in app.caption)
 
 
 @pytest.mark.parametrize("domain", core.DOMAINS)
@@ -298,19 +298,18 @@ def test_monitoring_quality_and_alerts_match_saved_replay(client, domain):
     last = [row for row in report["windows"] if row["series_id"] == domain][-1]
     alerts = [row for row in report["alerts"] if row["series_id"] == domain]
     assert not app.exception and not app.error
-    assert [item.value for item in app.metric] == [f"{last['mae']:.2f}", f"{last['mape_pct']:.2f}%", str(last["n_pairs"])]
+    assert [item.value for item in app.metric] == [f"{last['mae']:.2f}", f"{last['mape_pct']:.2f}%", f"{last['psi']:.6f}"]
     assert app.success and "service is responding" in app.success[0].value
-    table = app.dataframe[0].value
+    table = app.dataframe[-1].value
     assert len(table) == len(alerts)
-    assert table["Recorded error"].tolist() == [f"{row['value']:.2f}" + ("%" if row["metric"] == "mape" else " enrollments/day") for row in alerts]
-    assert table["Alert threshold"].tolist() == [f"{row['threshold']:.2f}" + ("%" if row["metric"] == "mape" else " enrollments/day") for row in alerts]
-    assert any("11 Sep 2026 – 08 Oct 2026" in item.value for item in app.caption)
-    assert any("56 current samples" in item.value and "at least 100" in item.value for item in app.caption)
-    assert [tab.label for tab in app.tabs] == ["Error trend", "Forecast vs. observed"]
-    assert any(panel.label == "How alerts work" and not panel.proto.expanded for panel in app.expander)
+    assert table["Recorded value"].tolist() == [f"{row['value']:.6f}" if row["metric"] == "psi" else f"{row['value']:.2f}" + ("%" if row["metric"] == "mape" else "") for row in alerts]
+    assert any("14 Aug 2026 – 03 Dec 2026" in item.value for item in app.markdown)
+    assert any("Reference samples: 112 · Current samples: 112" in item.value for item in app.markdown)
+    assert [tab.label for tab in app.tabs] == ["Forecast Performance", "Data Drift", "Alerts & Actions"]
+    assert any(panel.label == "Alert policy and full replay totals" and not panel.proto.expanded for panel in app.expander)
     app.button(key="check_service").click().run()
     assert not app.exception and app.success
-    assert len(app.dataframe[0].value) == len(alerts)
+    assert len(app.dataframe[-1].value) == len(alerts)
 
 
 def serving_copy(tmp_path):

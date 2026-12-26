@@ -8,8 +8,8 @@
     "sha256": "1e923dc72b721c473b0d89acdf362d4f309486fe4ab5cf027f7baf6f9e039779"
   },
   "monitoring": {
-    "path": "reports/monitoring-replay.json",
-    "sha256": "28ba593ae892950ba7e4b93e81bcd914931b8c0b408401445e4ea0e8f3e74ac5"
+    "path": "reports/monitoring-extended/monitoring_report.json",
+    "sha256": "01ccfd2ec43ebbcd97f6aec942b4a4eb0a833618517d5adc44f968e19dbec144"
   },
   "features": {
     "path": "reports/features-manifest.json",
